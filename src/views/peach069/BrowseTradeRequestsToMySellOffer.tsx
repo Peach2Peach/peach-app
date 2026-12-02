@@ -14,6 +14,7 @@ import { PeachText } from "../../components/text/PeachText";
 import { useSellOfferDetail } from "../../hooks/query/peach069/useSellOffer";
 import { useSellOfferTradeRequestsReceived } from "../../hooks/query/peach069/useSellOfferTradeRequests";
 import { useRoute } from "../../hooks/useRoute";
+import { useDeclareMissingOldOfferId } from "../../hooks/useOldOfferIdDeclarations";
 import { useSubmitMissingInstantTradeSignature } from "../../hooks/useSubmitMissingInstantTradeSignature";
 import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { CancelOfferPopup } from "../../popups/CancelOfferPopup";
@@ -199,6 +200,9 @@ export const BrowseTradeRequestsToMySellOffer = () => {
   const navigation = useStackNavigation();
   const { sellOffer, isLoading } = useSellOfferDetail(offerId);
   useSubmitMissingInstantTradeSignature([sellOffer]);
+  // a revived offer whose oldOfferId signature never reached the server, e.g.
+  // after a reinstall: without it its escrow can't be released or refunded
+  useDeclareMissingOldOfferId(offerId);
 
   const displayCurrency = useSettingsStore((state) => state.displayCurrency);
   const [displayedCurrency, setDisplayedCurrency] = useState<

@@ -48,7 +48,7 @@ export function useRefundSellOffer() {
       // server validates against
       const signedTx = signAndFinalizeEscrowPSBT(
         psbt,
-        getEscrowWalletForOffer(sellOffer),
+        await getEscrowWalletForOffer(sellOffer),
         sellOffer,
       );
       const [tx, txId] = [signedTx.toHex(), signedTx.getId()];

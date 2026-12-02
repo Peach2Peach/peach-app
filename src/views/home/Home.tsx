@@ -20,6 +20,7 @@ import { marketKeys } from "../../hooks/query/useMarketPrices";
 import { useCanCreateOffers } from "../../hooks/user/useCanCreateOffers";
 import { useBitcoinPrices } from "../../hooks/useBitcoinPrices";
 import { useIsMediumScreen } from "../../hooks/useIsMediumScreen";
+import { useRetryPendingOldOfferIdDeclarations } from "../../hooks/useOldOfferIdDeclarations";
 import { useRegisterPGP } from "../../hooks/useRegisterPGP";
 import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { AppPopup } from "../../popups/AppPopup";
@@ -43,6 +44,9 @@ export function Home() {
   const { isDarkMode } = useThemeStore();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   useRegisterPGP();
+  // republished offers whose oldOfferId signature did not reach the server:
+  // without it their escrow can't be released or refunded
+  useRetryPendingOldOfferIdDeclarations();
 
   const setPopup = useSetPopup();
   useFocusEffect(

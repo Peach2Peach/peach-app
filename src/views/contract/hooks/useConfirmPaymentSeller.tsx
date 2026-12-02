@@ -55,7 +55,7 @@ export function useConfirmPaymentSeller({
         // details naming this buyer, signed by both parties
         await verifyContractTradeDetails({ contract, sellOffer });
 
-        const wallet = getEscrowWalletForOffer(sellOffer);
+        const wallet = await getEscrowWalletForOffer(sellOffer);
         const { txIds } = sellOffer.funding;
         const { releaseAddress, batchReleasePsbt, releasePsbt, id } = contract;
 

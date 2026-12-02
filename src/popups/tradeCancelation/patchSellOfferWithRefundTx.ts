@@ -19,7 +19,7 @@ export async function patchSellOfferWithRefundTx(
   if (err || !isValid || !psbt) return;
 
   validateRefundAddressOwnership(psbt);
-  const signedPSBT = signPSBT(psbt, getEscrowWalletForOffer(sellOffer));
+  const signedPSBT = signPSBT(psbt, await getEscrowWalletForOffer(sellOffer));
   const { result: patchOfferResult, error: patchOfferError } =
     await peachAPI.private.offer.patchOffer({
       offerId: sellOffer.id,

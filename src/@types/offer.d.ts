@@ -68,6 +68,9 @@ type SellOffer = Omit<SellOfferDraft & Offer, "originalPaymentData"> & {
   instantTradeSignature?: string | null;
   /** owner only, revived offers: PGP signature over "<oldOfferId>-<id>" */
   oldOfferIdSignature?: string | null;
+  /** owner only: when true, the seller must validate oldOfferIdSignature
+   * before using the escrow key of oldOfferId */
+  validateOldOfferIdSignature?: boolean;
 };
 
 type BuyOfferDraft = OfferDraft & {

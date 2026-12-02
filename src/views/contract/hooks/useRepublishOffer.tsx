@@ -11,8 +11,8 @@ import { useStartRefundPopup } from "../../../popups/useStartRefundPopup";
 import { getSellOfferFromContract } from "../../../utils/contract/getSellOfferFromContract";
 import { getSellOfferIdFromContract } from "../../../utils/contract/getSellOfferIdFromContract";
 import i18n from "../../../utils/i18n";
+import { declareOldOfferId } from "../../../utils/offer/declareOldOfferId";
 import { submitInstantTradeSignature } from "../../../utils/offer/submitInstantTradeSignature";
-import { submitOldOfferIdSignature } from "../../../utils/offer/submitOldOfferIdSignature";
 import { error as logError } from "../../../utils/log/error";
 import { parseError } from "../../../utils/parseError";
 import { peachAPI } from "../../../utils/peachAPI";
@@ -69,8 +69,13 @@ async function republishOffer(contract: Contract) {
   declareInstantTrade(reviveSellOfferResult.newOfferId).catch((e) =>
     logError("instantTradeSignature: republish declaration failed", e),
   );
-  // the revived offer declares which offer it came from (never throws)
-  submitOldOfferIdSignature(reviveSellOfferResult.newOfferId);
+  // the revived offer declares which offer it came from. Remembered on this
+  // phone and retried from the home screen if it does not get through now.
+  // Not awaited (and never throws): a failure must not fail the republish
+  declareOldOfferId(
+    reviveSellOfferResult.newOfferId,
+    getSellOfferIdFromContract(contract),
+  );
   return reviveSellOfferResult;
 }
 

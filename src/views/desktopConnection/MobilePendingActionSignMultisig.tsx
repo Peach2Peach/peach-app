@@ -103,7 +103,7 @@ export const MobilePendingActionSignMultisig = () => {
         sellOffer,
       });
 
-      const wallet = getEscrowWalletForOffer(sellOffer);
+      const wallet = await getEscrowWalletForOffer(sellOffer);
 
       if (!payload.releasePsbt) throw new Error("MISSING_DATA");
       const psbt = Psbt.fromBase64(payload.releasePsbt, {

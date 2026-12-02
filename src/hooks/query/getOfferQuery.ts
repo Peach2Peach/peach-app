@@ -17,6 +17,12 @@ export async function getOfferQuery({
   if (!offer) {
     throw new Error("NOT_FOUND");
   }
+  // escrow keys are derived from the offer's own data: never accept another
+  // offer than the one asked for
+  if (String(offer.id) !== String(offerId)) {
+    error("Server returned another offer", offerId, offer.id);
+    throw new Error("NOT_FOUND");
+  }
   saveOffer(offer);
   return offer;
 }
