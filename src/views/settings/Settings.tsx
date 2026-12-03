@@ -191,7 +191,6 @@ export const Settings = () => {
           warning: !!showBackupReminder,
         },
         "networkFees",
-        "transactionBatching",
         "paymentMethods",
       ] as const,
     [showBackupReminder],
@@ -438,6 +437,7 @@ function countPendingActions(data: MobilePendingActionsData): number {
     ...(data.fundMultipleEscrowPendingActions ?? []),
     ...(data.fundEscrowContractPendingActions ?? []),
     ...(data.refundEscrowContractPendingActions ?? []),
+    ...(data.submitBuyOfferProofPendingActions ?? []),
   ].filter((item) => item.status === "pending").length;
 }
 

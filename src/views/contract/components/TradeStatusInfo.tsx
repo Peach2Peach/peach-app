@@ -8,6 +8,7 @@ import { contractIdToHex } from "../../../utils/contract/contractIdToHex";
 import { getSellOfferIdFromContract } from "../../../utils/contract/getSellOfferIdFromContract";
 import { isPaymentTooLate } from "../../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../../utils/i18n";
+import { isBuyerOnlyEscrow } from "../../../utils/offer/isBuyerOnlyEscrow";
 import { isSellOffer } from "../../../utils/offer/isSellOffer";
 import { isCashTrade } from "../../../utils/paymentMethod/isCashTrade";
 import { useContractContext } from "../context";
@@ -134,6 +135,16 @@ function getSellerStatusText({
     i18n("contract.seller.refundOrRepublish.offer", walletLabel);
   }
 
+  // escrowVersion 3: the buyer signs the refund, so once the contract has left
+  // refundTxSignatureRequired the sats are on their way back to the seller
+  if (
+    isBuyerOnlyEscrow(contract) &&
+    contract.canceled &&
+    (sellOffer?.refunded || contract.tradeStatus === "tradeCanceled")
+  ) {
+    return i18n("contract.seller.refund.refundedByBuyer", walletLabel);
+  }
+
   const isResolved = sellOffer?.refunded || sellOffer?.newOfferId;
   if (isResolved) {
     if (sellOffer.newOfferId) {
@@ -143,6 +154,13 @@ function getSellerStatusText({
   }
   if (hasDisputeWinner) {
     return getSellerDisputeStatusText(contract);
+  }
+
+  if (
+    contract.tradeStatus === "refundTxSignatureRequired" &&
+    isBuyerOnlyEscrow(contract)
+  ) {
+    return i18n("contract.seller.refund.waitingForBuyer");
   }
 
   const isRepublishAvailable =

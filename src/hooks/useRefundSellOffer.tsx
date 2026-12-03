@@ -48,7 +48,7 @@ export function useRefundSellOffer() {
       // server validates against
       const signedTx = signAndFinalizeEscrowPSBT(
         psbt,
-        getEscrowWalletForOffer(sellOffer),
+        await getEscrowWalletForOffer(sellOffer),
         sellOffer,
       );
       const [tx, txId] = [signedTx.toHex(), signedTx.getId()];
@@ -202,9 +202,17 @@ function CloseAction() {
             />,
           );
         } else {
-          navigation.navigate("homeScreen", {
-            screen: "yourTrades",
-            params: { tab: "yourTrades.history" },
+          navigation.reset({
+            index: 0,
+            routes: [
+              {
+                name: "homeScreen",
+                params: {
+                  screen: "yourTrades",
+                  params: { tab: "yourTrades.history" },
+                },
+              },
+            ],
           });
         }
       }}

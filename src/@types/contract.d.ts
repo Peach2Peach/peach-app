@@ -45,9 +45,30 @@ type Contract = {
   lastReminderSent?: PaymentReminder;
 
   escrow: string;
-  /** 2 = single-sig taproot escrow, 0/1/undefined = legacy P2WSH escrow */
+  /** 3 = single-sig taproot escrow only the buyer can spend, 2 = same but only
+   * the seller, 0/1/undefined = legacy P2WSH escrow */
   escrowVersion?: number;
+  /** escrowVersion 3, for the buyer, once the escrow is funded */
+  buyerOnlyEscrowRelease?: { peachFeeAddress?: string; peachFeeSats: number };
+  /** the Buy Offer the contract came from, whose key controls escrowVersion 3 */
+  buyOffer69Id?: number;
   releaseAddress: string;
+  /** seller only: signed by the release address key */
+  releaseAddressMessageSignature?: string;
+  /** seller only: same message, signed by the buyer's Peach ID key */
+  peachUserSignature?: string;
+  /** seller only: when true, the seller must validate the buyer's release
+   * address proofs before confirming the payment */
+  mustValidateBuyerReleaseProofs?: boolean;
+  /** seller only: when true, the seller must validate the encrypted trade
+   * details before releasing the escrow (skipped for instant trades) */
+  validateEncryptedTradeDetails?: boolean;
+  /** armored PGP message of the trade details, encrypted to the seller */
+  encryptedTradeDetails?: string;
+  /** armored detached PGP signature by the buyer over the trade details plaintext */
+  encryptedTradeDetailsBuyerSignature?: string;
+  /** armored detached PGP signature by the seller over the same plaintext */
+  encryptedTradeDetailsSellerSignature?: string;
   releaseTransaction?: string;
   releaseTxId?: string;
 

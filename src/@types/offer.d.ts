@@ -64,6 +64,13 @@ type SellOffer = Omit<SellOfferDraft & Offer, "originalPaymentData"> & {
   newOfferId?: string;
   prices?: Pricebook;
   derivationPathVersion?: number;
+  /** owner only: signed instant trade declaration, null if not signed yet */
+  instantTradeSignature?: string | null;
+  /** owner only, revived offers: PGP signature over "<oldOfferId>-<id>" */
+  oldOfferIdSignature?: string | null;
+  /** owner only: when true, the seller must validate oldOfferIdSignature
+   * before using the escrow key of oldOfferId */
+  validateOldOfferIdSignature?: boolean;
 };
 
 type BuyOfferDraft = OfferDraft & {
@@ -91,4 +98,6 @@ type BuyOffer = Omit<BuyOfferDraft & Offer, "originalPaymentData"> & {
 
 type BuyOffer69 = Omit<BuyOffer69Draft & Offer, "originalPaymentData"> & {
   message: string;
+  /** owner only: null until submitted. Absent on other users' offers */
+  publicKey?: string | null;
 };

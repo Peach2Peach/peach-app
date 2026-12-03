@@ -1,4 +1,8 @@
+import { useMutation } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { ConfirmSlider } from "../../components/inputs/confirmSlider/ConfirmSlider";
+import { useOnBuyerRefunded } from "../../hooks/useAutoRefundBuyerOnlyEscrows";
+import { useShowErrorBanner } from "../../hooks/useShowErrorBanner";
 import { ClosePopupAction } from "../../components/popup/actions/ClosePopupAction";
 import { useClosePopup, useSetPopup } from "../../components/popup/GlobalPopup";
 import { PopupAction } from "../../components/popup/PopupAction";
@@ -13,13 +17,15 @@ import { useCancelContract } from "../../popups/tradeCancelation/useCancelContra
 import { useStartRefundPopup } from "../../popups/useStartRefundPopup";
 import tw from "../../styles/tailwind";
 import { getMessageToSignForAddress } from "../../utils/account/getMessageToSignForAddress";
+import { signWithPeachUserKey } from "../../utils/account/signWithPeachUserKey";
+import { getBuyerOnlyEscrowReleaseTx } from "../../utils/contract/getBuyerOnlyEscrowReleaseTx";
 import { getSellOfferIdFromContract } from "../../utils/contract/getSellOfferIdFromContract";
+import { refundBuyerOnlyEscrow } from "../../utils/contract/refundBuyerOnlyEscrow";
 import { isPaymentTooLate } from "../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../utils/i18n";
-import { error } from "../../utils/log/error";
 import { isSellOffer } from "../../utils/offer/isSellOffer";
 import { peachAPI } from "../../utils/peachAPI";
-import { AddressIndex } from "../../utils/wallet/bdkShim";
+import { getNewReleaseAddress } from "../../utils/wallet/getNewReleaseAddress";
 import { peachWallet } from "../../utils/wallet/setWallet";
 import { useContractContext } from "./context";
 import { useConfirmPaymentSeller } from "./hooks/useConfirmPaymentSeller";
@@ -57,6 +63,33 @@ export function RefundEscrowSlider() {
   );
 }
 
+/**
+ * @description escrowVersion 3: only the buyer can spend the escrow, so a
+ * canceled trade needs their signature to give the seller their sats back.
+ * It is signed automatically as soon as the screen opens; refundBuyerOnlyEscrow
+ * checks the fresh contract and the server first, and does nothing unless a
+ * refund is really due. Renders nothing.
+ */
+export function AutoBuyerRefund() {
+  const { contract } = useContractContext();
+  const showErrorBanner = useShowErrorBanner();
+  const onBuyerRefunded = useOnBuyerRefunded();
+  const { mutate } = useMutation({
+    mutationFn: (contractId: string) => refundBuyerOnlyEscrow(contractId),
+    onError: (err: Error) => showErrorBanner(err),
+    onSuccess: (result, contractId) => {
+      if (result === "refunded") onBuyerRefunded(contractId);
+    },
+  });
+
+  // once per screen visit, so a failure doesn't turn into a retry loop
+  useEffect(() => {
+    mutate(contract.id);
+  }, [contract.id, mutate]);
+
+  return null;
+}
+
 export function PaymentMadeSlider() {
   const { contractId } = useRoute<"contract">().params;
   const { contract } = useContractContext();
@@ -71,6 +104,9 @@ export function PaymentMadeSlider() {
           const { error: err } =
             await peachAPI.private.contract.confirmPaymentBuyer({
               contractId,
+              buyerOnlyEscrowReleaseTx: await getBuyerOnlyEscrowReleaseTx({
+                contractId,
+              }),
             });
           if (err) throw new Error(err.error);
 
@@ -86,55 +122,9 @@ export function PaymentMadeSlider() {
             throw Error("Self User69 is not defined");
           }
 
-          let releaseAddress: string;
-          let index: number;
-
-          try {
-            if (selfUser69.lastAddressUsedIndex === undefined) {
-              const getAddressResult = await peachWallet.getAddress(
-                AddressIndex.New,
-                "external",
-                true,
-              );
-              releaseAddress = getAddressResult.address;
-              index = getAddressResult.index;
-            } else {
-              const getAddressResult = await peachWallet.getAddress(
-                AddressIndex.LastUnused,
-                "external",
-                true,
-              );
-              if (getAddressResult.index > selfUser69.lastAddressUsedIndex) {
-                releaseAddress = getAddressResult.address;
-                index = getAddressResult.index;
-              } else {
-                while (true) {
-                  const getNewAddressResult = await peachWallet.getAddress(
-                    AddressIndex.New,
-                    "external",
-                    true,
-                  );
-                  if (
-                    getNewAddressResult.index > selfUser69.lastAddressUsedIndex
-                  ) {
-                    releaseAddress = getNewAddressResult.address;
-                    index = getNewAddressResult.index;
-                    break;
-                  }
-                }
-              }
-            }
-          } catch (e) {
-            // The BDK wallet can fail to resolve an address at this step. Fall
-            // back to deriving the next address directly from the JS wallet so
-            // the buyer can still confirm payment.
-            error("PaymentMadeSlider - getAddress failed, using JS wallet", e);
-            index =
-              selfUser69.lastAddressUsedIndex === undefined
-                ? 0
-                : selfUser69.lastAddressUsedIndex + 1;
-            releaseAddress = peachWallet.getAddressFromJsWallet(index);
-          }
+          const { address: releaseAddress, index } = getNewReleaseAddress(
+            selfUser69.lastAddressUsedIndex,
+          );
 
           const message = getMessageToSignForAddress(
             selfUser.id,
@@ -145,17 +135,19 @@ export function PaymentMadeSlider() {
             message,
             index,
           );
+          const peachUserSignature = signWithPeachUserKey(message);
           const { error: err } =
             await peachAPI.private.contract.confirmPaymentBuyer({
               contractId,
               releaseAddress,
               releaseAddressMessageSignature,
+              peachUserSignature,
+              buyerOnlyEscrowReleaseTx: await getBuyerOnlyEscrowReleaseTx({
+                contractId,
+                releaseAddress,
+              }),
             });
           if (err) throw new Error(err.error);
-
-          peachAPI.private.peach069.setLastAddressUsedIndexOnSelfUser69({
-            index,
-          });
         }
       },
     },

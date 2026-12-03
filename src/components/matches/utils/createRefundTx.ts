@@ -12,7 +12,7 @@ export const createRefundTx = async (
   const { isValid, psbt } = checkRefundPSBT(refundTx, offer);
   if (isValid && psbt) {
     validateRefundAddressOwnership(psbt);
-    const signedPSBT = signPSBT(psbt, getEscrowWalletForOffer(offer));
+    const signedPSBT = signPSBT(psbt, await getEscrowWalletForOffer(offer));
     const { result: patchOfferResult } =
       await peachAPI.private.offer.patchOffer({
         offerId: offer.id,

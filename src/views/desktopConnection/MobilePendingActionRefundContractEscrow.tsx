@@ -67,7 +67,7 @@ export const MobilePendingActionRefundContractEscrow = () => {
         throw new Error(err || "Invalid PSBT");
       }
       validateRefundAddressOwnership(psbt);
-      const wallet = getEscrowWalletForOffer(sellOffer);
+      const wallet = await getEscrowWalletForOffer(sellOffer);
 
       const signatures = signEscrowPSBT(psbt, wallet, payload);
 

@@ -11,6 +11,9 @@ import { useStartRefundPopup } from "../../../popups/useStartRefundPopup";
 import { getSellOfferFromContract } from "../../../utils/contract/getSellOfferFromContract";
 import { getSellOfferIdFromContract } from "../../../utils/contract/getSellOfferIdFromContract";
 import i18n from "../../../utils/i18n";
+import { declareOldOfferId } from "../../../utils/offer/declareOldOfferId";
+import { submitInstantTradeSignature } from "../../../utils/offer/submitInstantTradeSignature";
+import { error as logError } from "../../../utils/log/error";
 import { parseError } from "../../../utils/parseError";
 import { peachAPI } from "../../../utils/peachAPI";
 
@@ -62,6 +65,17 @@ async function republishOffer(contract: Contract) {
   if (!reviveSellOfferResult || err) {
     throw new Error(err?.error || "Could not republish offer");
   }
+  // not awaited: a failure here must not fail the republish
+  declareInstantTrade(reviveSellOfferResult.newOfferId).catch((e) =>
+    logError("instantTradeSignature: republish declaration failed", e),
+  );
+  // the revived offer declares which offer it came from. Remembered on this
+  // phone and retried from the home screen if it does not get through now.
+  // Not awaited (and never throws): a failure must not fail the republish
+  declareOldOfferId(
+    reviveSellOfferResult.newOfferId,
+    getSellOfferIdFromContract(contract),
+  );
   return reviveSellOfferResult;
 }
 
@@ -93,4 +107,20 @@ function RepublishedOfferPopup({
       }
     />
   );
+}
+
+/**
+ * the republished offer gets a new id, so it needs its own instant trade
+ * declaration, decided from the new offer's own payment data.
+ */
+async function declareInstantTrade(sellOfferId: string) {
+  const { result: newOffer } = await peachAPI.private.peach069.getSellOfferById(
+    { sellOfferId },
+  );
+  if (!newOffer) {
+    logError("instantTradeSignature: republished offer not found");
+    return;
+  }
+  if (newOffer.instantTradeSignature) return;
+  await submitInstantTradeSignature(newOffer);
 }

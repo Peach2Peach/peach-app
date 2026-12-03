@@ -13,7 +13,11 @@ import { LoadingScreen } from "../loading/LoadingScreen";
 import tw from "../../styles/tailwind";
 import { contractIdToHex } from "../../utils/contract/contractIdToHex";
 import { getSellOfferFromContract } from "../../utils/contract/getSellOfferFromContract";
+import { verifyBuyerReleaseAddress } from "../../utils/contract/verifyBuyerReleaseAddress";
+import { verifyContractTradeDetailsById } from "../../utils/contract/verifyContractTradeDetails";
+import { verifyReleasePSBT } from "../../utils/contract/verifyReleasePSBT";
 import i18n from "../../utils/i18n";
+import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
 import { isSingleSigEscrow } from "../../utils/offer/isSingleSigEscrow";
 import { peachAPI } from "../../utils/peachAPI";
 import { getEscrowWalletForOffer } from "../../utils/wallet/getEscrowWalletForOffer";
@@ -49,6 +53,15 @@ export const MobilePendingActionSignMultisig = () => {
     return <></>;
   }
 
+  const navigateToSuccess = () =>
+    navigation.reset({
+      index: 1,
+      routes: [
+        { name: "homeScreen", params: { screen: "home" } },
+        { name: "mobilePendingActionSignMultisigSuccess" },
+      ],
+    });
+
   const confirmFunction = async () => {
     setIsConfirming(true);
     try {
@@ -58,17 +71,53 @@ export const MobilePendingActionSignMultisig = () => {
 
       if (!sellOffer) throw new Error("SELL_OFFER_NOT_FOUND");
 
-      const wallet = getEscrowWalletForOffer(sellOffer);
-
       // the payload itself says which escrow this is - anything other than 2
       // takes the legacy path
       const payload: ReleasePendingActionPayload = JSON.parse(
         mobilePendingAction.payload,
       );
 
+      verifyBuyerReleaseAddress({
+        mustValidate: payload.mustValidateBuyerReleaseProofs,
+        buyerId: payload.buyerId,
+        releaseAddress: payload.releaseAddress,
+        releaseAddressMessageSignature: payload.releaseAddressMessageSignature,
+        peachUserSignature: payload.peachUserSignature,
+      });
+
+      // the buyer already signed the release when marking the payment as made
+      if (isBuyerOnlyEscrow(sellOffer)) {
+        const { error: buyerOnlyError } =
+          await peachAPI.private.peach069.postMobilePendingActionPaymentConfirmed(
+            { id },
+          );
+        if (buyerOnlyError) throw new Error(buyerOnlyError.error);
+        navigateToSuccess();
+        return;
+      }
+
+      // a contract from a (non instant trade) sell offer must carry trade
+      // details naming this buyer, signed by both parties
+      await verifyContractTradeDetailsById({
+        contractId: mobilePendingAction.contractId,
+        sellOffer,
+      });
+
+      const wallet = await getEscrowWalletForOffer(sellOffer);
+
+      if (!payload.releasePsbt) throw new Error("MISSING_DATA");
       const psbt = Psbt.fromBase64(payload.releasePsbt, {
         network: getNetwork(),
       });
+
+      // the release address only comes (already verified above) when the
+      // server requires the proofs: only then check the PSBT pays it
+      const releaseAddress =
+        payload.mustValidateBuyerReleaseProofs === true
+          ? payload.releaseAddress
+          : undefined;
+      const { txIds } = sellOffer.funding;
+      verifyReleasePSBT(psbt, txIds, releaseAddress);
 
       // batching needs Peach to co-sign, which is impossible without a Peach
       // key, so it is off for escrowVersion 2 and nothing is sent back
@@ -78,6 +127,7 @@ export const MobilePendingActionSignMultisig = () => {
           : undefined;
 
       if (batchPsbt) {
+        verifyReleasePSBT(batchPsbt, txIds, releaseAddress);
         signPSBT(batchPsbt, wallet);
       }
 
@@ -93,13 +143,7 @@ export const MobilePendingActionSignMultisig = () => {
         );
       if (err) throw new Error(err.error);
 
-      navigation.reset({
-        index: 1,
-        routes: [
-          { name: "homeScreen", params: { screen: "home" } },
-          { name: "mobilePendingActionSignMultisigSuccess" },
-        ],
-      });
+      navigateToSuccess();
     } catch (err) {
       refetch();
       setIsConfirming(false);

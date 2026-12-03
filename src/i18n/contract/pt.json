@@ -259,5 +259,9 @@
   "contract.summary.mpesa_phone": "Número de telefone",
   "contract.chatAvailableOnceEscrowFunded": "o Chat estará disponível assim que o depósito for financiado"
 
-
+,
+  "contract.seller.refund.waitingForBuyer": "A negociação foi cancelada. Só o comprador pode reembolsar este escrow, por isso está a aguardar a assinatura dele.",
+  "contract.seller.refund.refundedByBuyer": "A negociação foi cancelada e o comprador reembolsou o escrow para a sua $0.",
+  "contract.buyer.refundEscrow.success.title": "reembolso enviado",
+  "contract.buyer.refundEscrow.success.text": "O reembolso foi assinado e os sats estão a voltar para o vendedor."
 }

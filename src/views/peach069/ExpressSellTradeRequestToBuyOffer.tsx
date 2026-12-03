@@ -1,3 +1,7 @@
+import {
+  getRecipientPgpPublicKeys,
+  getUserProvenPgpPublicKeys,
+} from "../../utils/account/getProvenPgpPublicKeys";
 import { ESCROW_VERSION } from "../../../peach-api";
 import { Screen } from "../../components/Screen";
 import { useBuyOfferDetail } from "../../hooks/query/peach069/useBuyOffer";
@@ -14,10 +18,13 @@ import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { cleanPaymentData } from "../../utils/paymentMethod/cleanPaymentData";
 import { encryptPaymentData } from "../../utils/paymentMethod/encryptPaymentData";
 import { peachAPI } from "../../utils/peachAPI";
+import { peachWallet } from "../../utils/wallet/setWallet";
+import tw from "../../styles/tailwind";
 import { signAndEncrypt } from "../../utils/pgp/signAndEncrypt";
 import { decryptSymmetricKey } from "../contract/helpers/decryptSymmetricKey";
 import { LoadingScreen } from "../loading/LoadingScreen";
 import { ExpressFlowTradeRequestToOffer } from "./ExpressFlowTradeRequestToOffer";
+import { TradingConditionsBanner } from "./components/TradingConditionsBanner";
 
 const goToChat = async (
   navigation: StackNavigation,
@@ -65,7 +72,7 @@ const performTradeRequestFunction = async ({
   buyOfferTradeRequestPerformedBySelfUserRefetch: Function;
   handleError: Function;
 }): Promise<boolean> => {
-  // if (!peachWallet) throw Error("Peach Wallet not ready");
+  if (!peachWallet) throw Error("Peach Wallet not ready");
   if (
     !selectedPaymentData ||
     !selectedCurrency ||
@@ -74,20 +81,18 @@ const performTradeRequestFunction = async ({
     !offerOwnerUser
   )
     throw Error("values not ready");
-  // const { address: returnAddress } = await peachWallet.getAddress();
+  const { address: returnAddress } =
+    await peachWallet.getLastUnusedAddressInternal();
 
   const symmetricKey = (await getRandom(SYMMETRIC_KEY_BYTES)).toString("hex");
   const { encrypted, signature } = await signAndEncrypt(
     symmetricKey,
-    [
-      ...selfUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-      ...offerOwnerUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-    ].join("\n"),
+    getRecipientPgpPublicKeys([selfUser, offerOwnerUser]),
   );
 
   const decryptionResult = await decryptSymmetricKey(encrypted, signature, [
-    ...selfUser.pgpPublicKeys,
-    ...offerOwnerUser.pgpPublicKeys,
+    ...getUserProvenPgpPublicKeys(selfUser),
+    ...getUserProvenPgpPublicKeys(offerOwnerUser),
   ]);
   if (!decryptionResult)
     throw Error("Couldnt decrypt the created symmetric key");
@@ -110,7 +115,7 @@ const performTradeRequestFunction = async ({
       symmetricKeySignature: signature,
       maxMiningFeeRate: maxMiningFeeRate,
       escrowVersion: ESCROW_VERSION,
-      // returnAddress,
+      returnAddress,
     },
   );
 
@@ -164,7 +169,7 @@ const performInstantTrade = async ({
   handleError: Function;
 }): Promise<void> => {
   {
-    // if (!peachWallet) throw Error("Peach Wallet not ready");
+    if (!peachWallet) throw Error("Peach Wallet not ready");
     if (
       !selectedPaymentData ||
       !selectedCurrency ||
@@ -173,20 +178,18 @@ const performInstantTrade = async ({
       !offerOwnerUser
     )
       throw Error("values not ready");
-    // const { address: returnAddress, index } = await peachWallet.getAddress();
+    const { address: returnAddress } =
+      await peachWallet.getLastUnusedAddressInternal();
 
     const symmetricKey = (await getRandom(SYMMETRIC_KEY_BYTES)).toString("hex");
     const { encrypted, signature } = await signAndEncrypt(
       symmetricKey,
-      [
-        ...selfUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-        ...offerOwnerUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-      ].join("\n"),
+      getRecipientPgpPublicKeys([selfUser, offerOwnerUser]),
     );
 
     const decryptionResult = await decryptSymmetricKey(encrypted, signature, [
-      ...selfUser.pgpPublicKeys,
-      ...offerOwnerUser.pgpPublicKeys,
+      ...getUserProvenPgpPublicKeys(selfUser),
+      ...getUserProvenPgpPublicKeys(offerOwnerUser),
     ]);
     if (!decryptionResult)
       throw Error("Couldnt decrypt the created symmetric key");
@@ -209,7 +212,7 @@ const performInstantTrade = async ({
         symmetricKeySignature: signature,
         maxMiningFeeRate: maxMiningFeeRate,
         escrowVersion: ESCROW_VERSION,
-        // returnAddress,
+        returnAddress,
       });
 
     if (instantTradeResp.error) {
@@ -370,6 +373,7 @@ export function ExpressSellTradeRequestToBuyOffer() {
     return <LoadingScreen />;
   return (
     <Screen showTradingLimit header={offerIdToHex(String(buyOffer.id))}>
+      <TradingConditionsBanner audience="seller" style={tw`mb-2`} />
       <ExpressFlowTradeRequestToOffer
         offer={buyOffer}
         onTradeRequestDisappearingFunction={onTradeRequestDisappearing}

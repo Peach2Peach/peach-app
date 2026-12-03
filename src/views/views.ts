@@ -26,6 +26,8 @@ import { MobilePendingActionRefund } from "./desktopConnection/MobilePendingActi
 import { MobilePendingActionRefundContractEscrow } from "./desktopConnection/MobilePendingActionRefundContractEscrow";
 import { MobilePendingActionRefundContractEscrowSuccess } from "./desktopConnection/MobilePendingActionRefundContractEscrowSuccess";
 import { MobilePendingActionRefundSuccess } from "./desktopConnection/MobilePendingActionRefundSuccess";
+import { MobilePendingActionSubmitBuyOfferProof } from "./desktopConnection/MobilePendingActionSubmitBuyOfferProof";
+import { MobilePendingActionSubmitBuyOfferProofSuccess } from "./desktopConnection/MobilePendingActionSubmitBuyOfferProofSuccess";
 import { MobilePendingActionRevealAddress } from "./desktopConnection/MobilePendingActionRevealAddress";
 import { MobilePendingActionRevealAddressSuccess } from "./desktopConnection/MobilePendingActionRevealAddressSuccess";
 import { MobilePendingActionSignMultisig } from "./desktopConnection/MobilePendingActionSignMultisig";
@@ -67,7 +69,6 @@ import { NodeSetup } from "./settings/NodeSetup";
 import { PayoutAddress } from "./settings/PayoutAddress";
 import { PinCodeSetup } from "./settings/PinCodeSetup";
 import { RefundAddress } from "./settings/RefundAddress";
-import { TransactionBatching } from "./settings/TransactionBatching";
 import { AboutPeach } from "./settings/aboutPeach/AboutPeach";
 import { BitcoinProducts } from "./settings/aboutPeach/BitcoinProducts";
 import { PeachFees } from "./settings/aboutPeach/PeachFees";
@@ -196,7 +197,6 @@ const settings: ViewType[] = [
   { name: "paymentMethods", component: PaymentMethods },
   { name: "peachFees", component: PeachFees },
   { name: "networkFees", component: NetworkFees },
-  { name: "transactionBatching", component: TransactionBatching },
   { name: "socials", component: Socials },
 ];
 
@@ -325,6 +325,14 @@ const desktopConnection: ViewType[] = [
   {
     name: "mobilePendingActionRefundContractEscrowSuccess",
     component: MobilePendingActionRefundContractEscrowSuccess,
+  },
+  {
+    name: "mobilePendingActionSubmitBuyOfferProof",
+    component: MobilePendingActionSubmitBuyOfferProof,
+  },
+  {
+    name: "mobilePendingActionSubmitBuyOfferProofSuccess",
+    component: MobilePendingActionSubmitBuyOfferProofSuccess,
   },
 ];
 

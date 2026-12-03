@@ -17,12 +17,12 @@ import { getSellOfferIdFromContract } from "../../utils/contract/getSellOfferIdF
 import { isPaymentTooLate } from "../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../utils/i18n";
 import { isSellOffer } from "../../utils/offer/isSellOffer";
+import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
 import { isSingleSigEscrow } from "../../utils/offer/isSingleSigEscrow";
 import { isCashTrade } from "../../utils/paymentMethod/isCashTrade";
 import {
   ChatButton,
   NewOfferButton,
-  PayoutPendingButton,
   ProvideEmailButton,
 } from "./ContractButtons";
 import {
@@ -30,6 +30,7 @@ import {
   ExtendTimerSlider,
   PaymentMadeSlider,
   PaymentReceivedSlider,
+  AutoBuyerRefund,
   RefundEscrowSlider,
   ReleaseEscrowSlider,
   RepublishOfferSlider,
@@ -128,28 +129,16 @@ function ContractStatusInfo() {
 }
 
 function ContractButtons() {
-  const { contract, view } = useContractContext();
-  const { isEmailRequired, batchInfo, releaseTxId } = contract;
+  const { contract } = useContractContext();
+  const { isEmailRequired } = contract;
   const { offer } = useOfferDetail(
     contract ? getOfferIdFromContract(contract) : "",
   );
   return (
     <>
-      {shouldShowPayoutPending(view, batchInfo, releaseTxId) && (
-        <PayoutPendingButton />
-      )}
       {!!isEmailRequired && <ProvideEmailButton />}
       {!!offer && isSellOffer(offer) && offer?.newOfferId && <NewOfferButton />}
     </>
-  );
-}
-function shouldShowPayoutPending(
-  view: string,
-  batchInfo: BatchInfo | undefined,
-  releaseTxId: string | undefined,
-) {
-  return (
-    view === "buyer" && !!batchInfo && !batchInfo.completed && !releaseTxId
   );
 }
 
@@ -160,6 +149,10 @@ function BuyerSliders() {
 
   if (tradeStatus === "confirmCancelation") {
     return <ResolveCancelRequestSliders />;
+  }
+  // the refund is signed automatically, there is nothing to press
+  if (isBuyerOnlyEscrow(contract) && contract.canceled) {
+    return <AutoBuyerRefund />;
   }
   if (requiredAction === "sendPayment") {
     return <PaymentMadeSlider />;
@@ -196,6 +189,22 @@ function SellerSliders() {
     );
   }
   if (requiredAction === "confirmPayment") return <PaymentReceivedSlider />;
+
+  // only the buyer can spend this escrow, so the seller can just wait
+  if (
+    isBuyerOnlyEscrow(contract) &&
+    (tradeStatus === "wrongAmountFundedOnContractRefundWaiting" ||
+      tradeStatus === "refundOrReviveRequired" ||
+      tradeStatus === "refundTxSignatureRequired")
+  ) {
+    return (
+      <ConfirmSlider
+        enabled={false}
+        onConfirm={() => null}
+        label1={i18n("offer.requiredAction.waiting", i18n("buyer"))}
+      />
+    );
+  }
 
   if (tradeStatus === "wrongAmountFundedOnContractRefundWaiting") {
     return (

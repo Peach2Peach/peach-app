@@ -1,3 +1,4 @@
+import { getUserProvenPgpPublicKeys } from "../../utils/account/getProvenPgpPublicKeys";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { SellOffer69TradeRequest } from "../../../peach-api/src/@types/offer";
@@ -13,6 +14,8 @@ import { PeachText } from "../../components/text/PeachText";
 import { useSellOfferDetail } from "../../hooks/query/peach069/useSellOffer";
 import { useSellOfferTradeRequestsReceived } from "../../hooks/query/peach069/useSellOfferTradeRequests";
 import { useRoute } from "../../hooks/useRoute";
+import { useDeclareMissingOldOfferId } from "../../hooks/useOldOfferIdDeclarations";
+import { useSubmitMissingInstantTradeSignature } from "../../hooks/useSubmitMissingInstantTradeSignature";
 import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { CancelOfferPopup } from "../../popups/CancelOfferPopup";
 import { HelpPopup } from "../../popups/HelpPopup";
@@ -23,12 +26,19 @@ import { StackNavigation } from "../../utils/navigation/handlePushNotification";
 import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { cleanPaymentData } from "../../utils/paymentMethod/cleanPaymentData";
 import { encryptPaymentData } from "../../utils/paymentMethod/encryptPaymentData";
+import { error as logError } from "../../utils/log/error";
 import { peachAPI } from "../../utils/peachAPI";
 import { decrypt } from "../../utils/pgp/decrypt";
 import { getExpiryString } from "../../utils/string/msToLongerTimer";
+import { getDefaultOfferCurrency } from "../../utils/paymentMethod/getDefaultOfferCurrency";
+import { useSettingsStore } from "../../store/settingsStore/useSettingsStore";
 import { decryptSymmetricKey } from "../contract/helpers/decryptSymmetricKey";
 import { hasValidSignature } from "../contract/helpers/hasValidSignature";
 import { LoadingScreen } from "../loading/LoadingScreen";
+import {
+  countersignEncryptedTradeDetails,
+  isInvalidTradeDetailsError,
+} from "./helpers/countersignEncryptedTradeDetails";
 
 const rejectTradeRequest = async (
   sellOfferId: string,
@@ -53,7 +63,7 @@ const goToChat = async (
 };
 
 const acceptTradeRequest = async (
-  sellOffer: Pick<SellOffer, "id" | "paymentData">,
+  sellOffer: Pick<SellOffer, "id" | "paymentData" | "amount">,
   tradeRequest: SellOffer69TradeRequest,
   selfUser: User,
   navigation: StackNavigation,
@@ -67,6 +77,32 @@ const acceptTradeRequest = async (
 
   if (!pgpPubKeysOfRequestingUser)
     throw Error("missing requesting user pgp keys");
+
+  // the seller countersigns the buyer's trade details, only after checking
+  // they are authentic and describe this exact trade
+  let encryptedTradeDetailsSellerSignature: string;
+  try {
+    encryptedTradeDetailsSellerSignature =
+      await countersignEncryptedTradeDetails({
+        encryptedTradeDetails: tradeRequest.encryptedTradeDetails,
+        encryptedTradeDetailsBuyerSignature:
+          tradeRequest.encryptedTradeDetailsBuyerSignature,
+        buyerPgpPublicKeys: pgpPubKeysOfRequestingUser,
+        expected: {
+          seller: selfUser.id,
+          buyer: tradeRequest.userId,
+          offerId: sellOffer.id,
+          amount: sellOffer.amount,
+          paymentMethod: tradeRequest.paymentMethod,
+          currency: tradeRequest.currency,
+        },
+      });
+  } catch (e) {
+    if (!isInvalidTradeDetailsError(e)) throw e;
+    logError("refusing to countersign trade details", tradeRequest.userId, e);
+    handleError({ error: "INVALID_TRADE_DETAILS" });
+    return;
+  }
 
   const selfEncryptedPaymentData =
     sellOffer.paymentData[tradeRequest.paymentMethod as PaymentMethod]
@@ -113,7 +149,12 @@ const acceptTradeRequest = async (
   const symmetricKey = await decryptSymmetricKey(
     tradeRequest.symmetricKeyEncrypted,
     tradeRequest.symmetricKeySignature,
-    [...selfUser.pgpPublicKeys, ...pgpPubKeysOfRequestingUser],
+    // only the requesting user (the buyer) creates and signs this key: accepting
+    // our own keys too would let a key we signed in another trade be replayed
+    getUserProvenPgpPublicKeys({
+      id: tradeRequest.userId,
+      pgpPublicKeys: pgpPubKeysOfRequestingUser,
+    }),
   );
 
   if (!symmetricKey) throw Error("error decrypting symmetric key");
@@ -129,6 +170,7 @@ const acceptTradeRequest = async (
       userId: tradeRequest.userId,
       paymentDataEncrypted: encryptedPaymentData.encrypted,
       paymentDataSignature: encryptedPaymentData.signature,
+      encryptedTradeDetailsSellerSignature,
     });
 
   if (error) handleError(error);
@@ -157,7 +199,12 @@ export const BrowseTradeRequestsToMySellOffer = () => {
   const { offerId } = useRoute<"browseTradeRequestsToMySellOffer">().params;
   const navigation = useStackNavigation();
   const { sellOffer, isLoading } = useSellOfferDetail(offerId);
+  useSubmitMissingInstantTradeSignature([sellOffer]);
+  // a revived offer whose oldOfferId signature never reached the server, e.g.
+  // after a reinstall: without it its escrow can't be released or refunded
+  useDeclareMissingOldOfferId(offerId);
 
+  const displayCurrency = useSettingsStore((state) => state.displayCurrency);
   const [displayedCurrency, setDisplayedCurrency] = useState<
     Currency | undefined
   >(undefined);
@@ -167,7 +214,7 @@ export const BrowseTradeRequestsToMySellOffer = () => {
       setDisplayedCurrency(
         sellOffer === undefined
           ? undefined
-          : (Object.keys(sellOffer?.meansOfPayment ?? {})[0] as Currency),
+          : getDefaultOfferCurrency(sellOffer.meansOfPayment, displayCurrency),
       );
     }
   }, [sellOffer]);
@@ -234,6 +281,7 @@ export const BrowseTradeRequestsToMySellOffer = () => {
           <NoMatchesYet
             offer={sellOffer}
             setDisplayedCurrency={setDisplayedCurrency}
+            displayedCurrency={displayedCurrency}
           />
         )}
       </PeachScrollView>
@@ -249,9 +297,11 @@ export const BrowseTradeRequestsToMySellOffer = () => {
 function NoMatchesYet({
   offer,
   setDisplayedCurrency,
+  displayedCurrency,
 }: {
   offer: SellOffer;
   setDisplayedCurrency: Function;
+  displayedCurrency: Currency;
 }) {
   return (
     <View style={tw`gap-8`}>
@@ -263,6 +313,7 @@ function NoMatchesYet({
         offer={offer}
         walletLabel={<WalletLabel address={offer.returnAddress} />}
         setDisplayedCurrency={setDisplayedCurrency}
+        displayedCurrency={displayedCurrency}
       />
     </View>
   );

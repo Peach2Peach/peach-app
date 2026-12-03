@@ -1,6 +1,11 @@
+import {
+  getRecipientPgpPublicKeys,
+  getUserProvenPgpPublicKeys,
+} from "../../utils/account/getProvenPgpPublicKeys";
 import { Screen } from "../../components/Screen";
 import { useCanInstantTradeWithSellOffer } from "../../hooks/query/peach069/useCanInstantTradeWithSellOffer";
 import { useSellOfferDetail } from "../../hooks/query/peach069/useSellOffer";
+import { useMarketPrices } from "../../hooks/query/useMarketPrices";
 import { useSellOfferTradeRequestBySelfUser } from "../../hooks/query/peach069/useSellOfferTradeRequestBySelfUser";
 import { useSelfUser } from "../../hooks/query/useSelfUser";
 import { useRoute } from "../../hooks/useRoute";
@@ -8,6 +13,7 @@ import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { getHashedPaymentData } from "../../store/offerPreferenes/helpers/getHashedPaymentData";
 import { getRandom } from "../../utils/crypto/getRandom";
 import { StackNavigation } from "../../utils/navigation/handlePushNotification";
+import { getOfferPrice } from "../../utils/offer/getOfferPrice";
 import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { cleanPaymentData } from "../../utils/paymentMethod/cleanPaymentData";
 import { encryptPaymentData } from "../../utils/paymentMethod/encryptPaymentData";
@@ -18,6 +24,7 @@ import tw from "../../styles/tailwind";
 import { LoadingScreen } from "../loading/LoadingScreen";
 
 import { ExpressFlowTradeRequestToOffer } from "./ExpressFlowTradeRequestToOffer";
+import { createEncryptedTradeDetails } from "./helpers/createEncryptedTradeDetails";
 import { TradingConditionsBanner } from "./components/TradingConditionsBanner";
 
 const goToChat = async (
@@ -51,7 +58,8 @@ const performTradeRequestFunction = async ({
   selectedPaymentData,
   maxMiningFeeRate,
   selectedCurrency,
-  sellOfferId,
+  sellOffer,
+  priceBook,
   selfUser,
   offerOwnerUser,
   sellOfferTradeRequestPerformedBySelfUserRefetch,
@@ -60,7 +68,8 @@ const performTradeRequestFunction = async ({
   maxMiningFeeRate?: number;
   selectedPaymentData?: PaymentData;
   selectedCurrency?: Currency;
-  sellOfferId: string;
+  sellOffer: SellOffer;
+  priceBook?: Pricebook;
   selfUser?: User;
   offerOwnerUser?: PublicUser;
   sellOfferTradeRequestPerformedBySelfUserRefetch: Function;
@@ -72,9 +81,11 @@ const performTradeRequestFunction = async ({
     !selectedCurrency ||
     // !peachWallet ||
     !selfUser ||
-    !offerOwnerUser
+    !offerOwnerUser ||
+    !priceBook
   )
     throw Error("values not ready");
+  const sellOfferId = sellOffer.id;
   // const { address: releaseAddress, index } = await peachWallet.getAddress();
 
   // const message = getMessageToSignForAddress(selfUser.id, releaseAddress);
@@ -87,15 +98,12 @@ const performTradeRequestFunction = async ({
   const symmetricKey = (await getRandom(SYMMETRIC_KEY_BYTES)).toString("hex");
   const { encrypted, signature } = await signAndEncrypt(
     symmetricKey,
-    [
-      ...selfUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-      ...offerOwnerUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-    ].join("\n"),
+    getRecipientPgpPublicKeys([selfUser, offerOwnerUser]),
   );
 
   const decryptionResult = await decryptSymmetricKey(encrypted, signature, [
-    ...selfUser.pgpPublicKeys,
-    ...offerOwnerUser.pgpPublicKeys,
+    ...getUserProvenPgpPublicKeys(selfUser),
+    ...getUserProvenPgpPublicKeys(offerOwnerUser),
   ]);
   if (!decryptionResult)
     throw Error("Couldnt decrypt the created symmetric key");
@@ -105,6 +113,28 @@ const performTradeRequestFunction = async ({
   );
   if (!encryptedPaymentData) throw Error("PAYMENTDATA_ENCRYPTION_FAILED");
   const hashedPaymentData = getHashedPaymentData([selectedPaymentData]);
+
+  const price = getOfferPrice({
+    amount: sellOffer.amount,
+    premium: sellOffer.premium,
+    prices: priceBook,
+    currency: selectedCurrency,
+  });
+  if (!price) throw Error("invalid price conversion for currency");
+  const { encryptedTradeDetails, encryptedTradeDetailsBuyerSignature } =
+    await createEncryptedTradeDetails(
+      {
+        buyer: selfUser.id,
+        seller: offerOwnerUser.id,
+        offerId: Number(sellOfferId),
+        paymentMethod: selectedPaymentData.type,
+        amount: String(sellOffer.amount),
+        price,
+        premium: sellOffer.premium,
+        currency: selectedCurrency,
+      },
+      offerOwnerUser.pgpPublicKeys,
+    );
 
   const { error } =
     await peachAPI.private.peach069.performSellOfferTradeRequest({
@@ -117,6 +147,8 @@ const performTradeRequestFunction = async ({
       symmetricKeyEncrypted: encrypted,
       symmetricKeySignature: signature,
       maxMiningFeeRate: maxMiningFeeRate,
+      encryptedTradeDetails,
+      encryptedTradeDetailsBuyerSignature,
       // releaseAddress,
       // releaseAddressMessageSignature,
     });
@@ -163,15 +195,12 @@ const performInstantTrade = async ({
   const symmetricKey = (await getRandom(SYMMETRIC_KEY_BYTES)).toString("hex");
   const { encrypted, signature } = await signAndEncrypt(
     symmetricKey,
-    [
-      ...selfUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-      ...offerOwnerUser.pgpPublicKeys.map((pgp) => pgp.publicKey),
-    ].join("\n"),
+    getRecipientPgpPublicKeys([selfUser, offerOwnerUser]),
   );
 
   const decryptionResult = await decryptSymmetricKey(encrypted, signature, [
-    ...selfUser.pgpPublicKeys,
-    ...offerOwnerUser.pgpPublicKeys,
+    ...getUserProvenPgpPublicKeys(selfUser),
+    ...getUserProvenPgpPublicKeys(offerOwnerUser),
   ]);
   if (!decryptionResult)
     throw Error("Couldnt decrypt the created symmetric key");
@@ -232,6 +261,7 @@ export function ExpressBuyTradeRequestToSellOffer() {
     refetch: refetchSellOffer,
   } = useSellOfferDetail(offerId, false, false);
   const navigation = useStackNavigation();
+  const { data: priceBook } = useMarketPrices();
 
   const onTradeRequestDisappearing = async () => {
     const response =
@@ -277,8 +307,10 @@ export function ExpressBuyTradeRequestToSellOffer() {
     selectedCurrency: Currency;
     handleError: Function;
   }) => {
+    if (!sellOffer) throw Error("sell offer not loaded");
     return await performTradeRequestFunction({
-      sellOfferId: offerId,
+      sellOffer,
+      priceBook,
       maxMiningFeeRate: maxMiningFeeRate,
       selectedPaymentData: selectedPaymentData,
       selectedCurrency: selectedCurrency,
@@ -349,7 +381,7 @@ export function ExpressBuyTradeRequestToSellOffer() {
     return <LoadingScreen />;
   return (
     <Screen showTradingLimit header={offerIdToHex(sellOffer.id)}>
-      <TradingConditionsBanner style={tw`mb-2`} />
+      <TradingConditionsBanner audience="buyer" style={tw`mb-2`} />
       <ExpressFlowTradeRequestToOffer
         offer={sellOffer}
         onTradeRequestDisappearingFunction={onTradeRequestDisappearing}
