@@ -81,10 +81,10 @@ export const CreatePin = () => {
       mainText={mainText}
       subText={subText}
       currentPin={curPin}
-      onDigitPress={(digitString: string) => {
-        if (curPin.length < 8) setCurPin(curPin + digitString);
-      }}
-      onDigitDelete={() => setCurPin(curPin.slice(0, -1))}
+      onDigitPress={(digitString: string) =>
+        setCurPin((pin) => (pin.length < 8 ? pin + digitString : pin))
+      }
+      onDigitDelete={() => setCurPin((pin) => pin.slice(0, -1))}
       onPinConfirm={onConfirm}
     />
   );

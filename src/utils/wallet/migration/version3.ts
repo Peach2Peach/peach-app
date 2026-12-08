@@ -26,6 +26,7 @@ export const version3 = (persistedState: unknown): WalletState => {
     fundedFromPeachWallet: v3.fundedFromPeachWallet,
     txOfferMap: v3.txOfferMap,
     addressLabelMap: v3.addressLabelMap,
+    finalLabelTxIds: {},
     showBalance: v3.showBalance,
     selectedUTXOIds: v3.selectedUTXOIds,
     hasScanned: false,

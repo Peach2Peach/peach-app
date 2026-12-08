@@ -11,6 +11,8 @@ export type WalletState = {
   fundedFromPeachWallet: string[];
   txOfferMap: { [offerId: string]: string[] | undefined };
   addressLabelMap: { [address: string]: string | undefined };
+  /** Txs whose address label is final, so they need no more offer fetches. */
+  finalLabelTxIds: { [txid: string]: true | undefined };
   showBalance: boolean;
   selectedUTXOIds: string[];
   hasScanned: boolean;
@@ -32,6 +34,7 @@ export type WalletStore = WalletState & {
   isFundedFromPeachWallet: (address: string) => boolean;
   setFundedFromPeachWallet: (address: string) => void;
   labelAddress: (address: string, label: string) => void;
+  markLabelFinal: (txid: string) => void;
   updateTxOfferMap: (txid: string, offerIds: string[]) => void;
   toggleShowBalance: () => void;
   setSelectedUTXOIds: (utxos: string[]) => void;
@@ -45,6 +48,7 @@ export const defaultWalletState: WalletState = {
   fundedFromPeachWallet: [],
   txOfferMap: {},
   addressLabelMap: {},
+  finalLabelTxIds: {},
   showBalance: true,
   selectedUTXOIds: [],
   hasScanned: false,
@@ -80,6 +84,10 @@ export const useWalletState = create<WalletStore>()(
             ...state.addressLabelMap,
             [address]: label,
           },
+        })),
+      markLabelFinal: (txid) =>
+        set((state) => ({
+          finalLabelTxIds: { ...state.finalLabelTxIds, [txid]: true },
         })),
       updateTxOfferMap: (txId, offerIds) =>
         set((state) => ({

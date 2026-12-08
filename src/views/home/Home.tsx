@@ -14,6 +14,7 @@ import { TouchableIcon } from "../../components/TouchableIcon";
 import { Button } from "../../components/buttons/Button";
 import { useSetPopup } from "../../components/popup/GlobalPopup";
 import { PeachText } from "../../components/text/PeachText";
+import { RollingNumber } from "../../components/text/RollingNumber";
 import { HorizontalLine } from "../../components/ui/HorizontalLine";
 import { MSINAMINUTE } from "../../constants";
 import { marketKeys } from "../../hooks/query/useMarketPrices";
@@ -159,12 +160,19 @@ function BTCPriceInfo({ onPress }: { onPress: () => void }) {
               style={tw`leading-normal subtitle-0`}
             >{`1 ${i18n("btc")}`}</PeachText>
           </View>
-          <PeachText style={tw`h5 text-primary-background-light-color`}>
-            {displayCurrency === "SAT"
-              ? groupChars(bitcoinPrice.toFixed(), GROUP_SIZE)
-              : priceFormat(bitcoinPrice, true)}
-            {` ${displayCurrency}`}
-          </PeachText>
+          <View style={tw`flex-row`}>
+            <RollingNumber
+              style={tw`h5 text-primary-background-light-color`}
+              value={
+                displayCurrency === "SAT"
+                  ? groupChars(bitcoinPrice.toFixed(), GROUP_SIZE)
+                  : priceFormat(bitcoinPrice, true)
+              }
+            />
+            <PeachText style={tw`h5 text-primary-background-light-color`}>
+              {`\u00A0${displayCurrency}`}
+            </PeachText>
+          </View>
         </View>
         <View style={tw`items-end`}>
           <TouchableOpacity
@@ -183,12 +191,35 @@ function BTCPriceInfo({ onPress }: { onPress: () => void }) {
             />
           </TouchableOpacity>
 
-          <PeachText style={tw`h5 text-primary-background-dark-color`}>
-            {i18n("currency.format.sats", thousands(moscowTime))}
-          </PeachText>
+          <SatsPrice sats={moscowTime} />
         </View>
       </View>
     </DiamondGradientBackground>
+  );
+}
+
+// Stands in for the number while splitting the translated "$0 sats" template.
+const NUMBER_MARKER = "\u0000";
+function SatsPrice({ sats }: { sats: number }) {
+  const style = tw`h5 text-primary-background-dark-color`;
+  // no-break spaces, so the space next to the number can't collapse
+  const [before, after, ...rest] = i18n
+    .break("currency.format.sats", NUMBER_MARKER)
+    .split(NUMBER_MARKER);
+  // a translation without the placeholder: show it as it is
+  if (after === undefined || rest.length > 0) {
+    return (
+      <PeachText style={style}>
+        {i18n("currency.format.sats", thousands(sats))}
+      </PeachText>
+    );
+  }
+  return (
+    <View style={tw`flex-row`}>
+      {!!before && <PeachText style={style}>{before}</PeachText>}
+      <RollingNumber style={style} value={thousands(sats)} />
+      {!!after && <PeachText style={style}>{after}</PeachText>}
+    </View>
   );
 }
 

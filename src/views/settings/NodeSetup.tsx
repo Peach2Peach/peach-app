@@ -120,9 +120,8 @@ export const NodeSetup = () => {
       <LoadingPopup title={i18n("wallet.settings.node.checkingConnection")} />,
     );
 
-    // checkNodeConnection uses bdk's synchronous clients, which block the JS
-    // thread for the duration of the connection attempt. Yield first so the
-    // loading popup actually renders before the UI freezes during the check.
+    // Yield so the loading popup renders before the check starts. The Electrum
+    // check connects off the JS thread; Esplora's getHeight is a short request.
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     const { result: nodeType, error } = await checkNodeConnection(url, ssl);

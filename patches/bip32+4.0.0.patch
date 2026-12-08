@@ -1,0 +1,17 @@
+diff --git a/node_modules/bip32/src/bip32.js b/node_modules/bip32/src/bip32.js
+index 9888131..cd84e0f 100644
+--- a/node_modules/bip32/src/bip32.js
++++ b/node_modules/bip32/src/bip32.js
+@@ -13,7 +13,11 @@ const bs58check = {
+     decode: (str) => Buffer.from(_bs58check.decode(str)),
+ };
+ function BIP32Factory(ecc) {
+-    (0, testecc_1.testEcc)(ecc);
++    // Peach: skipped. This self-test is deterministic for the locked
++    // @bitcoinerlab/secp256k1 version (package-lock) and costs ~350 ms of JS at
++    // app start, where it is the first elliptic-curve work. bitcoinjs-lib's
++    // equivalent check is skipped too (initEccLib's DANGER_DO_NOT_VERIFY_ECCLIB).
++    // (0, testecc_1.testEcc)(ecc);
+     const UINT256_TYPE = typeforce.BufferN(32);
+     const NETWORK_TYPE = typeforce.compile({
+         wif: typeforce.UInt8,

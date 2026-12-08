@@ -20,7 +20,7 @@ export function useConfirmPaymentSeller({
 }: {
   contract: Contract;
   optimisticContract?: Partial<Contract>;
-  optimistic?: boolean;
+  optimistic?: boolean | "afterSuccess";
 }) {
   return useContractMutation(
     {

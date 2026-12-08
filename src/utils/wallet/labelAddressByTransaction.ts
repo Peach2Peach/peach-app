@@ -8,7 +8,11 @@ import type { WalletTx } from "./bdkShim";
 import { useWalletState } from "./walletStore";
 
 export async function labelAddressByTransaction(tx: WalletTx) {
-  const offerIds = useWalletState.getState().txOfferMap[tx.txid] || [];
+  const state = useWalletState.getState();
+  // Runs for every trade-related tx on every sync, and each offer fetch is a
+  // request, so skip txs whose label can no longer change.
+  if (state.finalLabelTxIds[tx.txid]) return;
+  const offerIds = state.txOfferMap[tx.txid] || [];
   const offers = (await Promise.all(offerIds.map(getOffer))).filter(isNotNull);
   offers.forEach((offer) => {
     const label = offers
@@ -28,4 +32,11 @@ export async function labelAddressByTransaction(tx: WalletTx) {
 
     useWalletState.getState().labelAddress(address, label);
   });
+  // A label built from contract ids never changes, so once every offer is
+  // fetched and has a contract, this tx is done.
+  const isFinal =
+    offers.length > 0 &&
+    offers.length === offerIds.length &&
+    offers.every((offer) => !!offer.contractId);
+  if (isFinal) state.markLabelFinal(tx.txid);
 }

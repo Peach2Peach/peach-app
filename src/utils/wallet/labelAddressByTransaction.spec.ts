@@ -59,6 +59,29 @@ describe("labelAddressByTransaction", () => {
     });
   });
 
+  it("stops fetching offers once every offer has a contract", async () => {
+    useWalletState.getState().updateTxOfferMap(confirmed1.txid, [buyOffer.id]);
+    getOfferSpy.mockResolvedValueOnce({
+      result: { ...buyOffer, contractId: "11-12" },
+      ...responseUtils,
+    });
+    await labelAddressByTransaction(confirmed1);
+    getOfferSpy.mockClear();
+    queryClient.clear();
+
+    await labelAddressByTransaction(confirmed1);
+    expect(getOfferSpy).not.toHaveBeenCalled();
+  });
+  it("keeps fetching offers that have no contract yet", async () => {
+    useWalletState.getState().updateTxOfferMap(confirmed1.txid, [buyOffer.id]);
+    await labelAddressByTransaction(confirmed1);
+    getOfferSpy.mockClear();
+    queryClient.clear();
+
+    await labelAddressByTransaction(confirmed1);
+    expect(getOfferSpy).toHaveBeenCalledTimes(1);
+  });
+
   it("does not label address if tx default label cannot be determined", () => {
     useWalletState.getState().updateTxOfferMap(confirmed1.txid, [sellOffer.id]);
 

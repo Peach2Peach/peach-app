@@ -178,6 +178,9 @@ export function PaymentReceivedSlider() {
       paymentConfirmed: new Date(),
       tradeStatus: "rateUser",
     },
+    // "rateUser" opens the rating screen, whose request the server rejects
+    // until this confirmation has finished
+    optimistic: "afterSuccess",
   });
 
   const revolutPopupContent = (
@@ -251,6 +254,10 @@ export function PaymentReceivedSlider() {
     <ConfirmSlider
       enabled={!isPending && !contract.disputeActive}
       onConfirm={showLastConfirmationPopup}
+      // Sliding only opens the confirmation popup, so the knob snaps back
+      // (undefined) and spins only once the request runs. A defined value
+      // would hold it at the end, stuck there if the popup is closed.
+      isCallbackRunning={isPending || undefined}
       label1={i18n(label1)}
       label2={i18n("contract.payment.received")}
     />

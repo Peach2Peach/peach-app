@@ -1,5 +1,3 @@
-import ecc from "@bitcoinerlab/secp256k1";
-import BIP32Factory from "bip32";
-const bip32 = BIP32Factory(ecc);
+import { bip32 } from "./bip32";
 
 export const createWalletFromBase58 = bip32.fromBase58;

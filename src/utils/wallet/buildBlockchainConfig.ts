@@ -1,11 +1,24 @@
 import { BLOCKEXPLORER, ESPLORA_URL, ESPLORA_URL_2, NODE_TYPE } from "@env";
-import { ElectrumClient, EsploraClient } from "bdk-rn";
+import {
+  ElectrumClient,
+  EsploraClient,
+  type ElectrumClientLike,
+  type EsploraClientLike,
+} from "bdk-rn";
 import type { NymProxyEndpoint } from "nym-rn";
 import { addProtocol } from "../web/addProtocol";
 import { BlockChainNames } from "./bdkShim";
 import { NodeConfig } from "./nodeConfigStore";
 
-export type BlockchainClient = ElectrumClient | EsploraClient;
+export type BlockchainClient = ElectrumClientLike | EsploraClientLike;
+
+/**
+ * `ElectrumClient.connect` is typed as returning the `ElectrumClientLike`
+ * interface, and `instanceof` alone can't narrow a union of interfaces.
+ */
+export const isElectrumClient = (
+  client: BlockchainClient,
+): client is ElectrumClientLike => client instanceof ElectrumClient;
 
 const DEFAULT_GAP_LIMIT = 25;
 
@@ -29,28 +42,38 @@ const esploraProxy = (proxy?: NymProxyEndpoint) => proxy?.httpProxy ?? undefined
 const electrumProxy = (proxy?: NymProxyEndpoint) =>
   proxy ? `${proxy.host}:${proxy.port}` : undefined;
 
+// Esplora/RPC clients make no network call when constructed. The Electrum one
+// connects (TCP, TLS and the SOCKS5 proxy if any), so it uses the async
+// `connect`, which does that off the JS thread: the sync constructor blocked
+// it for the whole handshake, during the PIN screen at app start.
 const clientBuilders = {
-  [BlockChainNames.Esplora]: (
+  [BlockChainNames.Esplora]: async (
     { ssl, url }: NodeConfig & { url: string },
     proxy?: NymProxyEndpoint,
-  ): BlockchainClient =>
-    new EsploraClient(resolveUrl(url, ssl ? "https" : "http"), esploraProxy(proxy)),
+  ): Promise<BlockchainClient> =>
+    new EsploraClient(
+      resolveUrl(url, ssl ? "https" : "http"),
+      esploraProxy(proxy),
+    ),
   [BlockChainNames.Electrum]: (
     { ssl, url }: NodeConfig & { url: string },
     proxy?: NymProxyEndpoint,
-  ): BlockchainClient =>
-    new ElectrumClient(
+  ): Promise<BlockchainClient> =>
+    ElectrumClient.connect(
       resolveUrl(url, ssl ? "ssl" : "tcp"),
       electrumProxy(proxy),
       proxy ? ELECTRUM_PROXY_TIMEOUT_SECONDS : ELECTRUM_TIMEOUT_SECONDS,
       ELECTRUM_RETRY_ATTEMPTS,
       true,
     ),
-  [BlockChainNames.Rpc]: (
+  [BlockChainNames.Rpc]: async (
     { ssl, url }: NodeConfig & { url: string },
     proxy?: NymProxyEndpoint,
-  ): BlockchainClient =>
-    new EsploraClient(resolveUrl(url, ssl ? "https" : "http"), esploraProxy(proxy)),
+  ): Promise<BlockchainClient> =>
+    new EsploraClient(
+      resolveUrl(url, ssl ? "https" : "http"),
+      esploraProxy(proxy),
+    ),
 };
 
 const isValidNodeConfig = (
@@ -58,7 +81,7 @@ const isValidNodeConfig = (
 ): nodeConfig is NodeConfig & { url: string } =>
   nodeConfig.enabled && !!nodeConfig.url;
 
-export const buildBlockchainConfig = (
+export const buildBlockchainConfig = async (
   nodeConfig: NodeConfig,
   proxy?: NymProxyEndpoint,
 ) => {
@@ -71,7 +94,7 @@ export const buildBlockchainConfig = (
       clientBuilders[type] || clientBuilders[BlockChainNames.Esplora];
     return {
       type,
-      client: builder(nodeConfig, proxy),
+      client: await builder(nodeConfig, proxy),
       gapLimit: nodeConfig.gapLimit || DEFAULT_GAP_LIMIT,
     };
   }
@@ -103,7 +126,7 @@ export const buildBlockchainConfig = (
     clientBuilders[type] || clientBuilders[BlockChainNames.Esplora];
   return {
     type,
-    client: builder(defaultConfig, proxy),
+    client: await builder(defaultConfig, proxy),
     gapLimit: defaultConfig.gapLimit || DEFAULT_GAP_LIMIT,
   };
 };

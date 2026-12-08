@@ -198,6 +198,22 @@ export const walletListUnspentMock = jest.fn().mockResolvedValue([]);
 export const walletListTransactionsMock = jest.fn().mockResolvedValue([]);
 export const walletSignMock = jest.fn();
 export const walletIsMineMock = jest.fn();
+
+export class ElectrumClient {
+  static connect = jest.fn(async () => new ElectrumClient());
+
+  ping = jest.fn();
+
+  blockHeadersSubscribe = jest.fn().mockResolvedValue({ height: 1 });
+
+  transactionBroadcast = jest.fn().mockResolvedValue(undefined);
+}
+
+export class EsploraClient {
+  broadcast = jest.fn().mockResolvedValue(undefined);
+
+  getHeight = jest.fn().mockResolvedValue(1);
+}
 export class Wallet {
   create = jest.fn().mockReturnThis();
 
@@ -230,6 +246,8 @@ export const mockBDKRN = () =>
     Descriptor,
     DescriptorPublicKey,
     DescriptorSecretKey,
+    ElectrumClient,
+    EsploraClient,
     Mnemonic,
     PartiallySignedTransaction,
     Transaction,
