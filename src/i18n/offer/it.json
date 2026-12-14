@@ -37,6 +37,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "Rimborso deposito",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "Disputa vinta: risolvi ora",
   "offer.requiredAction.releaseEscrow": "Rilascia deposito",
+  "offer.requiredAction.claimEscrowRequired": "ricevi i bitcoin",
+  "offer.requiredAction.claimEscrowRequired.dispute": "Disputa vinta: ricevi i bitcoin",
   "offer.requiredAction.releaseEscrow.dispute": "Disputa persa: rilasciare il deposito",
   "offer.requiredAction.searchingForPeer": "In cerca di match",
   "offer.requiredAction.unknown": "Sconosciuto - aggiorna la tua app!",

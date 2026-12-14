@@ -37,6 +37,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "rembourser le coffre",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "dispute gagnée : résoudre maintenant",
   "offer.requiredAction.releaseEscrow": "libérer le coffre",
+  "offer.requiredAction.claimEscrowRequired": "recevoir les bitcoins",
+  "offer.requiredAction.claimEscrowRequired.dispute": "dispute gagnée : recevoir les bitcoins",
   "offer.requiredAction.releaseEscrow.dispute": "dispute perdue : libérer les sats",
   "offer.requiredAction.searchingForPeer": "recherche d'un match",
   "offer.requiredAction.unknown": "inconnu - mettez à jour l'app !",

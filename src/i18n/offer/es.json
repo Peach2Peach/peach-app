@@ -40,6 +40,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "reembolsar escrow",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "disputa ganada: resolver ahora",
   "offer.requiredAction.releaseEscrow": "liberar escrow",
+  "offer.requiredAction.claimEscrowRequired": "recibir los bitcoin",
+  "offer.requiredAction.claimEscrowRequired.dispute": "disputa ganada: recibir los bitcoin",
   "offer.requiredAction.releaseEscrow.dispute": "disputa perdida: liberar escrow",
   "offer.requiredAction.searchingForPeer": "buscando coincidencia",
   "offer.requiredAction.unknown": "desconocido - ¡actualiza la app!",

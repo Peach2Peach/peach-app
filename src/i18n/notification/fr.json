@@ -103,8 +103,12 @@
   "notification.user.mobileAction.signEscrowRefund.created.text": "Votre remboursement du coffre est prêt à être signé.",
   "notification.user.mobileAction.signEscrowContractRefund.created.title": "Signez le remboursement du contrat",
   "notification.user.mobileAction.signEscrowContractRefund.created.text": "Un remboursement du coffre du contrat est prêt à être signé.",
+  "notification.user.mobileAction.claimEscrow.created.title": "Recevez vos bitcoins",
+  "notification.user.mobileAction.claimEscrow.created.text": "Vous avez gagné le litige. Signez pour recevoir les bitcoins du coffre.",
   "notification.user.mobileAction.submitBuyOfferProof.created.title": "Approuvez votre offre d'achat",
   "notification.user.mobileAction.submitBuyOfferProof.created.text": "Une offre d'achat créée sur ordinateur attend votre approbation.",
   "notification.contract.buyer.refundRequired.title": "Remboursement requis",
-  "notification.contract.buyer.refundRequired.text": "L'échange $0 a été annulé. Veuillez signer le remboursement pour que le vendeur récupère ses sats."
+  "notification.contract.buyer.refundRequired.text": "L'échange $0 a été annulé. Veuillez signer le remboursement pour que le vendeur récupère ses sats.",
+  "notification.user.mobileAction.sellerSubmitEscrowV4Info.created.title": "Configure l'escrow",
+  "notification.user.mobileAction.sellerSubmitEscrowV4Info.created.text": "Ton échange a commencé. Ouvre l'app pour configurer l'escrow."
 }

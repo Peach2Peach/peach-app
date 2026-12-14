@@ -19,8 +19,14 @@ jest.mock("../account/account", () => ({
   },
 }));
 jest.mock("../wallet/getWallet", () => ({ getWallet: () => "wallet" }));
-jest.mock("./getBuyOfferPublicKeyProof", () => ({
-  getBuyOfferPublicKeyProof: () => ({ publicKey: "02ab" }),
+jest.mock("../escrowV4/escrowSecret", () => ({
+  createEscrowSecret: async () => ({
+    escrowSecretEncrypted: "encryptedSecret",
+    escrowSecretSignature: "secretSignature",
+  }),
+}));
+jest.mock("./getBuyOfferPublicKey", () => ({
+  getBuyOfferPublicKey: () => ({ publicKey: "02ab" }),
 }));
 
 const alreadySubmitted = { error: { error: "Public key already submitted" } };
@@ -36,6 +42,8 @@ describe("submitBuyOfferPublicKey", () => {
     expect(mockSubmit).toHaveBeenCalledWith({
       buyOfferId: "123",
       publicKey: "02ab",
+      escrowSecretEncrypted: "encryptedSecret",
+      escrowSecretSignature: "secretSignature",
     });
     expect(mockGetBuyOffer).not.toHaveBeenCalled();
   });

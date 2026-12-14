@@ -132,5 +132,11 @@
   "BUY_OFFER_UNAVAILABLE.title": "Angebot nicht verfügbar",
   "BUY_OFFER_UNAVAILABLE.text": "Dieses Kaufangebot ist nicht mehr verfügbar.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Angebot nicht veröffentlicht",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Dein Kaufangebot wurde erstellt, ist aber für andere noch nicht sichtbar. Öffne es in deinen Trades, um die Veröffentlichung abzuschließen."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Dein Kaufangebot wurde erstellt, ist aber für andere noch nicht sichtbar. Öffne es in deinen Trades, um die Veröffentlichung abzuschließen.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Die Auszahlungsadresse dieses Handels ist keine, die du bestätigt hast. Fahre nicht fort und kontaktiere bitte den Peach-Support.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Deine Auszahlungsadresse konnte nicht überprüft werden",
+  "FUNDING_CHECK_FAILED.title": "Escrow konnte nicht geprüft werden",
+  "FUNDING_CHECK_FAILED.text": "Die Einzahlung in das Escrow konnte über deinen Bitcoin-Node nicht geprüft werden. Es wurde nichts signiert. Versuche es erneut oder wähle in den Einstellungen einen anderen Node.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "Betrag zu klein",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Die Netzwerkgebühren sind gerade hoch, daher würden die Gebühren mehr als 10 % dieses Handels ausmachen. Bitte wähle einen höheren Betrag oder versuche es später erneut."
 }

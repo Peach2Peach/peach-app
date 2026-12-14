@@ -18,6 +18,8 @@ import { verifyContractTradeDetailsById } from "../../utils/contract/verifyContr
 import { verifyReleasePSBT } from "../../utils/contract/verifyReleasePSBT";
 import i18n from "../../utils/i18n";
 import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
+import { getEscrowV4SellerSignature } from "../../utils/contract/getEscrowV4SellerSignature";
+import { isEscrowV4 } from "../../utils/escrowV4/escrowV4";
 import { isSingleSigEscrow } from "../../utils/offer/isSingleSigEscrow";
 import { peachAPI } from "../../utils/peachAPI";
 import { getEscrowWalletForOffer } from "../../utils/wallet/getEscrowWalletForOffer";
@@ -84,6 +86,22 @@ export const MobilePendingActionSignMultisig = () => {
         releaseAddressMessageSignature: payload.releaseAddressMessageSignature,
         peachUserSignature: payload.peachUserSignature,
       });
+
+      // escrow v4: the buyer signed their half, we add ours
+      if (isEscrowV4(sellOffer)) {
+        const { error: v4Error } =
+          await peachAPI.private.peach069.postMobilePendingActionPaymentConfirmed(
+            {
+              id,
+              ...(await getEscrowV4SellerSignature(
+                mobilePendingAction.contractId,
+              )),
+            },
+          );
+        if (v4Error) throw new Error(v4Error.error);
+        navigateToSuccess();
+        return;
+      }
 
       // the buyer already signed the release when marking the payment as made
       if (isBuyerOnlyEscrow(sellOffer)) {

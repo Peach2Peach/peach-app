@@ -38,6 +38,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "letét visszatérítése",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "vitát nyertél: azonnal rendezd",
   "offer.requiredAction.releaseEscrow": "letét feloldása",
+  "offer.requiredAction.claimEscrowRequired": "bitcoin fogadása",
+  "offer.requiredAction.claimEscrowRequired.dispute": "vitát nyert: bitcoin fogadása",
   "offer.requiredAction.releaseEscrow.dispute": "vitát elvesztetted: letét feloldása",
   "offer.requiredAction.searchingForPeer": "partner keresése",
   "offer.requiredAction.unknown": "ismeretlen - frissítsd az appot!",

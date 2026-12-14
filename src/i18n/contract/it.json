@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "La reputazione del venditore è stata influenzata.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Il venditore è stato rimborsato.",
     "contract.buyer.disputeWon.awaitingPayout": "Il venditore deve rilasciarti i fondi.\n\nSe non lo fa, i fondi verranno automaticamente rilasciati entro 30 giorni.",
+  "contract.buyer.disputeWon.claimEscrow": "Scorri qui sotto per ricevere i bitcoin.",
     "contract.buyer.disputeWon.paidOut": "Il venditore ti ha rilasciato i fondi.",
   
   
@@ -69,6 +70,7 @@
   "contract.payment.buyer.confirm": "Ho effettuato il pagamento",
   "contract.payment.confirm": "Conferma pagamento",
   "contract.payment.made": "Pagamento effettuato",
+  "contract.claimEscrow": "ricevi i bitcoin",
   "contract.payment.notYetSent": "Pagamento non inviato",
   "contract.payment.received": "Pagamento ricevuto",
   "contract.payment.sent": "Pagamento inviato",
@@ -87,6 +89,7 @@
     "contract.seller.buyerReputationImpacted": "La reputazione dell’acquirente è stata influenzata.\n",
     "contract.seller.disputeLost.escrowReleased": "Hai rilasciato l’escrow all’acquirente.",
     "contract.seller.disputeLost.releaseEscrow": "Devi rilasciare l’escrow all’acquirente.",
+  "contract.seller.disputeLost.buyerClaims": "L'acquirente riceverà ora i bitcoin dal deposito. Non devi fare nulla.",
     "contract.seller.disputeWon.refund": "Ora puoi ottenere un rimborso.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Non puoi ricevere un rimborso perché l’escrow è già stato rilasciato.",
 
@@ -98,6 +101,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Annulla scambio",
   "contract.seller.paymentTimerHasRunOut.text": "Il compratore non ha pagato in tempo; puoi annullare senza penalità o concedere più tempo.",
   "contract.seller.refund": "Hai annullato lo scambio e puoi ricevere il rimborso.",
+  "contract.seller.refund.buyerCanceled.refunded": "Il compratore ha annullato lo scambio e hai ricevuto il rimborso. Controlla il tuo $0.",
   "contract.seller.refund.buyerCanceled": "Il compratore ha annullato; puoi ricevere il rimborso.",
   "contract.seller.refundOrRepublish.offer": "Decidi se ripubblicare l'offerta o rimborsare il deposito al tuo $0.",
   "contract.seller.refundOrRepublish.trade": "Decidi se ripubblicare lo scambio o rimborsare il deposito al tuo $0.",
@@ -230,7 +234,7 @@
   "contract.summary.mobileMoneyIdentifier": "ID denaro mobile",
   "contract.summary.residentialAddress": "Indirizzo residenza",
   "contract.seller.sellerDidntFundEscrowInTime": "Non hai finanziato l'escrow in tempo; contratto annullato.",
-  "contract.seller.escrowFundedWithWrongAmount": "Escrow finanziato con importo sbagliato; scambio annullato.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Hai finanziato l'escrow con l'importo sbagliato. Lo scambio è stato annullato e hai ricevuto il rimborso. Controlla il tuo $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Escrow finanziato con importo sbagliato; scambio annullato. Ora puoi ottenere il rimborso.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Il venditore non ha finanziato l'escrow in tempo; contratto annullato.",
   "contract.buyer.escrowFundedWithWrongAmount": "Escrow del venditore finanziato con importo sbagliato; scambio annullato.",

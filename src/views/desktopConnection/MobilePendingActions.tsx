@@ -29,6 +29,8 @@ type ActionType =
   | "fundMultipleEscrow"
   | "fundEscrowContract"
   | "refundEscrowContract"
+  | "claimEscrow"
+  | "sellerSubmitEscrowV4Info"
   | "submitBuyOfferProof";
 
 type PendingAction =
@@ -81,6 +83,12 @@ export const MobilePendingActions = () => {
         ...(mobilePendingActions.refundEscrowContractPendingActions ?? []).map(
           (item) => ({ item, type: "refundEscrowContract" as const }),
         ),
+        ...(mobilePendingActions.claimEscrowPendingActions ?? []).map(
+          (item) => ({ item, type: "claimEscrow" as const }),
+        ),
+        ...(
+          mobilePendingActions.sellerSubmitEscrowV4InfoPendingActions ?? []
+        ).map((item) => ({ item, type: "sellerSubmitEscrowV4Info" as const })),
         ...(mobilePendingActions.submitBuyOfferProofPendingActions ?? []).map(
           (item) => ({ item, type: "submitBuyOfferProof" as const }),
         ),
@@ -159,6 +167,14 @@ const MobilePendingActionItem = ({
       });
     } else if (type === "refundEscrowContract") {
       navigation.navigate("mobilePendingActionRefundContractEscrow", {
+        id: String(item.id),
+      });
+    } else if (type === "claimEscrow") {
+      navigation.navigate("mobilePendingActionClaimEscrow", {
+        id: String(item.id),
+      });
+    } else if (type === "sellerSubmitEscrowV4Info") {
+      navigation.navigate("mobilePendingActionSellerSubmitEscrowV4Info", {
         id: String(item.id),
       });
     } else if (type === "submitBuyOfferProof") {

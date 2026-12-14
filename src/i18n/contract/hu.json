@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "Az eladó hírneve csökkent.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Az eladónak visszafizették az összeget.",
     "contract.buyer.disputeWon.awaitingPayout": "Az eladónak el kell engednie az összeget számodra.\n\nHa nem teszi meg, az összeget legfeljebb 30 napon belül automatikusan felszabadítják.",
+  "contract.buyer.disputeWon.claimEscrow": "Húzd el lent a csúszkát a bitcoin fogadásához.",
     "contract.buyer.disputeWon.paidOut": "Az eladó felszabadította az összeget számodra.",
  
   
@@ -70,6 +71,7 @@
   "contract.payment.buyer.confirm": "Fizetés megtörtént",
   "contract.payment.confirm": "Összeg megkaptam",
   "contract.payment.made": "Fizetés megtörtént",
+  "contract.claimEscrow": "bitcoin fogadása",
   "contract.payment.notYetSent": "Fizetés még nem érkezett",
   "contract.payment.received": "Fizetés megérkezett",
   "contract.payment.sent": "Fizetés elküldve",
@@ -90,6 +92,7 @@
     "contract.seller.buyerReputationImpacted": "A vevő hírneve csökkent.\n",
     "contract.seller.disputeLost.escrowReleased": "Felszabadítottad az escrow-t a vevőnek.",
     "contract.seller.disputeLost.releaseEscrow": "Fel kell szabadítanod az escrow-t a vevőnek.",
+  "contract.seller.disputeLost.buyerClaims": "A vevő most megkapja a bitcoint a letétből. Neked nincs további teendőd.",
     "contract.seller.disputeWon.refund": "Most visszatérítést kaphatsz.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Nem kaphatsz visszatérítést, mivel az escrow már fel lett oldva.",
 
@@ -102,6 +105,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Kereskedés lemondása",
   "contract.seller.paymentTimerHasRunOut.text": "Vevőd nem fizetett időben ($0). Választhatsz: hírnév veszélye nélkül lemondod vagy adsz több időt.",
   "contract.seller.refund": "Lemondtad a kereskedést, az összeget visszatérítjük.",
+  "contract.seller.refund.buyerCanceled.refunded": "A vevő lemondta a kereskedést, és az összeget visszatérítettük neked. Ellenőrizd itt: $0.",
   "contract.seller.refund.buyerCanceled": "A vevő lemondta, az összeget visszatérítjük neked.",
   "contract.seller.refundOrRepublish.offer": "Döntsd el: újra közzéteszed az ajánlatot, vagy visszatérítjük a letétet $0-ra.",
   "contract.seller.refundOrRepublish.trade": "Döntsd el: újra közzéteszed a kereskedést, vagy visszatérítjük a letétet $0-ra.",
@@ -238,7 +242,7 @@
   "contract.summary.mobileMoneyIdentifier": "Mobil pénz azonosító",
   "contract.summary.residentialAddress": "Lakóhely címe",
   "contract.seller.sellerDidntFundEscrowInTime": "Nem finanszírozta időben az escrow-t. A szerződés törölve lett.",
-  "contract.seller.escrowFundedWithWrongAmount": "Hibás összeggel finanszírozta az escrow-t, a kereskedés törölve lett.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Hibás összeggel töltötted fel a letétet. A kereskedés megszakadt, és az összeget visszatérítettük neked. Ellenőrizd itt: $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Hibás összeggel finanszírozta az escrow-t. A kereskedés törölve lett, visszatérítés várható.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Az eladó nem finanszírozta időben az escrow-t. A kereskedés törölve lett.",
   "contract.buyer.escrowFundedWithWrongAmount": "Hibás összegű Bitcoinnal finanszírozta az escrow-t. A kereskedés törölve lett.",

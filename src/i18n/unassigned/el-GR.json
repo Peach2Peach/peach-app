@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Επιστράφηκε!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Η εγγύηση επιστράφηκε!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "Η συναλλαγή επιστροφής έχει υπογραφεί. Τα χρήματά σου θα επιστραφούν στο πορτοφόλι σου.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "λήψη των bitcoin",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Λήψη των bitcoin",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Κέρδισες τη διαφορά. Σύρε για να υπογράψεις τη συναλλαγή που στέλνει τα bitcoin της εγγύησης στο πορτοφόλι σου.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Λήψη",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Ελήφθη!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Τα bitcoin έρχονται!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "Η συναλλαγή υπογράφηκε και μεταδόθηκε. Τα bitcoin θα φτάσουν στο πορτοφόλι σου.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Έκανες την πληρωμή;",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "Αφού κάνεις την πληρωμή στον πωλητή, σύρε για επιβεβαίωση.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Πρέπει να πληρώσεις: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Δημοσίευση",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Δημοσιεύθηκε!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Η προσφορά αγοράς δημοσιεύθηκε!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Η προσφορά αγοράς σας είναι πλέον ορατή στους πωλητές."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Η προσφορά αγοράς σας είναι πλέον ορατή στους πωλητές.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "ρύθμιση escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Ρύθμιση escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Η συναλλαγή σου ξεκίνησε. Σύρε για να δημιουργήσεις το κλειδί escrow και να υπογράψεις το μέρος σου στο escrow σε αυτό το κινητό. Τα κλειδιά σου δεν το εγκαταλείπουν ποτέ.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Ρύθμιση",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Έγινε!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Το escrow είναι έτοιμο!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Το μέρος σου στο escrow στάλθηκε. Μπορείς τώρα να χρηματοδοτήσεις το escrow."
 }

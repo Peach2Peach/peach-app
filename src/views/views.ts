@@ -25,6 +25,10 @@ import { MobilePendingActionFundMultipleEscrowSuccess } from "./desktopConnectio
 import { MobilePendingActionRefund } from "./desktopConnection/MobilePendingActionRefund";
 import { MobilePendingActionRefundContractEscrow } from "./desktopConnection/MobilePendingActionRefundContractEscrow";
 import { MobilePendingActionRefundContractEscrowSuccess } from "./desktopConnection/MobilePendingActionRefundContractEscrowSuccess";
+import { MobilePendingActionClaimEscrow } from "./desktopConnection/MobilePendingActionClaimEscrow";
+import { MobilePendingActionClaimEscrowSuccess } from "./desktopConnection/MobilePendingActionClaimEscrowSuccess";
+import { MobilePendingActionSellerSubmitEscrowV4Info } from "./desktopConnection/MobilePendingActionSellerSubmitEscrowV4Info";
+import { MobilePendingActionSellerSubmitEscrowV4InfoSuccess } from "./desktopConnection/MobilePendingActionSellerSubmitEscrowV4InfoSuccess";
 import { MobilePendingActionRefundSuccess } from "./desktopConnection/MobilePendingActionRefundSuccess";
 import { MobilePendingActionSubmitBuyOfferProof } from "./desktopConnection/MobilePendingActionSubmitBuyOfferProof";
 import { MobilePendingActionSubmitBuyOfferProofSuccess } from "./desktopConnection/MobilePendingActionSubmitBuyOfferProofSuccess";
@@ -325,6 +329,22 @@ const desktopConnection: ViewType[] = [
   {
     name: "mobilePendingActionRefundContractEscrowSuccess",
     component: MobilePendingActionRefundContractEscrowSuccess,
+  },
+  {
+    name: "mobilePendingActionClaimEscrow",
+    component: MobilePendingActionClaimEscrow,
+  },
+  {
+    name: "mobilePendingActionClaimEscrowSuccess",
+    component: MobilePendingActionClaimEscrowSuccess,
+  },
+  {
+    name: "mobilePendingActionSellerSubmitEscrowV4Info",
+    component: MobilePendingActionSellerSubmitEscrowV4Info,
+  },
+  {
+    name: "mobilePendingActionSellerSubmitEscrowV4InfoSuccess",
+    component: MobilePendingActionSellerSubmitEscrowV4InfoSuccess,
   },
   {
     name: "mobilePendingActionSubmitBuyOfferProof",

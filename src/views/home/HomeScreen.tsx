@@ -127,6 +127,7 @@ const statusWithRequiredAction: TradeStatus[] = [
   "refundAddressRequired",
   "refundTxSignatureRequired",
   "dispute",
+  "claimEscrowRequired",
   "rateUser",
   "confirmCancelation",
   "refundOrReviveRequired",

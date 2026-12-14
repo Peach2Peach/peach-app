@@ -38,6 +38,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "rudisha escrow",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "mzozo umeshindwa: suluhisha sasa",
   "offer.requiredAction.releaseEscrow": "achilia escrow",
+  "offer.requiredAction.claimEscrowRequired": "pokea bitcoin",
+  "offer.requiredAction.claimEscrowRequired.dispute": "mzozo umeshindwa: pokea bitcoin",
   "offer.requiredAction.releaseEscrow.dispute": "mzozo umeanzishwa: achilia escrow",
   "offer.requiredAction.searchingForPeer": "inatafuta vilingana",
   "offer.requiredAction.unknown": "isiyojulikana - sasisha programu yako!",

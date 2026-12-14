@@ -2,29 +2,30 @@ import {
   getRecipientPgpPublicKeys,
   getUserProvenPgpPublicKeys,
 } from "../../utils/account/getProvenPgpPublicKeys";
-import { ESCROW_VERSION } from "../../../peach-api";
+import { BUY_OFFER_ESCROW_VERSION } from "../../../peach-api/src/constants";
 import { Screen } from "../../components/Screen";
 import { useBuyOfferDetail } from "../../hooks/query/peach069/useBuyOffer";
 import { useBuyOfferTradeRequestBySelfUser } from "../../hooks/query/peach069/useBuyOfferTradeRequestBySelfUser";
 import { useCanInstantTradeWithBuyOffer } from "../../hooks/query/peach069/useCanInstantTradeWithBuyOffer";
 import { useUserDetails } from "../../hooks/query/peach069/useUser";
+import { useMarketPrices } from "../../hooks/query/useMarketPrices";
 import { useSelfUser } from "../../hooks/query/useSelfUser";
 import { useRoute } from "../../hooks/useRoute";
 import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { getHashedPaymentData } from "../../store/offerPreferenes/helpers/getHashedPaymentData";
 import { getRandom } from "../../utils/crypto/getRandom";
 import { StackNavigation } from "../../utils/navigation/handlePushNotification";
+import { getOfferPrice } from "../../utils/offer/getOfferPrice";
 import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { cleanPaymentData } from "../../utils/paymentMethod/cleanPaymentData";
 import { encryptPaymentData } from "../../utils/paymentMethod/encryptPaymentData";
 import { peachAPI } from "../../utils/peachAPI";
 import { peachWallet } from "../../utils/wallet/setWallet";
-import tw from "../../styles/tailwind";
 import { signAndEncrypt } from "../../utils/pgp/signAndEncrypt";
 import { decryptSymmetricKey } from "../contract/helpers/decryptSymmetricKey";
 import { LoadingScreen } from "../loading/LoadingScreen";
 import { ExpressFlowTradeRequestToOffer } from "./ExpressFlowTradeRequestToOffer";
-import { TradingConditionsBanner } from "./components/TradingConditionsBanner";
+import { createBuyOfferTradeDetails } from "./helpers/buyOfferTradeDetails";
 
 const goToChat = async (
   navigation: StackNavigation,
@@ -58,6 +59,8 @@ const performTradeRequestFunction = async ({
   maxMiningFeeRate,
   selectedCurrency,
   buyOfferId,
+  buyOffer,
+  priceBook,
   selfUser,
   offerOwnerUser,
   buyOfferTradeRequestPerformedBySelfUserRefetch,
@@ -67,6 +70,8 @@ const performTradeRequestFunction = async ({
   selectedPaymentData?: PaymentData;
   selectedCurrency?: Currency;
   buyOfferId: number;
+  buyOffer: { amountSats: number; premium: number };
+  priceBook?: Pricebook;
   selfUser?: User;
   offerOwnerUser?: PublicUser;
   buyOfferTradeRequestPerformedBySelfUserRefetch: Function;
@@ -78,11 +83,10 @@ const performTradeRequestFunction = async ({
     !selectedCurrency ||
     // !peachWallet ||
     !selfUser ||
-    !offerOwnerUser
+    !offerOwnerUser ||
+    !priceBook
   )
     throw Error("values not ready");
-  const { address: returnAddress } =
-    await peachWallet.getLastUnusedAddressInternal();
 
   const symmetricKey = (await getRandom(SYMMETRIC_KEY_BYTES)).toString("hex");
   const { encrypted, signature } = await signAndEncrypt(
@@ -103,6 +107,29 @@ const performTradeRequestFunction = async ({
   if (!encryptedPaymentData) throw Error("PAYMENTDATA_ENCRYPTION_FAILED");
   const hashedPaymentData = getHashedPaymentData([selectedPaymentData]);
 
+  // what we agree to, encrypted to both of us: the buyer countersigns it when
+  // accepting, and both apps check the Contract against it later
+  const price = getOfferPrice({
+    amount: buyOffer.amountSats,
+    premium: buyOffer.premium,
+    prices: priceBook,
+    currency: selectedCurrency,
+  });
+  if (!price) throw Error("invalid price conversion for currency");
+  const tradeDetails = await createBuyOfferTradeDetails(
+    {
+      buyer: offerOwnerUser.id,
+      seller: selfUser.id,
+      offerId: buyOfferId,
+      paymentMethod: selectedPaymentData.type,
+      amount: String(buyOffer.amountSats),
+      price,
+      premium: buyOffer.premium,
+      currency: selectedCurrency,
+    },
+    { buyer: offerOwnerUser, seller: selfUser },
+  );
+
   const { error } = await peachAPI.private.peach069.performBuyOfferTradeRequest(
     {
       buyOfferId,
@@ -114,8 +141,9 @@ const performTradeRequestFunction = async ({
       symmetricKeyEncrypted: encrypted,
       symmetricKeySignature: signature,
       maxMiningFeeRate: maxMiningFeeRate,
-      escrowVersion: ESCROW_VERSION,
-      returnAddress,
+      // the escrow is set up from this phone once the buyer accepts
+      escrowVersion: BUY_OFFER_ESCROW_VERSION,
+      ...tradeDetails,
     },
   );
 
@@ -178,8 +206,6 @@ const performInstantTrade = async ({
       !offerOwnerUser
     )
       throw Error("values not ready");
-    const { address: returnAddress } =
-      await peachWallet.getLastUnusedAddressInternal();
 
     const symmetricKey = (await getRandom(SYMMETRIC_KEY_BYTES)).toString("hex");
     const { encrypted, signature } = await signAndEncrypt(
@@ -211,15 +237,15 @@ const performInstantTrade = async ({
         symmetricKeyEncrypted: encrypted,
         symmetricKeySignature: signature,
         maxMiningFeeRate: maxMiningFeeRate,
-        escrowVersion: ESCROW_VERSION,
-        returnAddress,
+        escrowVersion: BUY_OFFER_ESCROW_VERSION,
       });
 
     if (instantTradeResp.error) {
       handleError(instantTradeResp.error);
     } else {
       if (instantTradeResp.result?.id) {
-        // await createEscrowFn(instantTradeResp.result.id.split("-")[0]);
+        // the contract starts without our part of the escrow: the contract
+        // screen sends it from this phone as soon as it opens
         navigation.reset({
           index: 1,
           routes: [
@@ -254,6 +280,7 @@ export function ExpressSellTradeRequestToBuyOffer() {
   } = useBuyOfferDetail(offerId, false, false);
 
   const navigation = useStackNavigation();
+  const { data: priceBook } = useMarketPrices();
 
   const onTradeRequestDisappearing = async () => {
     const response =
@@ -301,6 +328,8 @@ export function ExpressSellTradeRequestToBuyOffer() {
   }) => {
     return await performTradeRequestFunction({
       buyOfferId: Number(offerId),
+      buyOffer: buyOffer!,
+      priceBook,
       maxMiningFeeRate: maxMiningFeeRate,
       selectedPaymentData: selectedPaymentData,
       selectedCurrency: selectedCurrency,
@@ -373,7 +402,6 @@ export function ExpressSellTradeRequestToBuyOffer() {
     return <LoadingScreen />;
   return (
     <Screen showTradingLimit header={offerIdToHex(String(buyOffer.id))}>
-      <TradingConditionsBanner audience="seller" style={tw`mb-2`} />
       <ExpressFlowTradeRequestToOffer
         offer={buyOffer}
         onTradeRequestDisappearingFunction={onTradeRequestDisappearing}

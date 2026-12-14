@@ -74,6 +74,25 @@ export const useGetPNActionHandler = () => {
               }),
           };
         }
+        if (type === "user.mobileAction.claimEscrow.created") {
+          return {
+            ...goToAction,
+            onPress: () =>
+              navigation.navigate("mobilePendingActionClaimEscrow", {
+                id: mobileActionId,
+              }),
+          };
+        }
+        if (type === "user.mobileAction.sellerSubmitEscrowV4Info.created") {
+          return {
+            ...goToAction,
+            onPress: () =>
+              navigation.navigate(
+                "mobilePendingActionSellerSubmitEscrowV4Info",
+                { id: mobileActionId },
+              ),
+          };
+        }
         if (type === "user.mobileAction.submitBuyOfferProof.created") {
           return {
             ...goToAction,

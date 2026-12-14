@@ -36,6 +36,10 @@ type DesktopConnection = {
   mobilePendingActionFundContractEscrowSuccess: undefined;
   mobilePendingActionRefundContractEscrow: { id: string };
   mobilePendingActionRefundContractEscrowSuccess: undefined;
+  mobilePendingActionClaimEscrow: { id: string };
+  mobilePendingActionClaimEscrowSuccess: undefined;
+  mobilePendingActionSellerSubmitEscrowV4Info: { id: string };
+  mobilePendingActionSellerSubmitEscrowV4InfoSuccess: undefined;
   mobilePendingActionSubmitBuyOfferProof: { id: string };
   mobilePendingActionSubmitBuyOfferProofSuccess: undefined;
 };

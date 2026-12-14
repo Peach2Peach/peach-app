@@ -132,5 +132,11 @@
   "BUY_OFFER_UNAVAILABLE.title": "oferta no disponible",
   "BUY_OFFER_UNAVAILABLE.text": "Esta oferta de compra ya no está disponible.",
   "BUY_OFFER_NOT_PUBLISHED.title": "oferta no publicada",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Tu oferta de compra se ha creado, pero aún no es visible para otros. Ábrela desde tus operaciones para terminar de publicarla."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Tu oferta de compra se ha creado, pero aún no es visible para otros. Ábrela desde tus operaciones para terminar de publicarla.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "La dirección de cobro de este intercambio no es una que hayas confirmado. No continúes y contacta con el soporte de Peach.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "No se pudo verificar tu dirección de cobro",
+  "FUNDING_CHECK_FAILED.title": "no se pudo comprobar el escrow",
+  "FUNDING_CHECK_FAILED.text": "No se pudo comprobar el depósito del escrow en tu nodo de Bitcoin. No se firmó nada. Inténtalo de nuevo o elige otro nodo en los ajustes.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "importe demasiado pequeño",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Las comisiones de red son altas ahora mismo, por lo que las comisiones superarían el 10 % de este intercambio. Elige un importe mayor o inténtalo más tarde."
 }

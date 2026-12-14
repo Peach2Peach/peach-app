@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Imerudishwa!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Escrow imerudishwa!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "Muamala wa kurudisha umetiwa saini. Fedha zako zitarudishwa kwa pochi yako.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "pokea bitcoin",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Pokea bitcoin",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Umeshinda mgogoro. Telezesha ili kusaini muamala unaotuma bitcoin za escrow kwenye pochi yako.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Pokea",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Imepokelewa!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoin ziko njiani!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "Muamala umesainiwa na kutumwa. Bitcoin zitafika kwenye pochi yako.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Umefanya malipo?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "Baada ya kufanya malipo kwa Muuzaji, telezesha ili kuthibitisha.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Lazima ulipe: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Chapisha",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Imechapishwa!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Ofa ya kununua imechapishwa!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Ofa yako ya kununua sasa inaonekana kwa wauzaji."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Ofa yako ya kununua sasa inaonekana kwa wauzaji.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "weka escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Weka escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Biashara yako imeanza. Telezesha ili kuunda ufunguo wako wa escrow na kusaini sehemu yako ya escrow kwenye simu hii. Funguo zako haziondoki kamwe.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Weka",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Imekamilika!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow iko tayari!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Sehemu yako ya escrow imetumwa. Sasa unaweza kufadhili escrow."
 }

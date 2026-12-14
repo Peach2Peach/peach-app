@@ -100,4 +100,6 @@ type BuyOffer69 = Omit<BuyOffer69Draft & Offer, "originalPaymentData"> & {
   message: string;
   /** owner only: null until submitted. Absent on other users' offers */
   publicKey?: string | null;
+  /** owner only: the signed instant trade declaration, null until submitted */
+  instantTradeSignature?: string | null;
 };

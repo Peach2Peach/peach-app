@@ -8,6 +8,7 @@ import { Header } from "../../components/Header";
 import { useSetToast } from "../../components/toast/Toast";
 import { MSINASECOND } from "../../constants";
 import { useShowErrorBanner } from "../../hooks/useShowErrorBanner";
+import { useSubmitMissingBuyOfferInstantTradeSignature } from "../../hooks/useSubmitMissingBuyOfferInstantTradeSignature";
 import { submitBuyOfferPublicKey } from "../../utils/offer/submitBuyOfferPublicKey";
 import { TradeRequestsReceived } from "../../components/matches/TradeRequestsReceived";
 import { getPaymentDataFromOffer } from "../../components/matches/utils/getPaymentDataFromOffer";
@@ -38,6 +39,9 @@ import { useSettingsStore } from "../../store/settingsStore/useSettingsStore";
 import { decryptSymmetricKey } from "../contract/helpers/decryptSymmetricKey";
 import { hasValidSignature } from "../contract/helpers/hasValidSignature";
 import { LoadingScreen } from "../loading/LoadingScreen";
+import { error as logError } from "../../utils/log/error";
+import { countersignBuyOfferTradeDetails } from "./helpers/buyOfferTradeDetails";
+import { isInvalidTradeDetailsError } from "./helpers/countersignEncryptedTradeDetails";
 
 const rejectTradeRequest = async (
   buyOfferId: number,
@@ -62,7 +66,7 @@ const goToChat = async (
 };
 
 const acceptTradeRequest = async (
-  buyOffer: Pick<BuyOffer69, "id" | "paymentData">,
+  buyOffer: Pick<BuyOffer69, "id" | "paymentData"> & { amountSats: number },
   tradeRequest: BuyOffer69TradeRequest,
   selfUser: User,
   navigation: StackNavigation,
@@ -76,6 +80,34 @@ const acceptTradeRequest = async (
 
   if (!pgpPubKeysOfRequestingUser)
     throw Error("missing requesting user pgp keys");
+
+  // the buyer countersigns the seller's trade details, only after checking
+  // they are authentic and describe this exact trade
+  let encryptedTradeDetailsBuyerSignature: string;
+  try {
+    encryptedTradeDetailsBuyerSignature =
+      await countersignBuyOfferTradeDetails({
+        encryptedTradeDetails: tradeRequest.encryptedTradeDetails,
+        encryptedTradeDetailsSellerSignature:
+          tradeRequest.encryptedTradeDetailsSellerSignature,
+        seller: {
+          id: tradeRequest.userId,
+          pgpPublicKeys: pgpPubKeysOfRequestingUser,
+        },
+        expected: {
+          buyer: selfUser.id,
+          offerId: buyOffer.id,
+          amount: buyOffer.amountSats,
+          paymentMethod: tradeRequest.paymentMethod,
+          currency: tradeRequest.currency,
+        },
+      });
+  } catch (e) {
+    if (!isInvalidTradeDetailsError(e)) throw e;
+    logError("refusing to countersign trade details", tradeRequest.userId, e);
+    handleError({ error: "INVALID_TRADE_DETAILS" });
+    return;
+  }
 
   const selfEncryptedPaymentData =
     buyOffer.paymentData[tradeRequest.paymentMethod as PaymentMethod]
@@ -143,6 +175,7 @@ const acceptTradeRequest = async (
       userId: tradeRequest.userId,
       paymentDataEncrypted: encryptedPaymentData.encrypted,
       paymentDataSignature: encryptedPaymentData.signature,
+      encryptedTradeDetailsBuyerSignature,
     });
 
   if (error) {
@@ -179,6 +212,7 @@ export const BrowseTradeRequestsToMyBuyOffer = () => {
   } = useBuyOfferDetail(offerId);
 
   const buyOffer = buyOfferApiResp;
+  useSubmitMissingBuyOfferInstantTradeSignature(buyOffer);
 
   const displayCurrency = useSettingsStore((state) => state.displayCurrency);
   const [displayedCurrency, setDisplayedCurrency] = useState<

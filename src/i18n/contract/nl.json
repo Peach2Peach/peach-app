@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "De reputatie van de verkoper is beïnvloed.\n",
     "contract.buyer.disputeLost.sellerRefunded": "De verkoper is terugbetaald.",
     "contract.buyer.disputeWon.awaitingPayout": "De verkoper moet de fondsen aan jou vrijgeven.\n\nAls dat niet gebeurt, worden ze binnen 30 dagen automatisch vrijgegeven.",
+  "contract.buyer.disputeWon.claimEscrow": "Schuif hieronder om de bitcoin te ontvangen.",
     "contract.buyer.disputeWon.paidOut": "De verkoper heeft de fondsen aan jou vrijgegeven.",
  
   
@@ -70,6 +71,7 @@
   "contract.payment.buyer.confirm": "ik heb betaald",
   "contract.payment.confirm": "ik heb ontvangen",
   "contract.payment.made": "betaling gedaan",
+  "contract.claimEscrow": "ontvang de bitcoin",
   "contract.payment.notYetSent": "betaling niet verstuurd",
   "contract.payment.received": "betaling ontvangen",
   "contract.payment.sent": "betaling verstuurd",
@@ -90,6 +92,7 @@
     "contract.seller.buyerReputationImpacted": "De reputatie van de koper is beïnvloed.\n",
     "contract.seller.disputeLost.escrowReleased": "Je hebt de escrow vrijgegeven aan de koper.",
     "contract.seller.disputeLost.releaseEscrow": "Je moet de escrow vrijgeven aan de koper.",
+  "contract.seller.disputeLost.buyerClaims": "De koper ontvangt nu de bitcoin uit de borg. Je hoeft niets te doen.",
     "contract.seller.disputeWon.refund": "Je kunt nu een terugbetaling ontvangen.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Je kunt geen terugbetaling krijgen omdat de escrow al is vrijgegeven.",
 
@@ -102,6 +105,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "annuleer",
   "contract.seller.paymentTimerHasRunOut.text": "Koper betaalde transactie $0 niet op tijd. Je kunt annuleren zonder reputatieschade of meer tijd geven.",
   "contract.seller.refund": "Je annuleerde en kunt nu terugbetaling ontvangen.",
+  "contract.seller.refund.buyerCanceled.refunded": "De koper heeft de trade geannuleerd en je bent terugbetaald. Controleer je $0.",
   "contract.seller.refund.buyerCanceled": "Koper annuleerde, je kunt geld terugkrijgen.",
   "contract.seller.refundOrRepublish.offer": "Kies: opnieuw publiceren of borg terug naar $0.",
   "contract.seller.refundOrRepublish.trade": "Kies: opnieuw publiceren of borg terug naar $0.",
@@ -238,7 +242,7 @@
   "contract.summary.mobileMoneyIdentifier": "mobiel geld-ID",
   "contract.summary.residentialAddress": "woonadres",
   "contract.seller.sellerDidntFundEscrowInTime": "Je financierde escrow niet op tijd. Contract automatisch geannuleerd.",
-  "contract.seller.escrowFundedWithWrongAmount": "Je financierde escrow met verkeerd bedrag. Handel geannuleerd.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Je hebt de escrow met het verkeerde bedrag gefinancierd. De trade is geannuleerd en je bent terugbetaald. Controleer je $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Je financierde escrow met verkeerd bedrag. Handel geannuleerd. Je kunt terugbetaling krijgen.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Verkoper financierde escrow niet op tijd. Contract automatisch geannuleerd.",
   "contract.buyer.escrowFundedWithWrongAmount": "Verkoper financierde escrow met verkeerd bedrag. Handel geannuleerd.",

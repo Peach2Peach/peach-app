@@ -2,6 +2,7 @@ import { ESCROW_VERSION } from "../../../../peach-api";
 import { ContractSummary } from "../../../../peach-api/src/@types/contract";
 import { OfferSummary } from "../../../../peach-api/src/@types/offer";
 import { isBuyerOnlyEscrow } from "../../../utils/offer/isBuyerOnlyEscrow";
+import { isEscrowV4 } from "../../../utils/escrowV4/escrowV4";
 import { isContractSummary } from "./isContractSummary";
 
 /**
@@ -21,4 +22,5 @@ export const isLegacyEscrowSummary = (
   summary.tradeStatusNew === "waitingForTradeRequest" &&
   typeof summary.escrowVersion === "number" &&
   summary.escrowVersion !== ESCROW_VERSION &&
-  !isBuyerOnlyEscrow(summary);
+  !isBuyerOnlyEscrow(summary) &&
+  !isEscrowV4(summary);

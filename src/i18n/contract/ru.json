@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "Репутация продавца пострадала.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Продавцу возвращены средства.",
     "contract.buyer.disputeWon.awaitingPayout": "Продавец должен освободить средства для вас.\n\nЕсли этого не произойдет, средства будут автоматически освобождены в течение 30 дней.",
+  "contract.buyer.disputeWon.claimEscrow": "Сдвиньте ползунок ниже, чтобы получить биткоины.",
     "contract.buyer.disputeWon.paidOut": "Продавец перевел вам средства.",
  
   
@@ -71,6 +72,7 @@
   "contract.payment.buyer.confirm": "оплатил",
   "contract.payment.confirm": "оплата получена",
   "contract.payment.made": "платёж выполнен",
+  "contract.claimEscrow": "получить биткоины",
   "contract.payment.notYetSent": "платёж не отправлен",
   "contract.payment.received": "платёж получен",
   "contract.payment.sent": "платёж отправлен",
@@ -91,6 +93,7 @@
     "contract.seller.buyerReputationImpacted": "Репутация покупателя пострадала.\n",
     "contract.seller.disputeLost.escrowReleased": "Вы перевели средства покупателю.",
     "contract.seller.disputeLost.releaseEscrow": "Вам нужно перевести средства покупателю.",
+  "contract.seller.disputeLost.buyerClaims": "Покупатель теперь получит биткоины из эскроу. Вам ничего не нужно делать.",
     "contract.seller.disputeWon.refund": "Теперь вы можете получить возврат средств.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Возврат невозможен, так как эскроу уже был освобождён.",
 
@@ -103,6 +106,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "отменить сделку",
   "contract.seller.paymentTimerHasRunOut.text": "Покупатель не оплатил сделку $0 вовремя. Отмените без штрафа или дайте больше времени.",
   "contract.seller.refund": "Вы отменили сделку, можно получить возврат.",
+  "contract.seller.refund.buyerCanceled.refunded": "Покупатель отменил сделку, и средства вам возвращены. Проверьте свой $0.",
   "contract.seller.refund.buyerCanceled": "Покупатель отменил сделку, вы можете вернуть средства.",
   "contract.seller.refundOrRepublish.offer": "Решите: опубликовать снова или вернуть сумму из эскроу на $0.",
   "contract.seller.refundOrRepublish.trade": "Решите: опубликовать снова или вернуть сумму из эскроу на $0.",
@@ -239,7 +243,7 @@
   "contract.summary.mobileMoneyIdentifier": "ID мобильных денег",
   "contract.summary.residentialAddress": "Адрес проживания",
   "contract.seller.sellerDidntFundEscrowInTime": "Вы не внесли средства в эскроу вовремя. Контракт автоматически отменён.",
-  "contract.seller.escrowFundedWithWrongAmount": "Вы внесли неверную сумму в эскроу. Контракт отменён, так как сумма была согласована заранее.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Вы пополнили эскроу на неверную сумму. Сделка отменена, и средства вам возвращены. Проверьте свой $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Вы внесли неверную сумму в эскроу. Контракт отменён. Сейчас вы можете получить возврат.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Продавец не внес средства в эскроу вовремя. Контракт автоматически отменён.",
   "contract.buyer.escrowFundedWithWrongAmount": "Продавец внес неверную сумму Bitcoin в эскроу. Сделка отменена.",

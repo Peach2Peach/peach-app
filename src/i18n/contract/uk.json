@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "Репутація продавця була порушена.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Продавцю було повернено кошти.",
     "contract.buyer.disputeWon.awaitingPayout": "Продавець має перерахувати вам кошти.\n\nЯкщо цього не станеться, кошти буде автоматично перераховано протягом 30 днів.",
+  "contract.buyer.disputeWon.claimEscrow": "Посуньте повзунок нижче, щоб отримати біткоїни.",
     "contract.buyer.disputeWon.paidOut": "Продавець перерахував вам кошти.",
  
   
@@ -70,6 +71,7 @@
   "contract.payment.buyer.confirm": "Я зробив оплату",
   "contract.payment.confirm": "Отримав платіж",
   "contract.payment.made": "Оплата здійснена",
+  "contract.claimEscrow": "отримати біткоїни",
   "contract.payment.notYetSent": "Платіж ще не відправлено",
   "contract.payment.received": "Платіж отримано",
   "contract.payment.sent": "Платіж відправлено",
@@ -90,6 +92,7 @@
     "contract.seller.buyerReputationImpacted": "Репутація покупця постраждала.\n",
     "contract.seller.disputeLost.escrowReleased": "Ви перевели кошти покупцеві.",
     "contract.seller.disputeLost.releaseEscrow": "Вам потрібно перевести кошти покупцеві.",
+  "contract.seller.disputeLost.buyerClaims": "Покупець тепер отримає біткоїни з депозиту. Вам нічого не потрібно робити.",
     "contract.seller.disputeWon.refund": "Тепер ви можете отримати відшкодування.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Повернення коштів неможливе, оскільки ескроу вже було звільнено.",
 
@@ -102,6 +105,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Скасувати операцію",
   "contract.seller.paymentTimerHasRunOut.text": "Покупець не сплатив вчасно. Можна скасувати без шкоди для репутації або дати більше часу.",
   "contract.seller.refund": "Операцію скасовано, можна отримати відшкодування.",
+  "contract.seller.refund.buyerCanceled.refunded": "Покупець скасував угоду, і кошти вам повернуто. Перевірте свій $0.",
   "contract.seller.refund.buyerCanceled": "Покупець скасував угоду. Можна отримати відшкодування.",
   "contract.seller.refundOrRepublish.offer": "Вирішіть: повторна публікація чи відшкодування депозиту 0$.",
   "contract.seller.refundOrRepublish.trade": "Вирішіть: повторна публікація угоди чи відшкодування депозиту 0$.",
@@ -237,7 +241,7 @@
   "contract.summary.mobileMoneyIdentifier": "Ідентифікатор мобільних грошей",
   "contract.summary.residentialAddress": "Адреса проживання",
   "contract.seller.sellerDidntFundEscrowInTime": "Ви не профінансували ескроу вчасно. Контракт скасовано.",
-  "contract.seller.escrowFundedWithWrongAmount": "Ескроу профінансовано неправильною сумою. Контракт скасовано.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Ви поповнили ескроу на неправильну суму. Угоду скасовано, і кошти вам повернуто. Перевірте свій $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Ескроу профінансовано неправильною сумою. Контракт скасовано. Тепер можна отримати відшкодування.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Продавець не профінансував ескроу вчасно. Контракт скасовано.",
   "contract.buyer.escrowFundedWithWrongAmount": "Продавець профінансував ескроу неправильною сумою. Контракт скасовано.",

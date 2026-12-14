@@ -38,6 +38,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "borg terugbetalen",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "geschil gewonnen: los nu op",
   "offer.requiredAction.releaseEscrow": "borg vrijgeven",
+  "offer.requiredAction.claimEscrowRequired": "ontvang de bitcoin",
+  "offer.requiredAction.claimEscrowRequired.dispute": "geschil gewonnen: ontvang de bitcoin",
   "offer.requiredAction.releaseEscrow.dispute": "geschil verloren: borg vrijgeven",
   "offer.requiredAction.searchingForPeer": "match zoeken",
   "offer.requiredAction.unknown": "onbekend - update app!",

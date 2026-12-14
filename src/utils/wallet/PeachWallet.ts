@@ -19,6 +19,7 @@ import {
   KeychainKind,
   LoadWithPersistError_Tags,
   Persister,
+  Txid,
   Wallet,
 } from "bdk-rn";
 import { BIP32Interface } from "bip32";
@@ -674,6 +675,20 @@ export class PeachWallet {
     const utxos = this.wallet.listUnspent();
     const getAddr = getUTXOAddress(bdkNetwork(NETWORK));
     return utxos.filter((utxo) => getAddr(utxo) === address);
+  }
+
+  /**
+   * @description any transaction, ours or not, as the app's own node has it.
+   * Throws when the node can't be reached or doesn't have it.
+   */
+  async fetchTransactionHex(txId: string) {
+    if (!this.client) throw Error("WALLET_NOT_READY");
+    const txid = Txid.fromString(txId);
+    const tx = isElectrumClient(this.client)
+      ? this.client.fetchTx(txid)
+      : this.client.getTx(txid);
+    if (!tx) throw Error("TRANSACTION_NOT_FOUND");
+    return bytesToHex(tx.serialize());
   }
 
   async buildFinishedTransaction(buildParams: BuildTxParams) {

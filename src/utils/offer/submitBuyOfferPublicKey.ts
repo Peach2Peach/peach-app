@@ -1,23 +1,21 @@
-import { useAccountStore } from "../account/account";
+import { createEscrowSecret } from "../escrowV4/escrowSecret";
 import { peachAPI } from "../peachAPI";
 import { getWallet } from "../wallet/getWallet";
-import { getBuyOfferPublicKeyProof } from "./getBuyOfferPublicKeyProof";
+import { getBuyOfferPublicKey } from "./getBuyOfferPublicKey";
 
 const KEY_ALREADY_SUBMITTED = "Public key already submitted";
 
 /**
- * @description makes a created Buy Offer public. Safe to retry: the key is
- * derived from the offer id, so every attempt submits the same one.
+ * @description makes a created Buy Offer public, with its key and the
+ * escrow v4 dispute secret. Safe to retry: the key is derived from the offer
+ * id, and a new secret on a retry is fine as long as only one is accepted.
  */
 export const submitBuyOfferPublicKey = async (buyOfferId: string) => {
   const { error: err } =
     await peachAPI.private.peach069.submitBuyOfferPublicKey({
       buyOfferId,
-      ...getBuyOfferPublicKeyProof(
-        getWallet(),
-        useAccountStore.getState().account.publicKey,
-        buyOfferId,
-      ),
+      ...getBuyOfferPublicKey(getWallet(), buyOfferId),
+      ...(await createEscrowSecret()),
     });
   if (!err) return;
 

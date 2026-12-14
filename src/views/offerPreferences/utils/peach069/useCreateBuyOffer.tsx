@@ -13,6 +13,7 @@ import { signWithPeachUserKey } from "../../../../utils/account/signWithPeachUse
 import i18n from "../../../../utils/i18n";
 import { error } from "../../../../utils/log/error";
 import { submitBuyOfferPublicKey } from "../../../../utils/offer/submitBuyOfferPublicKey";
+import { submitBuyOfferInstantTradeSignature } from "../../../../utils/offer/submitBuyOfferInstantTradeSignature";
 import { parseError } from "../../../../utils/parseError";
 import { filterUnavailableCurrencies } from "../../../../utils/paymentMethod/filterUnavailableCurrencies";
 import { peachAPI } from "../../../../utils/peachAPI";
@@ -152,13 +153,21 @@ export function useCreateBuyOffer({
       const ids = result.ids.map(String);
       const published = await Promise.all(
         ids.map((id) =>
-          submitBuyOfferPublicKey(id).then(
-            () => true,
-            (e) => {
-              error("submitBuyOfferPublicKey", parseError(e));
-              return false;
-            },
-          ),
+          Promise.all([
+            submitBuyOfferPublicKey(id).then(
+              () => true,
+              (e) => {
+                error("submitBuyOfferPublicKey", parseError(e));
+                return false;
+              },
+            ),
+            // the offer can't be traded without it once the server enforces
+            // it. Retried from the offer's screen if it fails here
+            submitBuyOfferInstantTradeSignature({
+              buyOfferId: id,
+              isInstantTrade: !!instantTradeCriteria,
+            }),
+          ]).then(([keySubmitted]) => keySubmitted),
         ),
       );
       return { ids, allPublished: published.every(Boolean) };

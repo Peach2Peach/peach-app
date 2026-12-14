@@ -51,6 +51,8 @@
   "offer.requiredAction.sellerHasntFunded2": "At this stage you should NOT send the Fiat Payment, under any circumstance.",
   "offer.requiredAction.sellerShouldFundIn": "seller should fund escrow in",
   "offer.requiredAction.releaseEscrow": "release escrow",
+  "offer.requiredAction.claimEscrowRequired": "receive the bitcoin",
+  "offer.requiredAction.claimEscrowRequired.dispute": "dispute won: receive the bitcoin",
   "offer.requiredAction.releaseEscrow.dispute": "dispute lost: release escrow",
   "offer.requiredAction.searchingForPeer": "looking for match",
   "offer.requiredAction.unknown": "unknown - update your app!",

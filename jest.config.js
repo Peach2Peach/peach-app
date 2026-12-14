@@ -8,7 +8,7 @@ module.exports = {
   coverageReporters: ["lcov", "text-summary"],
   testPathIgnorePatterns: ["<rootDir>/peach-api"],
   transformIgnorePatterns: [
-    "node_modules/(?!(@react-native|react-native|@react-native-community|react-native-form-validator|react-native-permissions|react-native-shadow-2|bdk-rn|react-native-parsed-text|react-native-reanimated|react-native-reanimated-carousel|react-native-url-polyfill)/)",
+    "node_modules/(?!(@react-native|react-native|@react-native-community|react-native-form-validator|react-native-permissions|react-native-shadow-2|bdk-rn|react-native-parsed-text|react-native-reanimated|react-native-reanimated-carousel|react-native-url-polyfill|uint8array-tools)/)",
   ],
   setupFiles: ["./tests/unit/prepare.ts", "dotenv/config"],
   moduleNameMapper: {

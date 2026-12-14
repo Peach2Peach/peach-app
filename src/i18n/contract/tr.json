@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "Satıcının itibarı etkilendi.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Satıcıya geri ödeme yapıldı.",
     "contract.buyer.disputeWon.awaitingPayout": "Satıcının fonları size göndermesi gerekiyor.\n\nGöndermezse, fonlar en geç 30 gün içinde otomatik olarak serbest bırakılır.",
+  "contract.buyer.disputeWon.claimEscrow": "Bitcoin'i almak için aşağıda kaydırın.",
     "contract.buyer.disputeWon.paidOut": "Satıcı fonları size gönderdi.",
   
   
@@ -68,6 +69,7 @@
   "contract.payment.buyer.confirm": "Ödemeyi yaptım",
   "contract.payment.confirm": "Ödemeyi onayla",
   "contract.payment.made": "Ödeme yapıldı",
+  "contract.claimEscrow": "bitcoin'i al",
   "contract.payment.notYetSent": "Ödeme henüz gönderilmedi",
   "contract.payment.received": "Ödeme alındı",
   "contract.payment.sent": "Ödeme gönderildi",
@@ -86,6 +88,7 @@
     "contract.seller.buyerReputationImpacted": "Alıcının itibarı etkilendi.\n",
     "contract.seller.disputeLost.escrowReleased": "Emaneti alıcıya serbest bıraktınız.",
     "contract.seller.disputeLost.releaseEscrow": "Emaneti alıcıya serbest bırakmanız gerekiyor.",
+  "contract.seller.disputeLost.buyerClaims": "Alıcı şimdi bitcoin'i escrow'dan alacak. Yapmanız gereken bir şey yok.",
     "contract.seller.disputeWon.refund": "Artık geri ödeme alabilirsiniz.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Escrow zaten serbest bırakıldığı için geri ödeme yapılamaz.",
 
@@ -97,6 +100,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Ticareti iptal et",
   "contract.seller.paymentTimerHasRunOut.text": "Alıcı ödemeyi zamanında yapmadı. İptal edebilir veya ek süre verebilirsin.",
   "contract.seller.refund": "Ticareti iptal ettin, geri ödeme alabilirsin.",
+  "contract.seller.refund.buyerCanceled.refunded": "Alıcı ticareti iptal etti ve geri ödemen yapıldı. Kontrol et: $0.",
   "contract.seller.refund.buyerCanceled": "Alıcı iptal etti, geri ödeme alabilirsin.",
   "contract.seller.refundOrRepublish.offer": "Teklifi yeniden yayınlayabilir veya $0 emanetini geri alabilirsin.",
   "contract.seller.refundOrRepublish.trade": "Ticareti yeniden yayınlayabilir veya $0 emanetini geri alabilirsin.",
@@ -225,7 +229,7 @@
   "contract.summary.mobileMoneyIdentifier": "Mobil para tanımlayıcısı",
   "contract.summary.residentialAddress": "İkamet adresi",
   "contract.seller.sellerDidntFundEscrowInTime": "Escrow'u zamanında finanse etmediniz. Sözleşme otomatik iptal edildi.",
-  "contract.seller.escrowFundedWithWrongAmount": "Escrow yanlış tutarla finanse edildi. Ticaret iptal edildi.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Emanete yanlış tutar yatırdın. Ticaret iptal edildi ve geri ödemen yapıldı. Kontrol et: $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Escrow yanlış tutarla finanse edildi. Ticaret iptal edildi. Şimdi geri ödeme alabilirsiniz.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Satıcı escrow'u zamanında finanse etmedi. Sözleşme otomatik iptal edildi.",
   "contract.buyer.escrowFundedWithWrongAmount": "Satıcı escrow'u yanlış miktarda finanse etti. Ticaret iptal edildi.",

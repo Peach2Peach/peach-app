@@ -247,6 +247,8 @@ type TradeStatus =
   | "refundOrReviveRequired"
   | "refundTxSignatureRequired"
   | "releaseEscrow"
+  // escrow v4: the buyer won the dispute and has to claim the coins
+  | "claimEscrowRequired"
   | "searchingForPeer"
   | "tradeCanceled"
   | "tradeCompleted"
@@ -397,6 +399,8 @@ type NotificationType =
   | "user.mobileAction.signContractRelease.created"
   | "user.mobileAction.signEscrowRefund.created"
   | "user.mobileAction.signEscrowContractRefund.created"
+  | "user.mobileAction.claimEscrow.created"
+  | "user.mobileAction.sellerSubmitEscrowV4Info.created"
   | "user.mobileAction.submitBuyOfferProof.created"
   | "custom"; // PN sent from the admin dashboard to a specific user
 

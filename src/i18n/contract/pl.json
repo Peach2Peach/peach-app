@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "Reputacja sprzedawcy została naruszona.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Sprzedawca otrzymał zwrot środków.",
     "contract.buyer.disputeWon.awaitingPayout": "Sprzedawca musi przekazać ci środki.\n\nJeśli tego nie zrobi, środki zostaną automatycznie przekazane w ciągu 30 dni.",
+  "contract.buyer.disputeWon.claimEscrow": "Przesuń poniżej, aby odebrać bitcoiny.",
     "contract.buyer.disputeWon.paidOut": "Sprzedawca przekazał ci środki.",
  
   
@@ -71,6 +72,7 @@
   "contract.payment.buyer.confirm": "Zapłaciłem",
   "contract.payment.confirm": "Płatność otrzymana",
   "contract.payment.made": "Płatność dokonana",
+  "contract.claimEscrow": "odbierz bitcoiny",
   "contract.payment.notYetSent": "Płatność jeszcze nie wysłana",
   "contract.payment.received": "Płatność otrzymana",
   "contract.payment.sent": "Płatność wysłana",
@@ -91,6 +93,7 @@
     "contract.seller.buyerReputationImpacted": "Reputacja kupującego została naruszona.\n",
     "contract.seller.disputeLost.escrowReleased": "Zwolniłeś depozyt dla kupującego.",
     "contract.seller.disputeLost.releaseEscrow": "Musisz zwolnić depozyt dla kupującego.",
+  "contract.seller.disputeLost.buyerClaims": "Kupujący otrzyma teraz bitcoiny z depozytu. Nie musisz nic robić.",
     "contract.seller.disputeWon.refund": "Możesz teraz otrzymać zwrot środków.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Nie możesz otrzymać zwrotu, ponieważ depozyt escrow został już zwolniony.",
 
@@ -103,6 +106,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Anuluj transakcję",
   "contract.seller.paymentTimerHasRunOut.text": "Kupujący nie zapłacił w wyznaczonym czasie. Anuluj bez utraty reputacji lub daj więcej czasu.",
   "contract.seller.refund": "Anulowano, możesz otrzymać zwrot.",
+  "contract.seller.refund.buyerCanceled.refunded": "Kupujący anulował transakcję, a środki zostały Ci zwrócone. Sprawdź swój $0.",
   "contract.seller.refund.buyerCanceled": "Kupujący anulował, środki zwrócone.",
   "contract.seller.refundOrRepublish.offer": "Wybierz ponowną publikację oferty lub zwrot depozytu $0.",
   "contract.seller.refundOrRepublish.trade": "Wybierz ponowną publikację transakcji lub zwrot depozytu $0.",
@@ -239,7 +243,7 @@
   "contract.summary.mobileMoneyIdentifier": "Identyfikator mobile money",
   "contract.summary.residentialAddress": "Adres zamieszkania",
   "contract.seller.sellerDidntFundEscrowInTime": "Nie zasiliłeś escrow na czas. Transakcja anulowana.",
-  "contract.seller.escrowFundedWithWrongAmount": "Niewłaściwa kwota escrow. Transakcja anulowana.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Depozyt został zasilony niewłaściwą kwotą. Transakcja została anulowana, a środki zostały Ci zwrócone. Sprawdź swój $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Niewłaściwa kwota escrow. Transakcja anulowana. Możesz otrzymać zwrot.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Sprzedawca nie zasilił escrow na czas. Transakcja anulowana.",
   "contract.buyer.escrowFundedWithWrongAmount": "Sprzedawca zasilił niewłaściwą ilość BTC. Transakcja anulowana.",

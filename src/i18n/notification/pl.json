@@ -103,8 +103,12 @@
   "notification.user.mobileAction.signEscrowRefund.created.text": "Zwrot z depozytu czeka na podpis.",
   "notification.user.mobileAction.signEscrowContractRefund.created.title": "Podpisz zwrot z kontraktu",
   "notification.user.mobileAction.signEscrowContractRefund.created.text": "Zwrot z depozytu kontraktu czeka na podpis.",
+  "notification.user.mobileAction.claimEscrow.created.title": "Odbierz swoje bitcoiny",
+  "notification.user.mobileAction.claimEscrow.created.text": "Wygrałeś spór. Podpisz, aby odebrać bitcoiny z depozytu.",
   "notification.user.mobileAction.submitBuyOfferProof.created.title": "Zatwierdź swoją ofertę kupna",
   "notification.user.mobileAction.submitBuyOfferProof.created.text": "Oferta kupna utworzona na komputerze czeka na Twoje zatwierdzenie.",
   "notification.contract.buyer.refundRequired.title": "Wymagany zwrot",
-  "notification.contract.buyer.refundRequired.text": "Transakcja $0 została anulowana. Podpisz zwrot, aby sprzedający odzyskał swoje satsy."
+  "notification.contract.buyer.refundRequired.text": "Transakcja $0 została anulowana. Podpisz zwrot, aby sprzedający odzyskał swoje satsy.",
+  "notification.user.mobileAction.sellerSubmitEscrowV4Info.created.title": "Skonfiguruj escrow",
+  "notification.user.mobileAction.sellerSubmitEscrowV4Info.created.text": "Twoja transakcja się rozpoczęła. Otwórz aplikację, aby skonfigurować escrow."
 }

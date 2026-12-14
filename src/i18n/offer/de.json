@@ -37,6 +37,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "Escrow erstatten",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "Streitfall gewonnen: Jetzt klären",
   "offer.requiredAction.releaseEscrow": "Escrow freigeben",
+  "offer.requiredAction.claimEscrowRequired": "Bitcoin empfangen",
+  "offer.requiredAction.claimEscrowRequired.dispute": "Streitfall gewonnen: Bitcoin empfangen",
   "offer.requiredAction.releaseEscrow.dispute": "Streitfall verloren: Escrow-Guthaben freigeben",
   "offer.requiredAction.searchingForPeer": "Suche nach Match",
   "offer.requiredAction.unknown": "unbekannt - aktualisiere deine App!",

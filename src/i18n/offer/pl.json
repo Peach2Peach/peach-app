@@ -38,6 +38,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "Zwrot depozytu",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "Spór wygrany: rozwiąż teraz",
   "offer.requiredAction.releaseEscrow": "Uwolnij depozyt",
+  "offer.requiredAction.claimEscrowRequired": "odbierz bitcoiny",
+  "offer.requiredAction.claimEscrowRequired.dispute": "Spór wygrany: odbierz bitcoiny",
   "offer.requiredAction.releaseEscrow.dispute": "Spór przegrany: uwolnij depozyt",
   "offer.requiredAction.searchingForPeer": "Szukam dopasowania",
   "offer.requiredAction.unknown": "Nieznane - zaktualizuj aplikację!",

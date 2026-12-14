@@ -132,5 +132,11 @@
   "BUY_OFFER_UNAVAILABLE.title": "Az ajánlat nem elérhető",
   "BUY_OFFER_UNAVAILABLE.text": "Ez a vételi ajánlat már nem elérhető.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Ajánlat nem lett közzétéve",
-  "BUY_OFFER_NOT_PUBLISHED.text": "A vételi ajánlatod létrejött, de mások még nem látják. Nyisd meg a kereskedéseid között a közzététel befejezéséhez."
+  "BUY_OFFER_NOT_PUBLISHED.text": "A vételi ajánlatod létrejött, de mások még nem látják. Nyisd meg a kereskedéseid között a közzététel befejezéséhez.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Ennek a kereskedésnek a kifizetési címe nem olyan, amelyet te megerősítettél. Ne folytasd, és lépj kapcsolatba a Peach támogatással.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "A kifizetési címedet nem sikerült ellenőrizni",
+  "FUNDING_CHECK_FAILED.title": "az escrow nem ellenőrizhető",
+  "FUNDING_CHECK_FAILED.text": "Az escrow befizetését nem sikerült ellenőrizni a Bitcoin node-odon. Semmi sem lett aláírva. Próbáld újra, vagy válassz másik node-ot a beállításokban.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "túl kicsi összeg",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "A hálózati díjak most magasak, ezért a díjak meghaladnák a kereskedés 10%-át. Válassz nagyobb összeget, vagy próbáld újra később."
 }

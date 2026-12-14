@@ -132,5 +132,11 @@
   "BUY_OFFER_UNAVAILABLE.title": "Offre indisponible",
   "BUY_OFFER_UNAVAILABLE.text": "Cette offre d'achat n'est plus disponible.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Offre non publiée",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Votre offre d'achat a été créée, mais elle n'est pas encore visible par les autres. Ouvrez-la depuis vos échanges pour terminer la publication."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Votre offre d'achat a été créée, mais elle n'est pas encore visible par les autres. Ouvrez-la depuis vos échanges pour terminer la publication.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "L'adresse de paiement de cet échange n'est pas une adresse que tu as confirmée. Ne continue pas et contacte le support Peach.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Ton adresse de paiement n'a pas pu être vérifiée",
+  "FUNDING_CHECK_FAILED.title": "impossible de vérifier l'escrow",
+  "FUNDING_CHECK_FAILED.text": "Le dépôt de l'escrow n'a pas pu être vérifié sur ton nœud Bitcoin. Rien n'a été signé. Réessaie ou choisis un autre nœud dans les paramètres.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "montant trop faible",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Les frais de réseau sont élevés en ce moment : les frais dépasseraient 10 % de cet échange. Choisis un montant plus élevé ou réessaie plus tard."
 }

@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Terugbetaald!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Borg terugbetaald!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "De terugbetalingstransactie is ondertekend. Je fondsen worden teruggestuurd naar je wallet.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "bitcoin ontvangen",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Bitcoin ontvangen",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Je hebt het geschil gewonnen. Schuif om de transactie te ondertekenen die de bitcoin uit de borg naar je wallet stuurt.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Ontvangen",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Ontvangen!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoin onderweg!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "De transactie is ondertekend en verzonden. De bitcoin komt in je wallet aan.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Heb je de betaling gedaan?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "Na het uitvoeren van de betaling aan de verkoper, schuif om te bevestigen.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Je moet betalen: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Plaatsen",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Geplaatst!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Koopaanbod geplaatst!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Je koopaanbod is nu zichtbaar voor verkopers."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Je koopaanbod is nu zichtbaar voor verkopers.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "escrow instellen",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Escrow instellen",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Je trade is begonnen. Schuif om je escrow-sleutel aan te maken en jouw deel van de escrow op deze telefoon te ondertekenen. Je sleutels verlaten hem nooit.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Instellen",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Klaar!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow klaar!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Jouw deel van de escrow is verzonden. Je kunt de escrow nu financieren."
 }

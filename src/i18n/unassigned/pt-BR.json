@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Reembolsado!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Depósito reembolsado!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "A transação de reembolso foi assinada. Seus fundos serão devolvidos à sua carteira.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "receber os bitcoins",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Receber os bitcoins",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Você venceu a disputa. Deslize para assinar a transação que envia os bitcoins do depósito para sua carteira.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Receber",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Recebido!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoins a caminho!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "A transação foi assinada e transmitida. Os bitcoins vão chegar na sua carteira.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Você fez o pagamento?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "Depois de fazer o pagamento ao vendedor, deslize para confirmar.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Você deve pagar: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Publicar",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Publicada!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Oferta de compra publicada!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Sua oferta de compra agora está visível para os vendedores."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Sua oferta de compra agora está visível para os vendedores.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "configurar o escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Configurar o escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Sua negociação começou. Deslize para criar sua chave de escrow e assinar sua parte do escrow neste celular. Suas chaves nunca saem dele.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Configurar",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Pronto!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow pronto!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Sua parte do escrow foi enviada. Agora você pode financiar o escrow."
 }

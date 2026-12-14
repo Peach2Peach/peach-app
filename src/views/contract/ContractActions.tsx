@@ -19,6 +19,7 @@ import i18n from "../../utils/i18n";
 import { isSellOffer } from "../../utils/offer/isSellOffer";
 import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
 import { isSingleSigEscrow } from "../../utils/offer/isSingleSigEscrow";
+import { isEscrowV4 } from "../../utils/escrowV4/escrowV4";
 import { isCashTrade } from "../../utils/paymentMethod/isCashTrade";
 import {
   ChatButton,
@@ -31,6 +32,8 @@ import {
   PaymentMadeSlider,
   PaymentReceivedSlider,
   AutoBuyerRefund,
+  ClaimEscrowV4Slider,
+  EscrowV4RefundSlider,
   RefundEscrowSlider,
   ReleaseEscrowSlider,
   RepublishOfferSlider,
@@ -150,6 +153,8 @@ function BuyerSliders() {
   if (tradeStatus === "confirmCancelation") {
     return <ResolveCancelRequestSliders />;
   }
+  // escrow v4: the buyer won the dispute and takes the coins through their leaf
+  if (tradeStatus === "claimEscrowRequired") return <ClaimEscrowV4Slider />;
   // the refund is signed automatically, there is nothing to press
   if (isBuyerOnlyEscrow(contract) && contract.canceled) {
     return <AutoBuyerRefund />;
@@ -169,6 +174,9 @@ function SellerSliders() {
   if (tradeStatus === "releaseEscrow" && !!disputeWinner) {
     return <ReleaseEscrowSlider />;
   }
+  // escrow v4 after a ruling for the buyer: the buyer claims through their own
+  // leaf, there is nothing left for the seller to confirm or sign
+  if (isEscrowV4(contract) && disputeWinner === "buyer") return <></>;
 
   const requiredAction = getRequiredAction(contract);
   if (isPaymentTooLate(contract) && tradeStatus === "paymentTooLate") {
@@ -189,6 +197,17 @@ function SellerSliders() {
     );
   }
   if (requiredAction === "confirmPayment") return <PaymentReceivedSlider />;
+
+  // escrow v4: the seller refunds through their own leaf, nothing else. A
+  // wrong funding amount cancels the trade and is refunded the same way.
+  if (isEscrowV4(contract)) {
+    return tradeStatus === "refundTxSignatureRequired" ||
+      tradeStatus === "wrongAmountFundedOnContractRefundWaiting" ? (
+      <EscrowV4RefundSlider />
+    ) : (
+      <></>
+    );
+  }
 
   // only the buyer can spend this escrow, so the seller can just wait
   if (

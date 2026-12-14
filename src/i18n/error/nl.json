@@ -132,5 +132,11 @@
   "BUY_OFFER_UNAVAILABLE.title": "aanbieding niet beschikbaar",
   "BUY_OFFER_UNAVAILABLE.text": "Dit koopaanbod is niet meer beschikbaar.",
   "BUY_OFFER_NOT_PUBLISHED.title": "aanbod niet geplaatst",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Je koopaanbod is aangemaakt, maar is nog niet zichtbaar voor anderen. Open het via je trades om het plaatsen af te ronden."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Je koopaanbod is aangemaakt, maar is nog niet zichtbaar voor anderen. Open het via je trades om het plaatsen af te ronden.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Het uitbetalingsadres van deze handel is er geen die jij hebt bevestigd. Ga niet verder en neem contact op met Peach support.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Je uitbetalingsadres kon niet worden geverifieerd",
+  "FUNDING_CHECK_FAILED.title": "escrow kon niet worden gecontroleerd",
+  "FUNDING_CHECK_FAILED.text": "De storting in de escrow kon niet worden gecontroleerd op je Bitcoin-node. Er is niets ondertekend. Probeer het opnieuw of kies een andere node in de instellingen.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "bedrag te klein",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "De netwerkkosten zijn nu hoog, waardoor de kosten meer dan 10% van deze handel zouden zijn. Kies een hoger bedrag of probeer het later opnieuw."
 }

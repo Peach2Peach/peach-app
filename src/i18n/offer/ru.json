@@ -37,6 +37,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "Заберите деньги из эскроу",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "Спор выигран: выберите решение",
   "offer.requiredAction.releaseEscrow": "Отпустите деньги из эскроу",
+  "offer.requiredAction.claimEscrowRequired": "получить биткоины",
+  "offer.requiredAction.claimEscrowRequired.dispute": "Спор выигран: получить биткоины",
   "offer.requiredAction.releaseEscrow.dispute": "Спор проигран: отпустите эскроу",
   "offer.requiredAction.searchingForPeer": "Ищем партнёров",
   "offer.requiredAction.unknown": "Неизвестно — обновите приложение!",

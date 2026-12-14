@@ -1,5 +1,3 @@
-import { account1 } from "../../../tests/unit/data/accountData";
-import { setAccount } from "../account/account";
 import { createUserRating } from "./createUserRating";
 
 const signMock = jest.fn().mockReturnValue(Buffer.from("abc"));
@@ -8,19 +6,19 @@ const keyPairMock = {
 };
 
 jest.mock("../wallet/getWallet");
+jest.mock("../peachAPI", () => ({ peachAPI: { apiOptions: {} } }));
 jest.mock("../account/getMainAccount");
+jest.mock("../account/account", () => ({
+  useAccountStore: { getState: () => ({ account: { publicKey: "publicKey" } }) },
+}));
 
 jest
   .spyOn(jest.requireMock("../account/getMainAccount"), "getMainAccount")
   .mockReturnValue(keyPairMock);
 
 describe("createUserRating", () => {
-  const userId = "123";
+  const userId = `02${"ab".repeat(32)}`;
   const rating = 1;
-
-  beforeEach(() => {
-    setAccount({ ...account1, publicKey: "publicKey" });
-  });
 
   it("creates a rating with correct signature by using peach account", () => {
     const ratingObj = createUserRating(userId, rating);
@@ -31,7 +29,7 @@ describe("createUserRating", () => {
     expect(ratingObj.signature).toBe("616263");
     expect(signMock).toHaveBeenCalledWith(expect.any(Buffer));
     expect(signMock.mock.calls[0][0].toString("hex")).toBe(
-      "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+      "679395abecdee72c2efddee5b8ea574dd2f462516fbeba3ee5e13f052051b7ae",
     );
   });
 
@@ -43,7 +41,20 @@ describe("createUserRating", () => {
     expect(ratingObj.signature).toBe("616263");
     expect(signMock).toHaveBeenCalledWith(expect.any(Buffer));
     expect(signMock.mock.calls[0][0].toString("hex")).toBe(
-      "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+      "679395abecdee72c2efddee5b8ea574dd2f462516fbeba3ee5e13f052051b7ae",
     );
+  });
+
+  it("refuses to sign anything that is not a user id", () => {
+    signMock.mockClear();
+    for (const text of [
+      "123",
+      '{"type":"peachEscrowV4BuyerRelease","contractId":"1-2"}',
+      `${userId}\n`,
+      `04${"ab".repeat(32)}`,
+    ]) {
+      expect(() => createUserRating(text, rating)).toThrow("INVALID_USER_ID");
+    }
+    expect(signMock).not.toHaveBeenCalled();
   });
 });

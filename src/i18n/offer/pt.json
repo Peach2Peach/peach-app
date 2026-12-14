@@ -38,6 +38,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "reembolsar depósito de caução",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "disputa vencida: resolver agora",
   "offer.requiredAction.releaseEscrow": "libertar depósito de caução",
+  "offer.requiredAction.claimEscrowRequired": "receber os bitcoins",
+  "offer.requiredAction.claimEscrowRequired.dispute": "disputa vencida: receber os bitcoins",
   "offer.requiredAction.releaseEscrow.dispute": "disputa perdida: libertar depósito",
   "offer.requiredAction.searchingForPeer": "procurando correspondência",
   "offer.requiredAction.unknown": "desconhecido - atualize a app!",
