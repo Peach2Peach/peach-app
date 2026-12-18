@@ -10,6 +10,7 @@ import { DiamondGradientBackground } from "../../components/DiamondGradientBackg
 import { Icon } from "../../components/Icon";
 import { RadialGradientBorder } from "../../components/RadialGradientBorder";
 import { Screen } from "../../components/Screen";
+import { Snowfall } from "../../components/Snowfall";
 import { TouchableIcon } from "../../components/TouchableIcon";
 import { Button } from "../../components/buttons/Button";
 import { useSetPopup } from "../../components/popup/GlobalPopup";
@@ -76,6 +77,7 @@ export function Home() {
           </View>
         }
       >
+        <Snowfall />
         <View style={tw`items-center flex-1 gap-2 md:gap-4`}>
           <View style={tw`self-stretch gap-2`}>
             <View style={tw`flex-row items-center justify-between w-full px-2`}>

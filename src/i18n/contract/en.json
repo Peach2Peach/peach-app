@@ -263,5 +263,7 @@
   "contract.seller.refund.waitingForBuyer": "The trade was canceled. Only the buyer can refund this escrow, so you're waiting for them to sign the refund.",
   "contract.seller.refund.refundedByBuyer": "The trade was canceled and the buyer has refunded the escrow to your $0.",
   "contract.buyer.refundEscrow.success.title": "refund sent",
-  "contract.buyer.refundEscrow.success.text": "The refund was signed and the sats are on their way back to the seller."
+  "contract.buyer.refundEscrow.success.text": "The refund was signed and the sats are on their way back to the seller.",
+  "contract.escrowV4.move.title": "moving your sats",
+  "contract.escrowV4.move.text": "Your phone is moving the sats of your offer into this trade's escrow. The buyer pays once it is confirmed."
 }

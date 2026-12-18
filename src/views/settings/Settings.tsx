@@ -109,7 +109,7 @@ export const Settings = () => {
     const showDesktopItems = webAppAvailable || showDebugIds;
     const items = [
       showDesktopItems && ("connectToDesktop" as const),
-      showPasteDesktopConnection && ("pasteDesktopConnection" as const),
+      true && ("pasteDesktopConnection" as const),
       showDesktopItems &&
         ({
           title: "mobilePendingActions",

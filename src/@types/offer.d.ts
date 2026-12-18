@@ -57,8 +57,19 @@ type SellOffer = Omit<SellOfferDraft & Offer, "originalPaymentData"> & {
   fundingAmountDifferent: boolean;
   publicKey: string;
   /** 2 = single-sig taproot escrow owned by the seller alone.
+   * 5 = the same escrow for a non-VIP Sell Offer: moved to an escrow v4
+   * when a trade starts, refund only.
    * 0/1/undefined = legacy 2-of-2 P2WSH escrow shared with Peach. */
   escrowVersion?: number;
+  /** escrowVersion 5: sat/vB of the move, fixed at creation */
+  moveFeeRate?: number;
+  /** escrowVersion 5: the whole network fee of the move, funded on top of
+   * the amount */
+  moveFee?: number;
+  /** the exact sats to fund: amount + moveFee (amount for the others) */
+  fundingAmount?: number;
+  /** escrowVersion 5: the move to the contract's escrow v4, once sent */
+  moveTxId?: string;
 
   oldOfferId?: string;
   newOfferId?: string;

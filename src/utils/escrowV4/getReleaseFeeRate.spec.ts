@@ -9,7 +9,11 @@ jest.mock("../peachAPI", () => ({
 jest.mock("../wallet/setWallet", () => ({ peachWallet: undefined }));
 jest.mock("../wallet/bdkShim", () => ({ AddressIndex: {} }));
 jest.mock("../crypto/getRandom", () => ({ getRandom: jest.fn() }));
-jest.mock("./escrowSecret", () => ({ createEscrowSecret: jest.fn() }));
+jest.mock("./escrowSecret", () => ({
+  createEscrowSecret: jest.fn(),
+  createEscrowSecretWithHash: jest.fn(),
+}));
+jest.mock("./escrowV4Move", () => ({ createEscrowV4Move: jest.fn() }));
 jest.mock("./nonceSeal", () => ({ sealSellerNonce: jest.fn() }));
 jest.mock("./signRelease", () => ({ MAX_RELEASE_FEE_RATE: 100 }));
 

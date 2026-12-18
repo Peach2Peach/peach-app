@@ -138,5 +138,7 @@
   "FUNDING_CHECK_FAILED.title": "não foi possível verificar o escrow",
   "FUNDING_CHECK_FAILED.text": "Não foi possível verificar o depósito do escrow no seu nó Bitcoin. Nada foi assinado. Tente novamente ou escolha outro nó nas configurações.",
   "AMOUNT_TOO_SMALL_FOR_FEES.title": "valor muito baixo",
-  "AMOUNT_TOO_SMALL_FOR_FEES.text": "As taxas de rede estão altas no momento, então as taxas passariam de 10% desta negociação. Escolha um valor maior ou tente mais tarde."
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "As taxas de rede estão altas no momento, então as taxas passariam de 10% desta negociação. Escolha um valor maior ou tente mais tarde.",
+  "INVALID_MOVE.title": "movimentação não assinada",
+  "INVALID_MOVE.text": "Não foi possível mover os sats da sua oferta para o escrow desta negociação: o que a Peach enviou não corresponde aos seus próprios dados. Nada foi assinado. Entre em contato com o suporte."
 }

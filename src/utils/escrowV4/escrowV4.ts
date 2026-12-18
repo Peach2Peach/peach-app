@@ -6,7 +6,10 @@ import {
 } from "bitcoinjs-lib/src/payments/bip341";
 import { isValidPeachUserSignature } from "../account/isValidPeachUserSignature";
 import { getNetwork } from "../wallet/getNetwork";
-import { getEscrowV4SellerDataMessage } from "./escrowV4Messages";
+import {
+  getEscrowV4SellerDataFromSellOfferMessage,
+  getEscrowV4SellerDataMessage,
+} from "./escrowV4Messages";
 import { toXOnly } from "../wallet/singleSigEscrow";
 import { musig } from "./musig";
 
@@ -106,13 +109,18 @@ export type SignedEscrowV4 = EscrowV4Keys & {
   releaseFeeRate: number;
   peachFeeAddress: string;
   sellerDataSignature: string;
+  /** a trade on a non-VIP Sell Offer: the Sell Offer and the move the seller
+   * signed for */
+  originSellOfferId?: number;
+  moveTxId?: string;
 };
 
 /**
  * @description the escrow v4 data of a contract, once the seller sent theirs,
  * with the seller's Peach ID signature checked: neither Peach nor anyone else
  * changed the seller's keys, nonce, return address, release fee rate or the
- * Peach fee address of the release.
+ * Peach fee address of the release. On a trade on a non-VIP Sell Offer, nor
+ * the Sell Offer the keys come from or the move of its escrow.
  * @throws ESCROW_NOT_CREATED before the seller sent the data,
  * INVALID_SELLER_DATA_SIGNATURE when the signature doesn't check
  */
@@ -135,7 +143,11 @@ export const getSignedEscrowV4 = (
     releaseFeeRate,
     peachFeeAddress,
     sellerDataSignature,
+    originSellOfferId,
+    moveTxId,
   } = data;
+  const isFromSellOffer =
+    originSellOfferId !== undefined && originSellOfferId !== null;
   if (
     !data.sellerDataSubmitted ||
     !sellerPublicKey ||
@@ -145,11 +157,12 @@ export const getSignedEscrowV4 = (
     !returnAddress ||
     !releaseFeeRate ||
     !peachFeeAddress ||
-    !sellerDataSignature
+    !sellerDataSignature ||
+    (isFromSellOffer && !moveTxId)
   ) {
     throw Error("ESCROW_NOT_CREATED");
   }
-  const message = getEscrowV4SellerDataMessage({
+  const sellerData = {
     contractId: contract.id,
     buyerId: contract.buyer.id,
     sellerPublicKey,
@@ -158,7 +171,15 @@ export const getSignedEscrowV4 = (
     releaseFeeRate,
     returnAddress,
     peachFeeAddress,
-  });
+  };
+  const message =
+    isFromSellOffer && moveTxId
+      ? getEscrowV4SellerDataFromSellOfferMessage({
+          ...sellerData,
+          originSellOfferId: Number(originSellOfferId),
+          moveTxId,
+        })
+      : getEscrowV4SellerDataMessage(sellerData);
   if (
     !isValidPeachUserSignature(message, contract.seller.id, sellerDataSignature)
   ) {
@@ -175,6 +196,7 @@ export const getSignedEscrowV4 = (
     releaseFeeRate,
     peachFeeAddress,
     sellerDataSignature,
+    ...(isFromSellOffer ? { originSellOfferId, moveTxId } : {}),
   };
 };
 

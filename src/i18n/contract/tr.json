@@ -266,5 +266,7 @@
   "contract.seller.refund.waitingForBuyer": "İşlem iptal edildi. Bu emaneti yalnızca alıcı iade edebilir, bu yüzden alıcının imzasını bekliyorsunuz.",
   "contract.seller.refund.refundedByBuyer": "İşlem iptal edildi ve alıcı emaneti $0 hesabınıza iade etti.",
   "contract.buyer.refundEscrow.success.title": "iade gönderildi",
-  "contract.buyer.refundEscrow.success.text": "İade imzalandı ve sat'lar satıcıya geri dönüyor."
+  "contract.buyer.refundEscrow.success.text": "İade imzalandı ve sat'lar satıcıya geri dönüyor.",
+  "contract.escrowV4.move.title": "sats'ların taşınıyor",
+  "contract.escrowV4.move.text": "Telefonun, teklifinin sats'larını bu işlemin escrow'una taşıyor. Alıcı, onaylandığında ödeme yapar."
 }

@@ -23,5 +23,7 @@
   "FUNDING_CHECK_FAILED.title": "escrow-ul nu a putut fi verificat",
   "FUNDING_CHECK_FAILED.text": "Depunerea în escrow nu a putut fi verificată pe nodul tău Bitcoin. Nimic nu a fost semnat. Încearcă din nou sau alege alt nod din setări.",
   "AMOUNT_TOO_SMALL_FOR_FEES.title": "sumă prea mică",
-  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Taxele de rețea sunt mari acum, așa că taxele ar depăși 10% din această tranzacționare. Alege o sumă mai mare sau încearcă mai târziu."
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Taxele de rețea sunt mari acum, așa că taxele ar depăși 10% din această tranzacționare. Alege o sumă mai mare sau încearcă mai târziu.",
+  "INVALID_MOVE.title": "mutare nesemnată",
+  "INVALID_MOVE.text": "Sats-ii ofertei tale nu au putut fi mutați în escrow-ul acestei tranzacții: ce a trimis Peach nu corespunde datelor tale. Nu s-a semnat nimic. Te rugăm să contactezi suportul."
 }

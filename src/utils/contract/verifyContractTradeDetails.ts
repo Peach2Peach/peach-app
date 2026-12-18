@@ -38,12 +38,16 @@ function fail(reason: string): never {
 export const verifyContractTradeDetails = async ({
   contract,
   sellOffer,
+  expectedOfferId,
 }: {
   contract: ContractTradeDetails;
   sellOffer: {
     id: string;
     instantTradeSignature?: string | null;
   };
+  /** the offer the trade details must name: the contract's Sell Offer, or
+   * the non-VIP Sell Offer the buyer saw on a trade on one */
+  expectedOfferId?: string;
 }) => {
   if (contract.validateEncryptedTradeDetails !== true) return;
 
@@ -111,7 +115,10 @@ export const verifyContractTradeDetails = async ({
   if (details.buyer !== contract.buyer.id) fail("buyer mismatch");
   if (details.seller !== contract.seller.id) fail("seller mismatch");
   // the rest is compared against the contract itself (GET contract)
-  if (details.offerId !== Number(getSellOfferIdFromContract(contract)))
+  if (
+    details.offerId !==
+    Number(expectedOfferId ?? getSellOfferIdFromContract(contract))
+  )
     fail("offer mismatch");
   if (details.amount !== String(contract.amount)) fail("amount mismatch");
 };

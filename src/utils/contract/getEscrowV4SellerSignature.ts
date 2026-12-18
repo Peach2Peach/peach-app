@@ -9,6 +9,7 @@ import { peachAPI } from "../peachAPI";
 import { getWallet } from "../wallet/getWallet";
 import { getSellOfferIdFromContract } from "./getSellOfferIdFromContract";
 import { verifyBuyOfferContractTradeDetails } from "./verifyBuyOfferContractTradeDetails";
+import { verifyOriginSellOfferTradeDetails } from "./verifyOriginSellOfferTradeDetails";
 
 /**
  * @description the seller's MuSig2 partial signature for the release of an
@@ -34,6 +35,8 @@ export const getEscrowV4SellerSignature = async (contractId: string) => {
   if (!funding) throw new Error(fundingError?.error || "MISSING_DATA");
 
   await verifyBuyOfferContractTradeDetails(contract, "seller");
+  // a trade on a non-VIP Sell Offer: its trade details name that offer
+  await verifyOriginSellOfferTradeDetails(contract);
 
   const wallet = getOwnEscrowV4Wallet(contract, "seller");
   const { publicKey: leafPublicKey } = getOwnEscrowV4LeafWallet(

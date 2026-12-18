@@ -138,5 +138,7 @@
   "FUNDING_CHECK_FAILED.title": "az escrow nem ellenőrizhető",
   "FUNDING_CHECK_FAILED.text": "Az escrow befizetését nem sikerült ellenőrizni a Bitcoin node-odon. Semmi sem lett aláírva. Próbáld újra, vagy válassz másik node-ot a beállításokban.",
   "AMOUNT_TOO_SMALL_FOR_FEES.title": "túl kicsi összeg",
-  "AMOUNT_TOO_SMALL_FOR_FEES.text": "A hálózati díjak most magasak, ezért a díjak meghaladnák a kereskedés 10%-át. Válassz nagyobb összeget, vagy próbáld újra később."
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "A hálózati díjak most magasak, ezért a díjak meghaladnák a kereskedés 10%-át. Válassz nagyobb összeget, vagy próbáld újra később.",
+  "INVALID_MOVE.title": "az áthelyezés nincs aláírva",
+  "INVALID_MOVE.text": "Az ajánlatod satsait nem sikerült áthelyezni ennek a kereskedésnek az escrow-jába: amit a Peach küldött, nem egyezik a saját adataiddal. Semmi nem lett aláírva. Kérjük, vedd fel a kapcsolatot a támogatással."
 }

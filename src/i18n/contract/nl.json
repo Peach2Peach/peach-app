@@ -267,5 +267,7 @@
   "contract.seller.refund.waitingForBuyer": "De trade is geannuleerd. Alleen de koper kan deze borg terugbetalen, dus je wacht op zijn handtekening.",
   "contract.seller.refund.refundedByBuyer": "De trade is geannuleerd en de koper heeft de escrow terugbetaald naar je $0.",
   "contract.buyer.refundEscrow.success.title": "terugbetaling verzonden",
-  "contract.buyer.refundEscrow.success.text": "De terugbetaling is ondertekend en de sats zijn onderweg terug naar de verkoper."
+  "contract.buyer.refundEscrow.success.text": "De terugbetaling is ondertekend en de sats zijn onderweg terug naar de verkoper.",
+  "contract.escrowV4.move.title": "je sats worden verplaatst",
+  "contract.escrowV4.move.text": "Je telefoon verplaatst de sats van je aanbod naar de escrow van deze trade. De koper betaalt zodra die bevestigd is."
 }

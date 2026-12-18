@@ -31,5 +31,7 @@
   "warning.incorrectFundingContract.title": "Verkeerde financiering",
   "help.mpesaConversionSeller.title": "De koper heeft de betaling via $0 naar M-Pesa gestuurd",
   "help.mpesaConversionSeller.description": "Het bedrag dat je ontvangt in je lokale valuta $0 kan lager zijn dan verwacht vanwege de kosten van $1.",
-  "sell.escrow.createEscrow": "escrow aanmaken"
+  "sell.escrow.createEscrow": "escrow aanmaken",
+  "sell.escrow.moveFee.info": "Er zijn $0 extra sats ($1) nodig voor de netwerkkosten wanneer de trade begint.",
+  "sell.escrow.moveFee.info.noFiat": "Er zijn $0 extra sats nodig voor de netwerkkosten wanneer de trade begint."
 }

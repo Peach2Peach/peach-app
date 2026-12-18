@@ -31,5 +31,7 @@
   "warning.incorrectFundingContract.title": "Hatalı finansman",
   "help.mpesaConversionSeller.title": "Alıcı ödemeyi $0 üzerinden M-Pesa’ya gönderdi",
   "help.mpesaConversionSeller.description": "Yerel para biriminiz $0 cinsinden alacağınız tutar, $1 komisyonları nedeniyle beklediğinizden daha düşük olabilir.",
-  "sell.escrow.createEscrow": "escrow oluştur"
+  "sell.escrow.createEscrow": "escrow oluştur",
+  "sell.escrow.moveFee.info": "İşlem başladığında ağ ücreti için ek $0 sats ($1) gerekir.",
+  "sell.escrow.moveFee.info.noFiat": "İşlem başladığında ağ ücreti için ek $0 sats gerekir."
 }

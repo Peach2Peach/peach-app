@@ -265,5 +265,7 @@
   "contract.seller.refund.waitingForBuyer": "Η συναλλαγή ακυρώθηκε. Μόνο ο αγοραστής μπορεί να επιστρέψει αυτή την εγγύηση, οπότε περιμένετε την υπογραφή του.",
   "contract.seller.refund.refundedByBuyer": "Η συναλλαγή ακυρώθηκε και ο αγοραστής επέστρεψε το escrow στο $0 σας.",
   "contract.buyer.refundEscrow.success.title": "η επιστροφή στάλθηκε",
-  "contract.buyer.refundEscrow.success.text": "Η επιστροφή υπογράφηκε και τα sats επιστρέφουν στον πωλητή."
+  "contract.buyer.refundEscrow.success.text": "Η επιστροφή υπογράφηκε και τα sats επιστρέφουν στον πωλητή.",
+  "contract.escrowV4.move.title": "μεταφορά των sats σας",
+  "contract.escrowV4.move.text": "Το κινητό σας μεταφέρει τα sats της προσφοράς σας στο escrow αυτής της συναλλαγής. Ο αγοραστής πληρώνει μόλις επιβεβαιωθεί."
 }

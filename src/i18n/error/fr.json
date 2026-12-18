@@ -138,5 +138,7 @@
   "FUNDING_CHECK_FAILED.title": "impossible de vérifier l'escrow",
   "FUNDING_CHECK_FAILED.text": "Le dépôt de l'escrow n'a pas pu être vérifié sur ton nœud Bitcoin. Rien n'a été signé. Réessaie ou choisis un autre nœud dans les paramètres.",
   "AMOUNT_TOO_SMALL_FOR_FEES.title": "montant trop faible",
-  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Les frais de réseau sont élevés en ce moment : les frais dépasseraient 10 % de cet échange. Choisis un montant plus élevé ou réessaie plus tard."
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Les frais de réseau sont élevés en ce moment : les frais dépasseraient 10 % de cet échange. Choisis un montant plus élevé ou réessaie plus tard.",
+  "INVALID_MOVE.title": "transfert non signé",
+  "INVALID_MOVE.text": "Les sats de ton offre n'ont pas pu être transférés vers l'escrow de cet échange : ce que Peach a envoyé ne correspond pas à tes propres données. Rien n'a été signé. Contacte le support."
 }

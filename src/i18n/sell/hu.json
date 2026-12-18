@@ -31,5 +31,7 @@
   "warning.incorrectFundingContract.title": "Helytelen finanszírozás",
   "help.mpesaConversionSeller.title": "A vevő $0 segítségével küldte el a fizetést M-Pesa-ra",
   "help.mpesaConversionSeller.description": "Az az összeg, amelyet a helyi pénznemedben $0 megkapsz, a $1 jutalékai miatt alacsonyabb lehet a vártnál.",
-  "sell.escrow.createEscrow": "escrow létrehozása"
+  "sell.escrow.createEscrow": "escrow létrehozása",
+  "sell.escrow.moveFee.info": "További $0 sats ($1) szükséges a hálózati díjra, amikor a kereskedés elindul.",
+  "sell.escrow.moveFee.info.noFiat": "További $0 sats szükséges a hálózati díjra, amikor a kereskedés elindul."
 }

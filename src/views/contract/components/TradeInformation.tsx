@@ -16,6 +16,7 @@ import { peachWallet } from "../../../utils/wallet/setWallet";
 import { isEscrowV4Verified } from "../../../utils/escrowV4/isEscrowV4Verified";
 import { isEscrowV4 } from "../../../utils/escrowV4/escrowV4";
 import { submitEscrowV4SellerData } from "../../../utils/escrowV4/escrowV4SellerData";
+import { getOriginSellOfferId } from "../../../utils/escrowV4/escrowV4Wallets";
 import { parseError } from "../../../utils/parseError";
 import { Button } from "../../../components/buttons/Button";
 import { EscrowVerificationFailed } from "../../fundEscrow/components/EscrowVerificationFailed";
@@ -160,6 +161,9 @@ function SellerFundEscrow() {
   const { fundingStatus, isLoading, refetch } = useFundingStatus(sellOfferId);
   const [fundedEscrow, setFundedEscrow] = useState(false);
   const [setupError, setSetupError] = useState<string>();
+  // a trade on a non-VIP Sell Offer: the escrow is funded by moving that
+  // offer's escrow, never by sending to it
+  const isMove = getOriginSellOfferId(contract) !== undefined;
 
   useEffect(() => {
     const setupEscrow = async () => {
@@ -183,7 +187,13 @@ function SellerFundEscrow() {
       await refetchContract();
     };
 
-    if (contract && !contract.escrow && !fundedEscrow && !isLoading) {
+    if (
+      contract &&
+      !contract.escrow &&
+      !contract.canceled &&
+      !fundedEscrow &&
+      !isLoading
+    ) {
       setFundedEscrow(true);
       setSetupError(undefined);
       setupEscrow().catch((e) => {
@@ -222,7 +232,23 @@ function SellerFundEscrow() {
   // }, [fundingStatus, contract.id, setOverlay, toggle, showPopup]);
 
   if (isLoading) return <ActivityIndicator size="large" />;
-  if (fundingStatus?.status === "MEMPOOL") {
+  // once sent, the move is shown like any funding in the mempool
+  const isMoveSent =
+    fundingStatus?.status === "MEMPOOL" || fundingStatus?.status === "FUNDED";
+  if (isMove && !isMoveSent) {
+    return (
+      <View style={tw`items-center justify-center gap-4 grow px-4`}>
+        <PeachText style={tw`h6 text-center`}>
+          {i18n("contract.escrowV4.move.title")}
+        </PeachText>
+        <PeachText style={tw`body-m text-center`}>
+          {i18n("contract.escrowV4.move.text")}
+        </PeachText>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+  if (fundingStatus?.status === "MEMPOOL" || isMove) {
     return (
       <View style={tw`items-center justify-center gap-8 grow`}>
         <PeachText style={tw`body-l`}>

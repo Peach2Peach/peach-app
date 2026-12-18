@@ -4,7 +4,7 @@ import { PeachText } from "../../../components/text/PeachText";
 import { HorizontalLine } from "../../../components/ui/HorizontalLine";
 import { useOfferDetail } from "../../../hooks/query/useOfferDetail";
 import tw from "../../../styles/tailwind";
-import { getSellOfferIdFromContract } from "../../../utils/contract/getSellOfferIdFromContract";
+import { getRefundSellOfferIdFromContract } from "../../../utils/contract/getRefundSellOfferIdFromContract";
 import { isPaymentTooLate } from "../../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../../utils/i18n";
 import { isSellOffer } from "../../../utils/offer/isSellOffer";
@@ -87,7 +87,9 @@ function getBuyerStatusText(contract: Contract) {
 }
 
 function SellerStatusText({ contract }: { contract: Contract }) {
-  const { offer } = useOfferDetail(getSellOfferIdFromContract(contract));
+  // the Sell Offer whose escrow holds the sats: before the move of a trade on
+  // a non-VIP Sell Offer, that Sell Offer
+  const { offer } = useOfferDetail(getRefundSellOfferIdFromContract(contract));
   const sellOffer = offer && isSellOffer(offer) ? offer : null;
   const walletLabel = useWalletLabel({ address: sellOffer?.returnAddress });
   const text = !sellOffer

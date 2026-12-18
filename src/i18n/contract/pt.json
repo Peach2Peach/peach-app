@@ -267,5 +267,7 @@
   "contract.seller.refund.waitingForBuyer": "A negociação foi cancelada. Só o comprador pode reembolsar este escrow, por isso está a aguardar a assinatura dele.",
   "contract.seller.refund.refundedByBuyer": "A negociação foi cancelada e o comprador reembolsou o escrow para a sua $0.",
   "contract.buyer.refundEscrow.success.title": "reembolso enviado",
-  "contract.buyer.refundEscrow.success.text": "O reembolso foi assinado e os sats estão a voltar para o vendedor."
+  "contract.buyer.refundEscrow.success.text": "O reembolso foi assinado e os sats estão a voltar para o vendedor.",
+  "contract.escrowV4.move.title": "a mover os teus sats",
+  "contract.escrowV4.move.text": "O teu telemóvel está a mover os sats da tua oferta para o escrow desta negociação. O comprador paga assim que for confirmado."
 }

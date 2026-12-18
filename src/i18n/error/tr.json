@@ -138,5 +138,7 @@
   "FUNDING_CHECK_FAILED.title": "escrow kontrol edilemedi",
   "FUNDING_CHECK_FAILED.text": "Escrow'a yapılan yatırma Bitcoin düğümünde kontrol edilemedi. Hiçbir şey imzalanmadı. Tekrar dene veya ayarlardan başka bir düğüm seç.",
   "AMOUNT_TOO_SMALL_FOR_FEES.title": "tutar çok küçük",
-  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Ağ ücretleri şu anda yüksek, bu yüzden ücretler bu ticaretin %10'unu aşardı. Daha yüksek bir tutar seç veya daha sonra tekrar dene."
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Ağ ücretleri şu anda yüksek, bu yüzden ücretler bu ticaretin %10'unu aşardı. Daha yüksek bir tutar seç veya daha sonra tekrar dene.",
+  "INVALID_MOVE.title": "taşıma imzalanmadı",
+  "INVALID_MOVE.text": "Teklifinin sats'ları bu işlemin escrow'una taşınamadı: Peach'in gönderdiği, kendi verilerinle eşleşmiyor. Hiçbir şey imzalanmadı. Lütfen destekle iletişime geç."
 }

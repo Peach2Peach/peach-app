@@ -31,5 +31,7 @@
   "yourTrades.search.sell.subtitle": "Verkaufsangebot für",
   "help.mpesaConversionSeller.title": "Der Käufer hat die Zahlung über $0 an M-Pesa gesendet",
   "help.mpesaConversionSeller.description": "Der Betrag, den du in deiner lokalen Währung $0 erhältst, kann aufgrund der Gebühren von $1 niedriger sein als erwartet.",
-  "sell.escrow.createEscrow": "Escrow erstellen"
+  "sell.escrow.createEscrow": "Escrow erstellen",
+  "sell.escrow.moveFee.info": "Zusätzliche $0 Sats ($1) werden für die Netzwerkgebühr benötigt, wenn der Trade beginnt.",
+  "sell.escrow.moveFee.info.noFiat": "Zusätzliche $0 Sats werden für die Netzwerkgebühr benötigt, wenn der Trade beginnt."
 }

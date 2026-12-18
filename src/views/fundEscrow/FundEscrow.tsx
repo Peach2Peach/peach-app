@@ -47,6 +47,11 @@ import { TransactionInMempool } from "./components/TransactionInMempool";
 import { useCreateEscrow } from "./hooks/useCreateEscrow";
 import { useFundFromPeachWallet } from "./hooks/useFundFromPeachWallet";
 import { useHandleFundingStatus } from "./hooks/useHandleFundingStatus";
+import { getSellOfferFundingAmount } from "./helpers/getFundingAmount";
+import { isPreTradeEscrowOffer } from "../../utils/offer/isPreTradeEscrowOffer";
+import { getAcceptedMoveFee } from "../../utils/offer/moveFee";
+import { useBitcoinPrices } from "../../hooks/useBitcoinPrices";
+import { formatFiatAmount } from "../../utils/currency/formatFiatAmount";
 
 export const FundEscrow = () => {
   const { offerId } = useRoute<"fundEscrow">().params;
@@ -129,6 +134,9 @@ export const FundEscrow = () => {
       <TransactionInMempool offerId={offerId} txId={fundingStatus.txIds[0]} />
     );
 
+  // a non-VIP Sell Offer is funded with the network fee of its move on top
+  const fundingAmount = getSellOfferFundingAmount(sellOffer);
+
   return (
     <Screen header={<FundEscrowHeader />}>
       <PeachScrollView contentStyle={tw`items-center gap-4`}>
@@ -145,11 +153,12 @@ export const FundEscrow = () => {
             </PeachText>
             <BTCAmount
               style={tw`-mt-0.5`}
-              amount={sellOffer.amount}
+              amount={fundingAmount}
               size="medium"
             />
-            <CopyAble value={String(sellOffer.amount)} textPosition="bottom" />
+            <CopyAble value={String(fundingAmount)} textPosition="bottom" />
           </View>
+
           <View style={tw`flex-row items-center justify-center gap-1`}>
             <PeachText style={tw`subtitle-1`}>
               {offerIdToHex(offerId)}
@@ -160,9 +169,12 @@ export const FundEscrow = () => {
 
         <BitcoinAddress
           address={sellOffer.escrow}
-          amount={sellOffer.amount / SATSINBTC}
+          amount={fundingAmount / SATSINBTC}
           offerId={offerId}
         />
+        {isPreTradeEscrowOffer(sellOffer) && (
+          <MoveFeeInfo moveFee={getAcceptedMoveFee(sellOffer.moveFee)} />
+        )}
       </PeachScrollView>
 
       <View style={[tw`items-center justify-center gap-4 py-4`]}>
@@ -175,13 +187,34 @@ export const FundEscrow = () => {
         <HorizontalLine />
         <FundFromPeachWalletButton
           address={sellOffer.escrow}
-          amount={sellOffer.amount}
+          amount={fundingAmount}
           fundingStatus={fundingStatus}
         />
       </View>
     </Screen>
   );
 };
+
+/**
+ * @description a non-VIP Sell Offer: the extra sats on top of the amount, and
+ * what they are worth in the display currency (when we have a price for it)
+ */
+function MoveFeeInfo({ moveFee }: { moveFee: number }) {
+  const { fiatPrice, displayCurrency } = useBitcoinPrices(moveFee);
+  const hasFiatPrice =
+    fiatPrice > 0 && displayCurrency !== "SAT" && displayCurrency !== "BTC";
+  return (
+    <PeachText style={tw`px-4 text-center body-s text-black-65`}>
+      {hasFiatPrice
+        ? i18n(
+            "sell.escrow.moveFee.info",
+            String(moveFee),
+            formatFiatAmount(fiatPrice, displayCurrency),
+          )
+        : i18n("sell.escrow.moveFee.info.noFiat", String(moveFee))}
+    </PeachText>
+  );
+}
 
 function CreateEscrowScreen({ offerIds }: { offerIds: string[] }) {
   const { mutate, isPending } = useCreateEscrow();

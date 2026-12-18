@@ -20,6 +20,7 @@ import { getMessageToSignForAddress } from "../../utils/account/getMessageToSign
 import { signWithPeachUserKey } from "../../utils/account/signWithPeachUserKey";
 import { getBuyerReleaseFields } from "../../utils/contract/getBuyerReleaseFields";
 import { getSellOfferIdFromContract } from "../../utils/contract/getSellOfferIdFromContract";
+import { getRefundSellOfferIdFromContract } from "../../utils/contract/getRefundSellOfferIdFromContract";
 import { refundBuyerOnlyEscrow } from "../../utils/contract/refundBuyerOnlyEscrow";
 import { claimEscrowV4 } from "../../utils/contract/claimEscrowV4";
 import { refundEscrowV4 } from "../../utils/contract/refundEscrowV4";
@@ -50,7 +51,9 @@ export function RepublishOfferSlider() {
 export function RefundEscrowSlider() {
   const { contract } = useContractContext();
   const startRefund = useStartRefundPopup();
-  const { offer } = useOfferDetail(getSellOfferIdFromContract(contract));
+  // a trade on a non-VIP Sell Offer canceled before the move: the sats are
+  // still in that Sell Offer's escrow
+  const { offer } = useOfferDetail(getRefundSellOfferIdFromContract(contract));
   const onConfirm = () => {
     if (!offer || !isSellOffer(offer)) return;
     startRefund(offer);

@@ -265,5 +265,7 @@
   "contract.seller.refund.waitingForBuyer": "Угоду скасовано. Повернути цей ескроу може лише покупець, тому ви очікуєте на його підпис.",
   "contract.seller.refund.refundedByBuyer": "Угоду скасовано, і покупець повернув кошти з ескроу на ваш $0.",
   "contract.buyer.refundEscrow.success.title": "повернення надіслано",
-  "contract.buyer.refundEscrow.success.text": "Повернення підписано, сатоші повертаються продавцю."
+  "contract.buyer.refundEscrow.success.text": "Повернення підписано, сатоші повертаються продавцю.",
+  "contract.escrowV4.move.title": "переміщення ваших сатоші",
+  "contract.escrowV4.move.text": "Ваш телефон переміщує сатоші вашої пропозиції в ескроу цієї угоди. Покупець заплатить після підтвердження."
 }

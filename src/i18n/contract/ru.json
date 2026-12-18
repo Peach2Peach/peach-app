@@ -269,5 +269,7 @@
   "contract.seller.refund.waitingForBuyer": "Сделка отменена. Вернуть этот эскроу может только покупатель, поэтому вы ожидаете его подпись.",
   "contract.seller.refund.refundedByBuyer": "Сделка отменена, и покупатель вернул средства из эскроу на ваш $0.",
   "contract.buyer.refundEscrow.success.title": "возврат отправлен",
-  "contract.buyer.refundEscrow.success.text": "Возврат подписан, сатоши возвращаются продавцу."
+  "contract.buyer.refundEscrow.success.text": "Возврат подписан, сатоши возвращаются продавцу.",
+  "contract.escrowV4.move.title": "перевод ваших сатоши",
+  "contract.escrowV4.move.text": "Ваш телефон переводит сатоши вашего предложения в эскроу этой сделки. Покупатель заплатит после подтверждения."
 }

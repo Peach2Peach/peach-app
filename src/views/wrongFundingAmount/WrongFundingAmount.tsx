@@ -17,6 +17,10 @@ import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { thousands } from "../../utils/string/thousands";
 import { LoadingScreen } from "../loading/LoadingScreen";
 import { useConfirmEscrow } from "./hooks/useConfirmEscrow";
+import {
+  getSellOfferAmountFromFunding,
+  getSellOfferFundingAmount,
+} from "../fundEscrow/helpers/getFundingAmount";
 
 export const WrongFundingAmount = () => {
   const { offerId } = useRoute<"wrongFundingAmount">().params;
@@ -42,7 +46,8 @@ type Props = {
 
 function WrongFundingAmountSummary({ sellOffer }: Props) {
   const actualAmount = sellOffer.funding.amounts.reduce(sum, 0);
-  const fundingAmount = sellOffer.amount;
+  // a non-VIP Sell Offer is funded with its move fee on top
+  const fundingAmount = getSellOfferFundingAmount(sellOffer);
   return (
     <View style={tw`gap-3 grow`}>
       <Divider
@@ -63,7 +68,7 @@ function WrongFundingAmountSummary({ sellOffer }: Props) {
       <PeachText style={tw`body-s`}>
         {i18n(
           "escrow.wrongFundingAmount.continueOrRefund",
-          thousands(actualAmount),
+          thousands(getSellOfferAmountFromFunding(sellOffer)),
         )}
       </PeachText>
     </View>

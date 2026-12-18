@@ -5,12 +5,17 @@ import { peachAPI } from "../peachAPI";
 import { AddressIndex } from "../wallet/bdkShim";
 import { getWallet } from "../wallet/getWallet";
 import { peachWallet } from "../wallet/setWallet";
-import { isEscrowV4 } from "./escrowV4";
-import { getEscrowV4SellerDataMessage } from "./escrowV4Messages";
-import { createEscrowSecret } from "./escrowSecret";
+import { getEscrowV4, isEscrowV4 } from "./escrowV4";
+import { createEscrowV4Move } from "./escrowV4Move";
 import {
-  getEscrowV4SellerLeafWallet,
-  getEscrowV4SellerWallet,
+  getEscrowV4SellerDataFromSellOfferMessage,
+  getEscrowV4SellerDataMessage,
+} from "./escrowV4Messages";
+import { createEscrowSecretWithHash } from "./escrowSecret";
+import {
+  getOriginSellOfferId,
+  getOwnEscrowV4LeafWallet,
+  getOwnEscrowV4Wallet,
 } from "./escrowV4Wallets";
 import { musig } from "./musig";
 import { sealSellerNonce } from "./nonceSeal";
@@ -68,11 +73,16 @@ export const getReleaseFeeRate = async (amount: number) => {
 
 /**
  * @description our part of an escrow v4, made on this phone once the contract
- * exists: our two keys (fully hardened, one pair per Buy Offer), a dispute secret, a
- * MuSig2 nonce whose secret half leaves the phone only sealed, our return
- * address and the release fee rate, all signed with our Peach ID key together
- * with the Peach fee address of the release. From then on we only ever sign
- * the one release this data allows.
+ * exists: our two keys (fully hardened, one pair per Buy Offer, or per Sell
+ * Offer on a trade on a non-VIP Sell Offer), a dispute secret, a MuSig2 nonce
+ * whose secret half leaves the phone only sealed, our return address and the
+ * release fee rate, all signed with our Peach ID key together with the Peach
+ * fee address of the release. From then on we only ever sign the one release
+ * this data allows.
+ *
+ * On a trade on a non-VIP Sell Offer it also holds the move of that offer's
+ * escrow into this escrow v4, which we build from our own data and the
+ * buyer's half: the signed message then names the Sell Offer and the move.
  */
 export const createEscrowV4SellerData = async (
   contract: SellerDataContract,
@@ -80,21 +90,22 @@ export const createEscrowV4SellerData = async (
   if (!isEscrowV4(contract) || !contract.escrowV4) throw Error("MISSING_DATA");
   const { peachFeeAddress, sellerDataSubmitted } = contract.escrowV4;
   if (sellerDataSubmitted) throw Error("ESCROW_ALREADY_CREATED");
-  if (!peachFeeAddress || contract.buyOffer69Id === undefined) {
+  const originSellOfferId = getOriginSellOfferId(contract);
+  if (
+    !peachFeeAddress ||
+    (contract.buyOffer69Id === undefined && originSellOfferId === undefined)
+  ) {
     throw Error("MISSING_DATA");
   }
   if (!peachWallet) throw Error("Peach Wallet not ready");
 
   const rootWallet = getWallet();
-  const escrowWallet = getEscrowV4SellerWallet(
-    rootWallet,
-    contract.buyOffer69Id,
-  );
+  const escrowWallet = getOwnEscrowV4Wallet(contract, "seller");
   if (!escrowWallet.privateKey) throw Error("MISSING_DATA");
   const sellerPublicKey = escrowWallet.publicKey.toString("hex");
-  const sellerLeafPublicKey = getEscrowV4SellerLeafWallet(
-    rootWallet,
-    contract.buyOffer69Id,
+  const sellerLeafPublicKey = getOwnEscrowV4LeafWallet(
+    contract,
+    "seller",
   ).publicKey.toString("hex");
 
   const nonce = musig.nonceGenExtractable({
@@ -114,31 +125,65 @@ export const createEscrowV4SellerData = async (
     await Promise.all([
       peachWallet.getAddress(AddressIndex.LastUnused, "internal"),
       getReleaseFeeRate(contract.amount),
-      createEscrowSecret(),
+      createEscrowSecretWithHash(),
     ]);
+  const { secretHash, ...escrowSecret } = secret;
 
-  const sellerDataSignature = signWithPeachUserKey(
-    getEscrowV4SellerDataMessage({
-      contractId: contract.id,
-      buyerId: contract.buyer.id,
+  const sellerData = {
+    contractId: contract.id,
+    buyerId: contract.buyer.id,
+    sellerPublicKey,
+    sellerLeafPublicKey,
+    sellerPublicNonce: musigPublicNonce,
+    releaseFeeRate,
+    returnAddress,
+    peachFeeAddress,
+  };
+
+  let move: { moveTx: string; moveTxId: string } | undefined;
+  if (originSellOfferId !== undefined) {
+    // the escrow v4 as the server will make it from what we send: our keys
+    // and secret, and the buyer's half it already has. The move pays exactly
+    // this output, so a server making another escrow gets a move it can't use
+    const { buyerPublicKey, buyerSecretHash } = contract.escrowV4;
+    if (
+      !buyerPublicKey ||
+      !buyerSecretHash ||
+      buyerPublicKey === sellerPublicKey ||
+      buyerPublicKey.slice(2) === sellerLeafPublicKey.slice(2)
+    ) {
+      throw Error("INVALID_ESCROW_V4");
+    }
+    const { output } = getEscrowV4({
+      buyerPublicKey,
+      buyerSecretHash,
       sellerPublicKey,
       sellerLeafPublicKey,
-      sellerPublicNonce: musigPublicNonce,
-      releaseFeeRate,
-      returnAddress,
-      peachFeeAddress,
-    }),
+      sellerSecretHash: secretHash,
+    });
+    move = await createEscrowV4Move(contract, output);
+  }
+
+  const sellerDataSignature = signWithPeachUserKey(
+    move && originSellOfferId !== undefined
+      ? getEscrowV4SellerDataFromSellOfferMessage({
+          ...sellerData,
+          originSellOfferId,
+          moveTxId: move.moveTxId,
+        })
+      : getEscrowV4SellerDataMessage(sellerData),
   );
 
   return {
     sellerPublicKey,
     sellerLeafPublicKey,
-    ...secret,
+    ...escrowSecret,
     musigPublicNonce,
     musigSecretNonceSealed,
     returnAddress,
     releaseFeeRate,
     sellerDataSignature,
+    ...(move ? { moveTx: move.moveTx } : {}),
   };
 };
 

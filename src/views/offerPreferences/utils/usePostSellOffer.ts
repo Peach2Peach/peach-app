@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ESCROW_VERSION } from "../../../../peach-api";
+import { SELL_OFFER_APP_VERSION } from "../../../../peach-api/src/constants";
 import { interpolate } from "../../../utils/math/interpolate";
 import { isSellOffer } from "../../../utils/offer/isSellOffer";
 import { submitInstantTradeSignature } from "../../../utils/offer/submitInstantTradeSignature";
@@ -34,6 +35,9 @@ async function postSellOffer(offerDraft: SellOfferDraft) {
     // mandatory since the single-sig escrow release: the server rejects any
     // sell offer that does not ask for escrow version 2
     escrowVersion: ESCROW_VERSION,
+    // we can handle a non-VIP Sell Offer: the server decides which kind it
+    // is, and answers with its escrowVersion and the exact sats to fund
+    version: SELL_OFFER_APP_VERSION,
     type: offerDraft.type,
     amount: offerDraft.amount,
     premium: hasFixedPrice ? undefined : offerDraft.premium,

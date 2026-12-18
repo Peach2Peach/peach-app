@@ -18,7 +18,8 @@ import { isPaymentTooLate } from "../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../utils/i18n";
 import { isSellOffer } from "../../utils/offer/isSellOffer";
 import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
-import { isSingleSigEscrow } from "../../utils/offer/isSingleSigEscrow";
+import { isRepublishableEscrow } from "../../utils/offer/isSingleSigEscrow";
+import { getUnmovedOriginSellOfferId } from "../../utils/contract/getRefundSellOfferIdFromContract";
 import { isEscrowV4 } from "../../utils/escrowV4/escrowV4";
 import { isCashTrade } from "../../utils/paymentMethod/isCashTrade";
 import {
@@ -198,15 +199,8 @@ function SellerSliders() {
   }
   if (requiredAction === "confirmPayment") return <PaymentReceivedSlider />;
 
-  // escrow v4: the seller refunds through their own leaf, nothing else. A
-  // wrong funding amount cancels the trade and is refunded the same way.
   if (isEscrowV4(contract)) {
-    return tradeStatus === "refundTxSignatureRequired" ||
-      tradeStatus === "wrongAmountFundedOnContractRefundWaiting" ? (
-      <EscrowV4RefundSlider />
-    ) : (
-      <></>
-    );
+    return <EscrowV4SellerRefundSliders />;
   }
 
   // only the buyer can spend this escrow, so the seller can just wait
@@ -238,7 +232,7 @@ function SellerSliders() {
       <>
         {/* republishing a legacy escrow is rejected by the server - those
             offers can only be refunded */}
-        {isSingleSigEscrow(contract) && <RepublishOfferSlider />}
+        {isRepublishableEscrow(contract) && <RepublishOfferSlider />}
         <RefundEscrowSlider />
       </>
     );
@@ -247,4 +241,28 @@ function SellerSliders() {
     return <RefundEscrowSlider />;
   }
   return <></>;
+}
+
+function EscrowV4SellerRefundSliders() {
+  const { contract } = useContractContext();
+  const { tradeStatus } = contract;
+
+  // a trade on a non-VIP Sell Offer canceled before the move: the sats never
+  // reached the escrow v4, the seller refunds that Sell Offer's own escrow
+  if (getUnmovedOriginSellOfferId(contract) !== undefined) {
+    return tradeStatus === "refundTxSignatureRequired" ? (
+      <RefundEscrowSlider />
+    ) : (
+      <></>
+    );
+  }
+
+  // escrow v4: the seller refunds through their own leaf, nothing else. A
+  // wrong funding amount cancels the trade and is refunded the same way.
+  return tradeStatus === "refundTxSignatureRequired" ||
+    tradeStatus === "wrongAmountFundedOnContractRefundWaiting" ? (
+    <EscrowV4RefundSlider />
+  ) : (
+    <></>
+  );
 }
