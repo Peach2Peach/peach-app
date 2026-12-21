@@ -15,6 +15,7 @@ import { getRandom } from "../../utils/crypto/getRandom";
 import { StackNavigation } from "../../utils/navigation/handlePushNotification";
 import { getOfferPrice } from "../../utils/offer/getOfferPrice";
 import { getSellOfferTradeEscrowV4BuyerData } from "../../utils/offer/getSellOfferTradeEscrowV4BuyerData";
+import { isVipSellOffer } from "../../utils/offer/isVipSellOffer";
 import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { cleanPaymentData } from "../../utils/paymentMethod/cleanPaymentData";
 import { encryptPaymentData } from "../../utils/paymentMethod/encryptPaymentData";
@@ -26,7 +27,7 @@ import { LoadingScreen } from "../loading/LoadingScreen";
 
 import { ExpressFlowTradeRequestToOffer } from "./ExpressFlowTradeRequestToOffer";
 import { createEncryptedTradeDetails } from "./helpers/createEncryptedTradeDetails";
-import { TradingConditionsBanner } from "./components/TradingConditionsBanner";
+import { VipSellerBanner } from "./components/VipSellerBanner";
 
 const goToChat = async (
   navigation: StackNavigation,
@@ -396,7 +397,7 @@ export function ExpressBuyTradeRequestToSellOffer() {
     return <LoadingScreen />;
   return (
     <Screen showTradingLimit header={offerIdToHex(sellOffer.id)}>
-      <TradingConditionsBanner audience="buyer" style={tw`mb-2`} />
+      {isVipSellOffer(sellOffer) && <VipSellerBanner style={tw`mb-2`} />}
       <ExpressFlowTradeRequestToOffer
         offer={sellOffer}
         onTradeRequestDisappearingFunction={onTradeRequestDisappearing}

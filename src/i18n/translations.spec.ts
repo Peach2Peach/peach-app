@@ -58,21 +58,15 @@ describe("translations", () => {
     }
   });
 
-  // the bold value is compiled into a RegExp and matched against both the
-  // buyer and the seller text in TradingConditionsUpdatePopup - it has to
-  // occur in each of them verbatim
+  // the bold value is compiled into a RegExp and matched against the text in
+  // VipSellerPopup - it has to occur in it verbatim
   test.each(Object.entries(locales))(
-    "%s highlights an existing part of the trading conditions texts",
+    "%s highlights an existing part of the VIP Seller text",
     (_locale, translations) => {
-      const bold = translations["tradingConditionsUpdate.text.bold"];
+      const bold = translations["vipSeller.text.bold"];
 
       expect(bold).toBeTruthy();
-      expect(translations["tradingConditionsUpdate.buyer.text"]).toContain(
-        bold,
-      );
-      expect(translations["tradingConditionsUpdate.seller.text"]).toContain(
-        bold,
-      );
+      expect(translations["vipSeller.text"]).toContain(bold);
       expect(() => new RegExp(bold, "u")).not.toThrow();
     },
   );
