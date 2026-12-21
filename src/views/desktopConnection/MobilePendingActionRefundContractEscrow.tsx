@@ -12,6 +12,7 @@ import { LoadingScreen } from "../loading/LoadingScreen";
 import tw from "../../styles/tailwind";
 import { checkRefundPSBT } from "../../utils/bitcoin/checkRefundPSBT";
 import { contractIdToHex } from "../../utils/contract/contractIdToHex";
+import { buildEscrowV4Refund } from "../../utils/contract/refundEscrowV4";
 import { getSellOfferFromContract } from "../../utils/contract/getSellOfferFromContract";
 import i18n from "../../utils/i18n";
 import { peachAPI } from "../../utils/peachAPI";
@@ -47,15 +48,35 @@ export const MobilePendingActionRefundContractEscrow = () => {
     return <></>;
   }
 
-  // the payload itself says which escrow this is - anything other than 2 takes
-  // the legacy path
-  const payload: RefundPendingActionPayload = JSON.parse(
-    mobilePendingAction.payload,
-  );
+  // the payload itself says which escrow this is - anything other than 2 or 4
+  // takes the legacy path
+  const payload: RefundPendingActionPayload | { escrowVersion: 4 } =
+    JSON.parse(mobilePendingAction.payload);
 
   const confirmFunction = async () => {
     setIsConfirming(true);
     try {
+      // escrow v4: no PSBT from Peach, we write the seller leaf refund ourselves
+      if (payload.escrowVersion === 4) {
+        const { refundTx, signatures } = await buildEscrowV4Refund(
+          mobilePendingAction.contractId,
+        );
+        const { error } =
+          await peachAPI.private.peach069.postMobilePendingActionRefundContractEscrow(
+            { id, refundTx, signatures },
+          );
+        if (error) throw new Error(error.error);
+        navigation.reset({
+          index: 1,
+          routes: [
+            { name: "homeScreen", params: { screen: "home" } },
+            { name: "mobilePendingActionRefundContractEscrowSuccess" },
+          ],
+        });
+        return;
+      }
+      if (!("refundPSBT" in payload)) throw new Error("MISSING_DATA");
+
       const sellOffer = await getSellOfferFromContract({
         id: mobilePendingAction.contractId,
       });

@@ -4,7 +4,11 @@ export const getBuyerDisputeStatusText = ({
   disputeWinner,
   disputeOutcome,
   releaseTxId,
-}: Pick<Contract, "disputeWinner" | "disputeOutcome" | "releaseTxId">) => {
+  tradeStatus,
+}: Pick<
+  Contract,
+  "disputeWinner" | "disputeOutcome" | "releaseTxId" | "tradeStatus"
+>) => {
   let finalText = "";
 
   if (disputeWinner === "seller") {
@@ -21,6 +25,11 @@ export const getBuyerDisputeStatusText = ({
 
   if (disputeWinner === "seller") {
     return finalText + i18n("contract.buyer.disputeLost.sellerRefunded");
+  }
+
+  // escrow v4: the seller won't release, the buyer claims the coins
+  if (tradeStatus === "claimEscrowRequired") {
+    return finalText + i18n("contract.buyer.disputeWon.claimEscrow");
   }
 
   const isResolved = !!releaseTxId;

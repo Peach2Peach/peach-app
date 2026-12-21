@@ -103,8 +103,12 @@
   "notification.user.mobileAction.signEscrowRefund.created.text": "Je terugbetaling van de borg is klaar om ondertekend te worden.",
   "notification.user.mobileAction.signEscrowContractRefund.created.title": "Onderteken de terugbetaling van het contract",
   "notification.user.mobileAction.signEscrowContractRefund.created.text": "Een terugbetaling van de borg van het contract is klaar om ondertekend te worden.",
+  "notification.user.mobileAction.claimEscrow.created.title": "Ontvang je bitcoin",
+  "notification.user.mobileAction.claimEscrow.created.text": "Je hebt het geschil gewonnen. Onderteken om de bitcoin uit de borg te ontvangen.",
   "notification.user.mobileAction.submitBuyOfferProof.created.title": "Keur je koopaanbod goed",
   "notification.user.mobileAction.submitBuyOfferProof.created.text": "Een koopaanbod dat je op je computer hebt gemaakt wacht op je goedkeuring.",
   "notification.contract.buyer.refundRequired.title": "Terugbetaling vereist",
-  "notification.contract.buyer.refundRequired.text": "Trade $0 is geannuleerd. Onderteken de terugbetaling zodat de verkoper zijn sats terugkrijgt."
+  "notification.contract.buyer.refundRequired.text": "Trade $0 is geannuleerd. Onderteken de terugbetaling zodat de verkoper zijn sats terugkrijgt.",
+  "notification.user.mobileAction.sellerSubmitEscrowV4Info.created.title": "Escrow instellen",
+  "notification.user.mobileAction.sellerSubmitEscrowV4Info.created.text": "Je trade is begonnen. Open de app om de escrow in te stellen."
 }

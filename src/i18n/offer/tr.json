@@ -37,6 +37,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "escrow iadesi",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "anlaşmazlık kazanıldı: hemen çözün",
   "offer.requiredAction.releaseEscrow": "escrow'u serbest bırak",
+  "offer.requiredAction.claimEscrowRequired": "bitcoin'i al",
+  "offer.requiredAction.claimEscrowRequired.dispute": "anlaşmazlık kazanıldı: bitcoin'i al",
   "offer.requiredAction.releaseEscrow.dispute": "anlaşmazlık kaybedildi: escrow'u serbest bırak",
   "offer.requiredAction.searchingForPeer": "eşleşme aranıyor",
   "offer.requiredAction.unknown": "bilinmeyen - uygulamanı güncelle!",

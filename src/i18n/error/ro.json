@@ -17,6 +17,13 @@
   "PAYMENT_METHOD_CURRENCY_FILTERED.title": "Nu toate monedele au fost incluse",
   "PAYMENT_METHOD_CURRENCY_FILTERED.text": "Cel puțin una dintre metodele tale de plată este învechită și include cel puțin o monedă care nu mai este disponibilă. Acea monedă a fost filtrată. Te rugăm să îți actualizezi metodele de plată în curând.",
   "SEED_NOT_USED_IN_PEACH.text": "Ai introdus un Seed valid, dar nu există un cont Peach asociat cu acesta. Întoarce-te și creează un cont nou.",
-  "SEED_NOT_USED_IN_PEACH.title": "Acest Seed nu a fost niciodată folosit în Peach"
-
+  "SEED_NOT_USED_IN_PEACH.title": "Acest Seed nu a fost niciodată folosit în Peach",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Adresa de plată a acestei tranzacții nu este una confirmată de tine. Nu continua și contactează suportul Peach.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Adresa ta de plată nu a putut fi verificată",
+  "FUNDING_CHECK_FAILED.title": "escrow-ul nu a putut fi verificat",
+  "FUNDING_CHECK_FAILED.text": "Depunerea în escrow nu a putut fi verificată pe nodul tău Bitcoin. Nimic nu a fost semnat. Încearcă din nou sau alege alt nod din setări.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "sumă prea mică",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Taxele de rețea sunt mari acum, așa că taxele ar depăși 10% din această tranzacționare. Alege o sumă mai mare sau încearcă mai târziu.",
+  "INVALID_MOVE.title": "mutare nesemnată",
+  "INVALID_MOVE.text": "Sats-ii ofertei tale nu au putut fi mutați în escrow-ul acestei tranzacții: ce a trimis Peach nu corespunde datelor tale. Nu s-a semnat nimic. Te rugăm să contactezi suportul."
 }

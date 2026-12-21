@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "İade edildi!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Emanet iade edildi!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "İade işlemi imzalandı. Fonların cüzdanına geri gönderilecek.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "bitcoin'i al",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Bitcoin'i al",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Anlaşmazlığı kazandınız. Emanetteki bitcoin'i cüzdanınıza gönderen işlemi imzalamak için kaydırın.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Al",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Alındı!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoin yolda!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "İşlem imzalandı ve yayınlandı. Bitcoin cüzdanınıza ulaşacak.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Ödemeyi yaptın mı?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "Satıcıya ödemeyi yaptıktan sonra onaylamak için kaydır.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Ödemen gereken: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Yayınla",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Yayınlandı!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Alış teklifi yayınlandı!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Alış teklifiniz artık satıcılar tarafından görülebilir."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Alış teklifiniz artık satıcılar tarafından görülebilir.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "escrow'u kur",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Escrow'u kur",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "İşlemin başladı. Escrow anahtarını oluşturmak ve escrow'daki payını bu telefonda imzalamak için kaydır. Anahtarların onu asla terk etmez.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Kur",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Tamam!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow hazır!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Escrow'daki payın gönderildi. Artık escrow'u fonlayabilirsin."
 }

@@ -19,6 +19,8 @@ const SERVER_ERROR_MESSAGES: Record<string, string> = {
   "you dont have enough reputation to create a buy offer. please interact with sell offers instead":
     "BUY_OFFER_NOT_ELIGIBLE",
   "buy offer does not have a valid public key": "BUY_OFFER_UNAVAILABLE",
+  "the amount is too small for the current network fees":
+    "AMOUNT_TOO_SMALL_FOR_FEES",
   "invalid public key ownership proof": "BUY_OFFER_NOT_PUBLISHED",
 };
 

@@ -132,5 +132,13 @@
   "BUY_OFFER_UNAVAILABLE.title": "Oferi haipatikani",
   "BUY_OFFER_UNAVAILABLE.text": "Ofa hii ya kununua haipatikani tena.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Ofa haikuchapishwa",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Ofa yako ya kununua imeundwa, lakini bado haionekani kwa wengine. Ifungue kwenye biashara zako ili kukamilisha kuichapisha."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Ofa yako ya kununua imeundwa, lakini bado haionekani kwa wengine. Ifungue kwenye biashara zako ili kukamilisha kuichapisha.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Anwani ya malipo ya biashara hii si ile uliyothibitisha. Usiendelee na tafadhali wasiliana na msaada wa Peach.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Anwani yako ya malipo haikuweza kuthibitishwa",
+  "FUNDING_CHECK_FAILED.title": "imeshindwa kukagua escrow",
+  "FUNDING_CHECK_FAILED.text": "Amana ya escrow haikuweza kukaguliwa kwenye nodi yako ya Bitcoin. Hakuna kilichosainiwa. Jaribu tena au chagua nodi nyingine kwenye mipangilio.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "kiasi ni kidogo mno",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Ada za mtandao ziko juu kwa sasa, hivyo ada zingezidi 10% ya biashara hii. Chagua kiasi kikubwa zaidi au ujaribu tena baadaye.",
+  "INVALID_MOVE.title": "uhamisho haujasainiwa",
+  "INVALID_MOVE.text": "Sats za ofa yako hazikuweza kuhamishiwa kwenye escrow ya biashara hii: kile Peach ilichotuma hakilingani na data yako. Hakuna kilichosainiwa. Tafadhali wasiliana na usaidizi."
 }

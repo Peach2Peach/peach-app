@@ -109,7 +109,7 @@ export const Settings = () => {
     const showDesktopItems = webAppAvailable || showDebugIds;
     const items = [
       showDesktopItems && ("connectToDesktop" as const),
-      showPasteDesktopConnection && ("pasteDesktopConnection" as const),
+      true && ("pasteDesktopConnection" as const),
       showDesktopItems &&
         ({
           title: "mobilePendingActions",
@@ -437,6 +437,8 @@ function countPendingActions(data: MobilePendingActionsData): number {
     ...(data.fundMultipleEscrowPendingActions ?? []),
     ...(data.fundEscrowContractPendingActions ?? []),
     ...(data.refundEscrowContractPendingActions ?? []),
+    ...(data.claimEscrowPendingActions ?? []),
+    ...(data.sellerSubmitEscrowV4InfoPendingActions ?? []),
     ...(data.submitBuyOfferProofPendingActions ?? []),
   ].filter((item) => item.status === "pending").length;
 }

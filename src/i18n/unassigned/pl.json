@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Zwrócono!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Depozyt zwrócony!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "Transakcja zwrotu została podpisana. Twoje środki zostaną zwrócone do twojego portfela.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "odbierz bitcoiny",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Odbierz bitcoiny",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Wygrałeś spór. Przesuń, aby podpisać transakcję, która wyśle bitcoiny z depozytu do Twojego portfela.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Odbierz",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Odebrano!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoiny w drodze!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "Transakcja została podpisana i rozgłoszona. Bitcoiny trafią do Twojego portfela.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Czy dokonałeś płatności?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "Po dokonaniu płatności na rzecz Sprzedającego, przesuń, aby potwierdzić.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Musisz zapłacić: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Opublikuj",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Opublikowano!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Oferta kupna opublikowana!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Twoja oferta kupna jest teraz widoczna dla sprzedających."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Twoja oferta kupna jest teraz widoczna dla sprzedających.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "skonfiguruj escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Skonfiguruj escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Twoja transakcja się rozpoczęła. Przesuń, aby utworzyć klucz escrow i podpisać swoją część escrow na tym telefonie. Twoje klucze nigdy go nie opuszczają.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Skonfiguruj",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Gotowe!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow gotowy!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Twoja część escrow została wysłana. Możesz teraz zasilić escrow."
 }

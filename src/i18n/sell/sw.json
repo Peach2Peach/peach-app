@@ -31,5 +31,7 @@
   "warning.incorrectFundingContract.title": "Ufadhili usio sahihi",
   "help.mpesaConversionSeller.title": "Mnunuzi ametuma malipo kwenda M-Pesa kupitia $0",
   "help.mpesaConversionSeller.description": "Kiasi utakachopokea katika sarafu yako ya ndani $0 kinaweza kuwa kidogo kuliko ulivyotarajia kutokana na ada za $1.",
-  "sell.escrow.createEscrow": "unda escrow"
+  "sell.escrow.createEscrow": "unda escrow",
+  "sell.escrow.moveFee.info": "Sats $0 za ziada ($1) zinahitajika kwa ada ya mtandao biashara inapoanza.",
+  "sell.escrow.moveFee.info.noFiat": "Sats $0 za ziada zinahitajika kwa ada ya mtandao biashara inapoanza."
 }

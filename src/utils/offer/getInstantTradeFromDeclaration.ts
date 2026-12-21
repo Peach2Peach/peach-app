@@ -16,6 +16,7 @@ export const getInstantTradeFromDeclaration = async ({
   sellerId,
   sellerPgpPublicKeys,
   instantTradeSignature,
+  getMessage = getInstantTradeDeclarationMessage,
 }: {
   offerId: string;
   /** the seller's Peach ID public key (user id) */
@@ -24,12 +25,14 @@ export const getInstantTradeFromDeclaration = async ({
    * signed declaration. Keys without a valid proof are ignored. */
   sellerPgpPublicKeys: PGPPublicKeyProofPair[];
   instantTradeSignature?: string | null;
+  /** the sentence the offer owner signed: a Sell Offer's by default */
+  getMessage?: typeof getInstantTradeDeclarationMessage;
 }): Promise<boolean> => {
   if (!instantTradeSignature)
     throw new Error("INVALID_INSTANT_TRADE_DECLARATION");
 
   const messages = [true, false].map((isInstant) =>
-    getInstantTradeDeclarationMessage(sellerId, offerId, isInstant),
+    getMessage(sellerId, offerId, isInstant),
   );
 
   let [isInstantValid, isNotInstantValid] = messages.map((message) =>

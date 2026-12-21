@@ -27,6 +27,10 @@ export const getSellerDisputeStatusText = ({
     if (tradeStatus === "releaseEscrow") {
       return finalText + i18n("contract.seller.disputeLost.releaseEscrow");
     }
+    // escrow v4: the buyer claims the escrow themselves
+    if (tradeStatus === "payoutPending") {
+      return finalText + i18n("contract.seller.disputeLost.buyerClaims");
+    }
     return finalText + i18n("contract.seller.disputeLost.escrowReleased");
   }
   const isRepublishAvailable = tradeStatus === "refundOrReviveRequired";

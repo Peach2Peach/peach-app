@@ -17,6 +17,7 @@ export const statusIcons: Record<TradeStatus | "waiting", IconType> = {
   dispute: "alertOctagon",
   disputeWithoutEscrowFunded: "alertOctagon",
   releaseEscrow: "upload",
+  claimEscrowRequired: "download",
   rateUser: "heart",
   confirmCancelation: "xCircle",
   waiting: "dollarSign",

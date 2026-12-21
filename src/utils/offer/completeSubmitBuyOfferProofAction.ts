@@ -1,11 +1,23 @@
-import { useAccountStore } from "../account/account";
+import { createEscrowSecret } from "../escrowV4/escrowSecret";
 import { peachAPI } from "../peachAPI";
 import { getWallet } from "../wallet/getWallet";
-import { getBuyOfferPublicKeyProof } from "./getBuyOfferPublicKeyProof";
+import { getBuyOfferPublicKey } from "./getBuyOfferPublicKey";
+import { submitBuyOfferInstantTradeSignature } from "./submitBuyOfferInstantTradeSignature";
 
 // 403: the action was closed. "already submitted": the key is set or the offer
 // is no longer active. Either way the user has nothing left to do.
 const ALREADY_HANDLED_ERRORS = ["FORBIDDEN", "Public key already submitted"];
+
+/** a Buy Offer created on desktop is declared by the phone too */
+const declareInstantTrade = async (buyOfferId: string) => {
+  const { result: buyOffer } =
+    await peachAPI.private.peach069.getBuyOfferById({ buyOfferId });
+  if (!buyOffer || buyOffer.instantTradeSignature) return;
+  await submitBuyOfferInstantTradeSignature({
+    buyOfferId,
+    isInstantTrade: !!buyOffer.instantTradeCriteria,
+  });
+};
 
 /**
  * @description approves a Buy Offer created on desktop, with the same key the
@@ -22,13 +34,13 @@ export const completeSubmitBuyOfferProofAction = async ({
   const { error: err } =
     await peachAPI.private.peach069.postMobilePendingActionSubmitBuyOfferProof({
       id,
-      ...getBuyOfferPublicKeyProof(
-        getWallet(),
-        useAccountStore.getState().account.publicKey,
-        buyOfferId,
-      ),
+      ...getBuyOfferPublicKey(getWallet(), buyOfferId),
+      ...(await createEscrowSecret()),
     });
-  if (!err) return true;
+  if (!err) {
+    await declareInstantTrade(buyOfferId);
+    return true;
+  }
   if (ALREADY_HANDLED_ERRORS.includes(err.error)) return false;
 
   throw new Error(err.error, { cause: err.details });

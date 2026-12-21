@@ -132,5 +132,13 @@
   "BUY_OFFER_UNAVAILABLE.title": "Oferta niedostępna",
   "BUY_OFFER_UNAVAILABLE.text": "Ta oferta kupna nie jest już dostępna.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Oferta nie została opublikowana",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Twoja oferta kupna została utworzona, ale nie jest jeszcze widoczna dla innych. Otwórz ją w swoich transakcjach, aby dokończyć publikację."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Twoja oferta kupna została utworzona, ale nie jest jeszcze widoczna dla innych. Otwórz ją w swoich transakcjach, aby dokończyć publikację.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Adres wypłaty tej transakcji nie został przez ciebie potwierdzony. Nie kontynuuj i skontaktuj się z pomocą Peach.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Nie udało się zweryfikować twojego adresu wypłaty",
+  "FUNDING_CHECK_FAILED.title": "nie udało się sprawdzić escrow",
+  "FUNDING_CHECK_FAILED.text": "Nie udało się sprawdzić wpłaty do escrow na twoim węźle Bitcoin. Nic nie zostało podpisane. Spróbuj ponownie lub wybierz inny węzeł w ustawieniach.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "zbyt mała kwota",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Opłaty sieciowe są teraz wysokie, więc opłaty przekroczyłyby 10% tej wymiany. Wybierz większą kwotę lub spróbuj później.",
+  "INVALID_MOVE.title": "przeniesienie niepodpisane",
+  "INVALID_MOVE.text": "Nie udało się przenieść sats z twojej oferty do escrow tej transakcji: dane wysłane przez Peach nie zgadzają się z twoimi. Nic nie zostało podpisane. Skontaktuj się z pomocą techniczną."
 }

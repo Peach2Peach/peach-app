@@ -37,7 +37,13 @@ const FIVE = 5;
 export const FIVE_SECONDS = FIVE * MSINASECOND;
 
 export const NEW_USER_TRADE_THRESHOLD = 3;
-export const CREATE_OFFER_TRADE_THRESHOLD = 25;
+/**
+ * at least 3 completed trades: from here the home screen shows "create Buy
+ * Offer" and "create Sell Offer" together. This only controls visibility, the
+ * server checks its own rules on creation (BUY_OFFER_CREATION_MIN_TRADES for
+ * Buy Offers, stricter ones for Sell Offers).
+ */
+export const CREATE_OFFER_TRADE_THRESHOLD = 3;
 
 export const APPVERSION = getVersion();
 export const BUILDNUMBER = getBuildNumber();

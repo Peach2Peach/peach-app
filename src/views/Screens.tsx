@@ -1,5 +1,5 @@
 import { createStackNavigator } from "@react-navigation/stack";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BootSplash from "react-native-bootsplash";
 import { useSetPopup } from "../components/popup/GlobalPopup";
 import { useSetPriorityToast, useSetToast } from "../components/toast/Toast";
@@ -21,9 +21,35 @@ import { onboardingViews, views } from "./views";
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
+const SETTINGS_HYDRATION_TIMEOUT_MS = 3000;
+
+// Capped, so a failed hydration (which never reports finishing) can't leave
+// the app without screens.
+function useSettingsHydrated() {
+  const [hydrated, setHydrated] = useState(() =>
+    useSettingsStore.persist.hasHydrated(),
+  );
+  useEffect(() => {
+    if (hydrated) return undefined;
+    const unsubscribe = useSettingsStore.persist.onFinishHydration(() =>
+      setHydrated(true),
+    );
+    if (useSettingsStore.persist.hasHydrated()) setHydrated(true);
+    const timer = setTimeout(
+      () => setHydrated(true),
+      SETTINGS_HYDRATION_TIMEOUT_MS,
+    );
+    return () => {
+      unsubscribe();
+      clearTimeout(timer);
+    };
+  }, [hydrated]);
+  return hydrated;
+}
+
 export function Screens() {
-  const [isLoading, setIsLoading] = useState(true);
   const isLoggedIn = useSettingsStore((state) => state.isLoggedIn);
+  const settingsHydrated = useSettingsHydrated();
   const { isDarkMode } = useThemeStore();
   useWSQueryInvalidation();
 
@@ -31,17 +57,6 @@ export function Screens() {
     ? "bg-backgroundMain-dark"
     : "bg-backgroundMain-light";
 
-  const [hasHydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    const unsubFinishHydration = useSettingsStore.persist.onFinishHydration(
-      () => setHydrated(true),
-    );
-
-    setHydrated(useSettingsStore.persist.hasHydrated());
-
-    return unsubFinishHydration;
-  }, []);
   useGlobalHandlers();
 
   const setToast = useSetToast();
@@ -49,6 +64,10 @@ export function Screens() {
   const navigation = useStackNavigation();
   const setPopup = useSetPopup();
   const initApp = useInitApp();
+  // Boot runs once per launch. The effect below re-runs when a dependency
+  // changes (several do while booting), and a second boot would duplicate all
+  // of its work, including loading the account and creating a PeachWallet.
+  const bootStarted = useRef(false);
   useEffect(() => {
     const boot = async () => {
       const [blockedCountry, statusResponse] = await Promise.all([
@@ -98,21 +117,18 @@ export function Screens() {
       try {
         await boot();
       } finally {
-        setIsLoading(false);
         await BootSplash.hide({ fade: true }).catch(() => undefined);
       }
     };
-    if (isLoading || !hasHydrated) initialize();
-  }, [
-    hasHydrated,
-    initApp,
-    isLoading,
-    navigation,
-    setIsLoading,
-    setPopup,
-    setToast,
-    setPriorityToast,
-  ]);
+    if (bootStarted.current) return;
+    bootStarted.current = true;
+    initialize();
+  }, [initApp, navigation, setPopup, setToast, setPriorityToast]);
+
+  // Until settings load, isLoggedIn is its default (false), so rendering now
+  // would mount the onboarding screens for a logged-in user and then replace
+  // them. The bootsplash covers this wait.
+  if (!settingsHydrated) return null;
 
   return (
     <RootStack.Navigator

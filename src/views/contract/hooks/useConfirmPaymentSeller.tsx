@@ -1,6 +1,8 @@
 import { BIP32Interface } from "bip32";
 import { Psbt } from "bitcoinjs-lib";
+import { getEscrowV4SellerSignature } from "../../../utils/contract/getEscrowV4SellerSignature";
 import { getSellOfferFromContract } from "../../../utils/contract/getSellOfferFromContract";
+import { isEscrowV4 } from "../../../utils/escrowV4/escrowV4";
 import { verifyBuyerReleaseAddress } from "../../../utils/contract/verifyBuyerReleaseAddress";
 import { verifyContractTradeDetails } from "../../../utils/contract/verifyContractTradeDetails";
 import { verifyReleasePSBT } from "../../../utils/contract/verifyReleasePSBT";
@@ -20,7 +22,7 @@ export function useConfirmPaymentSeller({
 }: {
   contract: Contract;
   optimisticContract?: Partial<Contract>;
-  optimistic?: boolean;
+  optimistic?: boolean | "afterSuccess";
 }) {
   return useContractMutation(
     {
@@ -37,6 +39,18 @@ export function useConfirmPaymentSeller({
             contract.releaseAddressMessageSignature,
           peachUserSignature: contract.peachUserSignature,
         });
+
+        // escrow v4: the buyer signed their half when marking the payment as
+        // made, we add ours and Peach aggregates both
+        if (isEscrowV4(contract)) {
+          const { error: v4Error } =
+            await peachAPI.private.contract.confirmPaymentSeller({
+              contractId: contract.id,
+              ...(await getEscrowV4SellerSignature(contract.id)),
+            });
+          if (v4Error) throw new Error(v4Error.error);
+          return;
+        }
 
         // the buyer already signed the release when marking the payment as made
         if (isBuyerOnlyEscrow(contract)) {

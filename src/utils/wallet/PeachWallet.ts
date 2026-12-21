@@ -16,10 +16,10 @@ import type {
 } from "bdk-rn";
 import {
   BumpFeeTxBuilder,
-  ElectrumClient,
   KeychainKind,
   LoadWithPersistError_Tags,
   Persister,
+  Txid,
   Wallet,
 } from "bdk-rn";
 import { BIP32Interface } from "bip32";
@@ -34,7 +34,6 @@ import { error } from "../log/error";
 import { info } from "../log/info";
 import { parseError } from "../parseError";
 import { callWhenInternet } from "../web/callWhenInternet";
-import { waitForPinUnlock } from "./waitForPinUnlock";
 import {
   AddressIndex,
   BlockChainNames,
@@ -46,6 +45,7 @@ import {
 } from "./bdkShim";
 import {
   buildBlockchainConfig,
+  isElectrumClient,
   type BlockchainClient,
 } from "./buildBlockchainConfig";
 import { handleTransactionError } from "./error/handleTransactionError";
@@ -67,6 +67,8 @@ const DEFAULT_STOP_GAP = BigInt(25);
 const DEFAULT_BATCH_SIZE = BigInt(25);
 const DEFAULT_PARALLEL_REQUESTS = BigInt(10);
 const RESYNC_MAX_AGE_MS = 30 * 60 * 1000;
+/** How often the full scan publishes its address count to the UI. */
+const SCAN_PROGRESS_INTERVAL_MS = 100;
 
 function getDbPaths(network: string, nodeType: BlockChainNames) {
   const useMemory =
@@ -135,7 +137,7 @@ async function migrateFromPreV1(
   for (const kc of keychains) {
     wallet.revealAddressesTo(kc.keychain, kc.lastDerivationIndex);
   }
-  wallet.persist(persister);
+  await wallet.persistAsync(persister);
   return true;
 }
 
@@ -182,6 +184,17 @@ export class PeachWallet {
 
   jsWallet: BIP32Interface;
 
+  /**
+   * Tail of the initWallet calls, which run one after another (see
+   * initWallet). Static because a new PeachWallet (e.g. after restoring an
+   * account) can start loading while an older one still has the same SQLite
+   * file open.
+   */
+  private static initQueue: Promise<void> = Promise.resolve();
+
+  /** Counts setBlockchain calls, so only the latest one installs its client. */
+  private setBlockchainCalls = 0;
+
   constructor({ wallet }: { wallet: BIP32Interface }) {
     this.jsWallet = wallet;
     this.balance = 0;
@@ -191,7 +204,22 @@ export class PeachWallet {
     this.seedphrase = undefined;
   }
 
-  async initWallet(seedphrase = this.seedphrase): Promise<void> {
+  /**
+   * Loading and creating the wallet are async (off the JS thread), so two
+   * overlapping calls would open the same SQLite file twice and could race on
+   * the reset path below (one deleting the file while the other reads it). Run
+   * them one after another instead. Later calls still run: callers like
+   * NodeSetup re-init on purpose to pick up a new node.
+   */
+  initWallet(seedphrase = this.seedphrase): Promise<void> {
+    const run = PeachWallet.initQueue
+      .catch(() => undefined)
+      .then(() => this.initWalletNow(seedphrase));
+    PeachWallet.initQueue = run;
+    return run;
+  }
+
+  private async initWalletNow(seedphrase?: string): Promise<void> {
     await waitForHydration(useWalletState);
     this.transactions = useWalletState.getState().transactions;
     this.balance = useWalletState.getState().balance;
@@ -240,15 +268,10 @@ export class PeachWallet {
             }
           }
 
-          // The BDK v3 bindings below (Persister.newSqlite / Wallet.load) are
-          // synchronous JSI calls that block the JS thread for their full
-          // duration. While they run no touch is processed, so doing them while
-          // the PIN overlay is up makes its taps unresponsive (badly so on a
-          // real device, where a populated wallet DB blocks for seconds). Wait
-          // until the user is through the PIN so the overlay keeps the JS
-          // thread to itself; the freeze then lands after unlock as "loading".
-          await waitForPinUnlock();
-
+          // Loading and creating the wallet read and write the database off
+          // the JS thread (loadAsync / createAsync), so this can run while the
+          // PIN keypad is up without freezing it. Opening the persister is
+          // sync but only opens the file.
           info("PeachWallet - initWallet - createPersister");
           this.persister = useMemory
             ? Persister.newInMemory()
@@ -256,7 +279,7 @@ export class PeachWallet {
 
           info("PeachWallet - initWallet - createWallet");
           try {
-            this.wallet = Wallet.load(
+            this.wallet = await Wallet.loadAsync(
               externalDescriptor,
               internalDescriptor,
               this.persister,
@@ -265,7 +288,7 @@ export class PeachWallet {
             const tag = getErrorTag(loadError);
             if (tag !== LoadWithPersistError_Tags.CouldNotLoad) {
               error(
-                "PeachWallet - initWallet - Wallet.load failed",
+                "PeachWallet - initWallet - Wallet.loadAsync failed",
                 tag,
                 parseError(loadError),
               );
@@ -286,7 +309,7 @@ export class PeachWallet {
               // Persist / unknown errors (e.g. transient I/O): don't wipe data.
               throw loadError;
             }
-            this.wallet = new Wallet(
+            this.wallet = await Wallet.createAsync(
               externalDescriptor,
               internalDescriptor,
               bdkNetwork(NETWORK),
@@ -335,13 +358,21 @@ export class PeachWallet {
     // endpoint (or throw if it was requested but failed — never silently fall
     // back to a direct, deanonymized connection). For a disallowed node, make
     // sure any running client is torn down.
+    const call = ++this.setBlockchainCalls;
     let proxy;
     if (isMixnetAllowedNode(nodeConfig)) {
       proxy = await ensureNymProxy();
     } else {
       await stopNymProxy();
     }
-    const built = buildBlockchainConfig(nodeConfig, proxy);
+    // Connecting an Electrum client takes a network round trip now that it is
+    // async, so calls can overlap (e.g. NodeSetup saving a node while
+    // initWallet re-runs this). Only the latest call installs its client.
+    const built = await buildBlockchainConfig(nodeConfig, proxy);
+    if (call !== this.setBlockchainCalls) {
+      info("PeachWallet - setBlockchain - superseded by a newer call");
+      return;
+    }
     this.client = built.client;
     this.nodeType = built.type;
     this.gapLimit = built.gapLimit;
@@ -373,10 +404,9 @@ export class PeachWallet {
           // No scan-progress reporting here: this path has no progress UI.
           info("PeachWallet - syncWallet - revealed spks sync start");
           const syncRequest = wallet.startSyncWithRevealedSpksAt(now).build();
-          update =
-            client instanceof ElectrumClient
-              ? await client.sync(syncRequest, DEFAULT_BATCH_SIZE, false)
-              : await client.sync(syncRequest, DEFAULT_PARALLEL_REQUESTS);
+          update = isElectrumClient(client)
+            ? await client.sync(syncRequest, DEFAULT_BATCH_SIZE, false)
+            : await client.sync(syncRequest, DEFAULT_PARALLEL_REQUESTS);
         } else {
           const gapLimit =
             useNodeConfigState.getState().gapLimit ?? this.gapLimit;
@@ -385,26 +415,34 @@ export class PeachWallet {
           useWalletSyncStore.getState().setExternalScanProgress(0);
           let externalScanned = 0;
           let internalScanned = 0;
+          // The scan calls inspect once per address, and each store update
+          // re-renders the wallet screen synchronously, so publishing every
+          // call blocked the JS thread for most of the scan. Publish the
+          // counts at most once per interval instead.
+          let progressTimer: ReturnType<typeof setTimeout> | undefined;
+          const publishScanProgress = () => {
+            progressTimer = undefined;
+            const syncStore = useWalletSyncStore.getState();
+            syncStore.setExternalScanProgress(externalScanned);
+            if (internalScanned > 0) {
+              syncStore.setInternalScanProgress(internalScanned);
+            }
+          };
           const fullScanRequest = wallet
             .startFullScanAt(now)
             .inspectSpksForAllKeychains({
               inspect: (keychain) => {
-                if (keychain === KeychainKind.Internal) {
-                  internalScanned += 1;
-                  useWalletSyncStore
-                    .getState()
-                    .setInternalScanProgress(internalScanned);
-                } else {
-                  externalScanned += 1;
-                  useWalletSyncStore
-                    .getState()
-                    .setExternalScanProgress(externalScanned);
-                }
+                if (keychain === KeychainKind.Internal) internalScanned += 1;
+                else externalScanned += 1;
+                progressTimer ??= setTimeout(
+                  publishScanProgress,
+                  SCAN_PROGRESS_INTERVAL_MS,
+                );
               },
             })
             .build();
-          update =
-            client instanceof ElectrumClient
+          try {
+            update = isElectrumClient(client)
               ? await client.fullScan(
                   fullScanRequest,
                   BigInt(gapLimit),
@@ -416,9 +454,18 @@ export class PeachWallet {
                   BigInt(gapLimit),
                   DEFAULT_PARALLEL_REQUESTS,
                 );
+          } finally {
+            // the progress is reset once the sync ends: a late publish would
+            // bring it back
+            clearTimeout(progressTimer);
+          }
         }
+        const applyStart = Date.now();
         wallet.applyUpdate(update);
-        wallet.persist(persister);
+        info(
+          `PeachWallet - syncWallet - applyUpdate took ${Date.now() - applyStart}ms`,
+        );
+        await wallet.persistAsync(persister);
         if (!this.hasScanned) {
           this.hasScanned = true;
           useWalletState.getState().setHasScanned(true);
@@ -428,6 +475,7 @@ export class PeachWallet {
         this.balance = Number(balance.total.toSat());
         useWalletState.getState().setBalance(this.balance);
 
+        const mapStart = Date.now();
         const canonicals = wallet.transactions();
         info(`PeachWallet - syncWallet - found ${canonicals.length} txs`);
         this.transactions = canonicals
@@ -452,6 +500,9 @@ export class PeachWallet {
             }
           })
           .filter((tx): tx is WalletTx => tx !== undefined);
+        info(
+          `PeachWallet - syncWallet - mapping ${canonicals.length} txs took ${Date.now() - mapStart}ms`,
+        );
         useWalletState.getState().setTransactions(this.transactions);
 
         const { offers, contracts } = await queryClient.fetchQuery({
@@ -508,7 +559,13 @@ export class PeachWallet {
       keychain === "external" ? KeychainKind.External : KeychainKind.Internal;
     const addressInfo = this.resolveAddress(kind, index, reveal);
 
-    if (this.persister) this.wallet.persist(this.persister);
+    // Not awaited, so getAddress stays sync for its many callers. If the write
+    // fails, the revealed index stays staged and the next persist writes it.
+    if (this.persister) {
+      this.wallet.persistAsync(this.persister).catch((e) => {
+        error("PeachWallet - getAddress - persist failed", parseError(e));
+      });
+    }
     return addressInfo;
   }
 
@@ -620,6 +677,20 @@ export class PeachWallet {
     return utxos.filter((utxo) => getAddr(utxo) === address);
   }
 
+  /**
+   * @description any transaction, ours or not, as the app's own node has it.
+   * Throws when the node can't be reached or doesn't have it.
+   */
+  async fetchTransactionHex(txId: string) {
+    if (!this.client) throw Error("WALLET_NOT_READY");
+    const txid = Txid.fromString(txId);
+    const tx = isElectrumClient(this.client)
+      ? this.client.fetchTx(txid)
+      : this.client.getTx(txid);
+    if (!tx) throw Error("TRANSACTION_NOT_FOUND");
+    return bytesToHex(tx.serialize());
+  }
+
   async buildFinishedTransaction(buildParams: BuildTxParams) {
     if (!this.wallet || !this.client) throw Error("WALLET_NOT_READY");
     info("PeachWallet - buildFinishedTransaction - start");
@@ -649,10 +720,10 @@ export class PeachWallet {
       info("PeachWallet - signAndBroadcastPSBT - signed");
 
       const tx = psbt.extractTx();
-      if (this.client instanceof ElectrumClient) {
-        this.client.transactionBroadcast(tx);
+      if (isElectrumClient(this.client)) {
+        await this.client.transactionBroadcast(tx);
       } else {
-        this.client.broadcast(tx);
+        await this.client.broadcast(tx);
       }
       info("PeachWallet - signAndBroadcastPSBT - broadcasted");
 

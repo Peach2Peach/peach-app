@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ConfirmSlider } from "../../components/inputs/confirmSlider/ConfirmSlider";
 import { useOnBuyerRefunded } from "../../hooks/useAutoRefundBuyerOnlyEscrows";
@@ -8,7 +8,7 @@ import { useClosePopup, useSetPopup } from "../../components/popup/GlobalPopup";
 import { PopupAction } from "../../components/popup/PopupAction";
 import { PeachText } from "../../components/text/PeachText";
 import { useUser69Details } from "../../hooks/query/peach069/useUser69";
-import { useOfferDetail } from "../../hooks/query/useOfferDetail";
+import { offerKeys, useOfferDetail } from "../../hooks/query/useOfferDetail";
 import { useSelfUser } from "../../hooks/query/useSelfUser";
 import { useRoute } from "../../hooks/useRoute";
 import { ErrorPopup } from "../../popups/ErrorPopup";
@@ -18,9 +18,12 @@ import { useStartRefundPopup } from "../../popups/useStartRefundPopup";
 import tw from "../../styles/tailwind";
 import { getMessageToSignForAddress } from "../../utils/account/getMessageToSignForAddress";
 import { signWithPeachUserKey } from "../../utils/account/signWithPeachUserKey";
-import { getBuyerOnlyEscrowReleaseTx } from "../../utils/contract/getBuyerOnlyEscrowReleaseTx";
+import { getBuyerReleaseFields } from "../../utils/contract/getBuyerReleaseFields";
 import { getSellOfferIdFromContract } from "../../utils/contract/getSellOfferIdFromContract";
+import { getRefundSellOfferIdFromContract } from "../../utils/contract/getRefundSellOfferIdFromContract";
 import { refundBuyerOnlyEscrow } from "../../utils/contract/refundBuyerOnlyEscrow";
+import { claimEscrowV4 } from "../../utils/contract/claimEscrowV4";
+import { refundEscrowV4 } from "../../utils/contract/refundEscrowV4";
 import { isPaymentTooLate } from "../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../utils/i18n";
 import { isSellOffer } from "../../utils/offer/isSellOffer";
@@ -48,7 +51,9 @@ export function RepublishOfferSlider() {
 export function RefundEscrowSlider() {
   const { contract } = useContractContext();
   const startRefund = useStartRefundPopup();
-  const { offer } = useOfferDetail(getSellOfferIdFromContract(contract));
+  // a trade on a non-VIP Sell Offer canceled before the move: the sats are
+  // still in that Sell Offer's escrow
+  const { offer } = useOfferDetail(getRefundSellOfferIdFromContract(contract));
   const onConfirm = () => {
     if (!offer || !isSellOffer(offer)) return;
     startRefund(offer);
@@ -59,6 +64,59 @@ export function RefundEscrowSlider() {
       enabled={!!offer}
       label1={i18n("refundEscrow")}
       iconId="rotateCounterClockwise"
+    />
+  );
+}
+
+/**
+ * @description escrow v4: the seller refunds through their own leaf, signing
+ * for its hash only. Peach adds the buyer's secret and broadcasts.
+ */
+export function EscrowV4RefundSlider() {
+  const { contract } = useContractContext();
+  const queryClient = useQueryClient();
+  const { isPending, isSuccess, mutate } = useContractMutation(
+    { id: contract.id },
+    {
+      mutationFn: () => refundEscrowV4(contract.id).then(() => undefined),
+      // the status text reads `refunded` from the sell offer
+      onSuccess: () =>
+        queryClient.invalidateQueries({
+          queryKey: offerKeys.detail(getSellOfferIdFromContract(contract)),
+        }),
+    },
+    { optimistic: false },
+  );
+  return (
+    <ConfirmSlider
+      onConfirm={() => mutate()}
+      isCallbackRunning={isPending}
+      isSuccess={isSuccess}
+      label1={i18n("refundEscrow")}
+      iconId="rotateCounterClockwise"
+    />
+  );
+}
+
+/**
+ * @description escrow v4, after a ruling for the buyer: the seller won't sign
+ * the release, so the buyer claims through their own leaf. Peach adds the
+ * seller's secret and broadcasts.
+ */
+export function ClaimEscrowV4Slider() {
+  const { contract } = useContractContext();
+  const { isPending, isSuccess, mutate } = useContractMutation(
+    { id: contract.id },
+    { mutationFn: () => claimEscrowV4(contract.id).then(() => undefined) },
+    { optimistic: false },
+  );
+  return (
+    <ConfirmSlider
+      onConfirm={() => mutate()}
+      isCallbackRunning={isPending}
+      isSuccess={isSuccess}
+      label1={i18n("contract.claimEscrow")}
+      iconId="download"
     />
   );
 }
@@ -104,9 +162,9 @@ export function PaymentMadeSlider() {
           const { error: err } =
             await peachAPI.private.contract.confirmPaymentBuyer({
               contractId,
-              buyerOnlyEscrowReleaseTx: await getBuyerOnlyEscrowReleaseTx({
+              ...(await getBuyerReleaseFields({
                 contractId,
-              }),
+              })),
             });
           if (err) throw new Error(err.error);
 
@@ -142,10 +200,10 @@ export function PaymentMadeSlider() {
               releaseAddress,
               releaseAddressMessageSignature,
               peachUserSignature,
-              buyerOnlyEscrowReleaseTx: await getBuyerOnlyEscrowReleaseTx({
+              ...(await getBuyerReleaseFields({
                 contractId,
                 releaseAddress,
-              }),
+              })),
             });
           if (err) throw new Error(err.error);
         }
@@ -178,6 +236,9 @@ export function PaymentReceivedSlider() {
       paymentConfirmed: new Date(),
       tradeStatus: "rateUser",
     },
+    // "rateUser" opens the rating screen, whose request the server rejects
+    // until this confirmation has finished
+    optimistic: "afterSuccess",
   });
 
   const revolutPopupContent = (
@@ -251,6 +312,10 @@ export function PaymentReceivedSlider() {
     <ConfirmSlider
       enabled={!isPending && !contract.disputeActive}
       onConfirm={showLastConfirmationPopup}
+      // Sliding only opens the confirmation popup, so the knob snaps back
+      // (undefined) and spins only once the request runs. A defined value
+      // would hold it at the end, stuck there if the popup is closed.
+      isCallbackRunning={isPending || undefined}
       label1={i18n(label1)}
       label2={i18n("contract.payment.received")}
     />

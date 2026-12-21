@@ -132,5 +132,13 @@
   "BUY_OFFER_UNAVAILABLE.title": "Teklif kullanılamıyor",
   "BUY_OFFER_UNAVAILABLE.text": "Bu alış teklifi artık kullanılamıyor.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Teklif yayınlanmadı",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Alış teklifiniz oluşturuldu ancak henüz başkaları tarafından görülemiyor. Yayınlamayı tamamlamak için işlemlerinizden açın."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Alış teklifiniz oluşturuldu ancak henüz başkaları tarafından görülemiyor. Yayınlamayı tamamlamak için işlemlerinizden açın.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "Bu işlemin ödeme adresi senin onayladığın bir adres değil. Devam etme ve Peach destek ile iletişime geç.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Ödeme adresin doğrulanamadı",
+  "FUNDING_CHECK_FAILED.title": "escrow kontrol edilemedi",
+  "FUNDING_CHECK_FAILED.text": "Escrow'a yapılan yatırma Bitcoin düğümünde kontrol edilemedi. Hiçbir şey imzalanmadı. Tekrar dene veya ayarlardan başka bir düğüm seç.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "tutar çok küçük",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "Ağ ücretleri şu anda yüksek, bu yüzden ücretler bu ticaretin %10'unu aşardı. Daha yüksek bir tutar seç veya daha sonra tekrar dene.",
+  "INVALID_MOVE.title": "taşıma imzalanmadı",
+  "INVALID_MOVE.text": "Teklifinin sats'ları bu işlemin escrow'una taşınamadı: Peach'in gönderdiği, kendi verilerinle eşleşmiyor. Hiçbir şey imzalanmadı. Lütfen destekle iletişime geç."
 }

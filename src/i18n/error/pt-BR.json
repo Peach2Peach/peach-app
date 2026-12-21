@@ -132,5 +132,13 @@
   "BUY_OFFER_UNAVAILABLE.title": "Oferta indisponível",
   "BUY_OFFER_UNAVAILABLE.text": "Esta oferta de compra não está mais disponível.",
   "BUY_OFFER_NOT_PUBLISHED.title": "Oferta não publicada",
-  "BUY_OFFER_NOT_PUBLISHED.text": "Sua oferta de compra foi criada, mas ainda não está visível para outras pessoas. Abra-a em suas negociações para concluir a publicação."
+  "BUY_OFFER_NOT_PUBLISHED.text": "Sua oferta de compra foi criada, mas ainda não está visível para outras pessoas. Abra-a em suas negociações para concluir a publicação.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.text": "O endereço de recebimento desta negociação não é um que você confirmou. Não continue e entre em contato com o suporte da Peach.",
+  "OWN_RELEASE_ADDRESS_UNVERIFIED.title": "Não foi possível verificar seu endereço de recebimento",
+  "FUNDING_CHECK_FAILED.title": "não foi possível verificar o escrow",
+  "FUNDING_CHECK_FAILED.text": "Não foi possível verificar o depósito do escrow no seu nó Bitcoin. Nada foi assinado. Tente novamente ou escolha outro nó nas configurações.",
+  "AMOUNT_TOO_SMALL_FOR_FEES.title": "valor muito baixo",
+  "AMOUNT_TOO_SMALL_FOR_FEES.text": "As taxas de rede estão altas no momento, então as taxas passariam de 10% desta negociação. Escolha um valor maior ou tente mais tarde.",
+  "INVALID_MOVE.title": "movimentação não assinada",
+  "INVALID_MOVE.text": "Não foi possível mover os sats da sua oferta para o escrow desta negociação: o que a Peach enviou não corresponde aos seus próprios dados. Nada foi assinado. Entre em contato com o suporte."
 }

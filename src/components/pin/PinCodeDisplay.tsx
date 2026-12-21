@@ -11,7 +11,7 @@ const PinCodeBall = ({
   isActive?: boolean;
   isOverlay?: boolean;
 }) => {
-  const { isDarkMode } = useThemeStore();
+  const isDarkMode = useThemeStore((state) => state.isDarkMode);
 
   const circleColor = isOverlay
     ? isActive
@@ -53,7 +53,7 @@ export const PinCodeDisplay = ({
     }
   }
 
-  const { isDarkMode } = useThemeStore();
+  const isDarkMode = useThemeStore((state) => state.isDarkMode);
 
   const outerBoxBackgroundColor = isOverlay
     ? undefined

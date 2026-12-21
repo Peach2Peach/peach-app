@@ -65,6 +65,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Возвращено!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Эскроу возвращено!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "Транзакция возврата была подписана. Твои средства будут возвращены в твой кошелёк.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "получить биткоины",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Получить биткоины",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Вы выиграли спор. Сдвиньте, чтобы подписать транзакцию, которая отправит биткоины из эскроу в ваш кошелёк.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Получить",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Получено!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Биткоины в пути!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "Транзакция подписана и отправлена. Биткоины поступят в ваш кошелёк.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Ты совершил платёж?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "После совершения платежа Продавцу, проведи для подтверждения.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Ты должен заплатить: $0 $1",
@@ -373,5 +380,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Опубликовать",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Опубликовано!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Предложение на покупку опубликовано!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Ваше предложение на покупку теперь видно продавцам."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Ваше предложение на покупку теперь видно продавцам.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "настроить эскроу",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Настроить эскроу",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Твоя сделка началась. Проведи, чтобы создать ключ эскроу и подписать свою часть эскроу на этом телефоне. Твои ключи никогда его не покидают.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Настроить",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Готово!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Эскроу готов!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Твоя часть эскроу отправлена. Теперь можно пополнить эскроу."
 }

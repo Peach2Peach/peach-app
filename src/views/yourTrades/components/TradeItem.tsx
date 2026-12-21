@@ -331,6 +331,8 @@ function getActionLabel(
     if (disputeWinner) {
       if (tradeStatus === "releaseEscrow")
         return i18n("offer.requiredAction.releaseEscrow");
+      if (tradeStatus === "claimEscrowRequired")
+        return i18n("offer.requiredAction.claimEscrowRequired.dispute");
       if (tradeStatus === "payoutPending")
         return i18n("offer.requiredAction.payoutPending");
       return i18n(`offer.requiredAction.${translationStatusKey}.dispute`);
@@ -376,6 +378,9 @@ function getActionIcon(
   }
   if (isContractSummary(tradeSummary) && tradeSummary.disputeWinner) {
     if (tradeSummary.tradeStatus === "releaseEscrow") return "sell";
+    if (tradeSummary.tradeStatus === "claimEscrowRequired") {
+      return statusIcons.claimEscrowRequired;
+    }
     return "alertOctagon";
   }
 

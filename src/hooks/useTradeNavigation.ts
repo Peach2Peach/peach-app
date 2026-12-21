@@ -8,6 +8,7 @@ import { isSellOffer } from "../utils/offer/isSellOffer";
 import { peachAPI } from "../utils/peachAPI";
 import { isContractSummary } from "../views/yourTrades/utils/isContractSummary";
 import { isBuyerOnlyEscrow } from "../utils/offer/isBuyerOnlyEscrow";
+import { isEscrowV4 } from "../utils/escrowV4/escrowV4";
 import { isLegacyEscrowSummary } from "../views/yourTrades/utils/isLegacyEscrowSummary";
 import { getNavigationDestinationForOffer } from "../views/yourTrades/utils/navigation/getNavigationDestinationForOffer";
 import { getNavigationDestinationForPeach069BuyOffer } from "../views/yourTrades/utils/navigation/getNavigationDestinationForPeach069BuyOffer";
@@ -44,7 +45,13 @@ export const useTradeNavigation = (item: OfferSummary | ContractSummary) => {
       const offerId = isContractSummary(item) ? item.offerId : item.id;
       const { result: sellOffer } =
         await peachAPI.private.offer.getOfferDetails({ offerId });
-      if (sellOffer && isSellOffer(sellOffer) && !isBuyerOnlyEscrow(sellOffer)) {
+      // the legacy refund popup can't refund escrows of Buy Offer trades
+      if (
+        sellOffer &&
+        isSellOffer(sellOffer) &&
+        !isBuyerOnlyEscrow(sellOffer) &&
+        !isEscrowV4(sellOffer)
+      ) {
         queryClient.setQueryData(offerKeys.detail(sellOffer.id), sellOffer);
         showStartRefundPopup(sellOffer);
         return;

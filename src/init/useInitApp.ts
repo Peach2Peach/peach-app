@@ -11,37 +11,58 @@ import { chatStorage } from "../utils/account/chatStorage";
 import { updateAccount } from "../utils/account/updateAccount";
 import { info } from "../utils/log/info";
 import { getIndexedMap } from "../utils/storage/getIndexedMap";
-import { usePaymentMethods } from "../views/addPaymentMethod/usePaymentMethodInfo";
+import { queryClient } from "../queryClient";
+import { waitForHydration } from "../store/waitForHydration";
+import { paymentMethodsQuery } from "../views/addPaymentMethod/usePaymentMethodInfo";
 import { checkSupportedPaymentMethods } from "./dataMigration/checkSupportedPaymentMethods";
 import { getPeachInfo } from "./getPeachInfo";
 import { retryInitWhenNetworkReady } from "./retryInitWhenNetworkReady";
 import { useUserUpdate } from "./useUserUpdate";
 
-initEccLib(ecc);
+// Skip bitcoinjs' ECC self-test: it is deterministic for the locked
+// @bitcoinerlab/secp256k1 version, so rerunning it on every launch only adds
+// JS work to app startup.
+initEccLib(ecc, { DANGER_DO_NOT_VERIFY_ECCLIB: true });
+
+const SETTINGS_HYDRATION_TIMEOUT_MS = 3000;
+
+// Capped, because the bootsplash stays up until boot ends and the store never
+// reports hydration if hydrating it fails.
+const settingsHydrated = () =>
+  Promise.race([
+    waitForHydration(useSettingsStore),
+    new Promise((resolve) =>
+      setTimeout(resolve, SETTINGS_HYDRATION_TIMEOUT_MS),
+    ),
+  ]);
 
 export function useInitApp() {
   const setIsLoggedIn = useSettingsStore((state) => state.setIsLoggedIn);
-  const storedPublicKey = useAccountStore((state) => state.account.publicKey);
-  const cfClearance = useSettingsStore(
-    (state) => state.cloudflareChallenge?.cfClearance,
-  );
   const userUpdate = useUserUpdate();
-  const { data: paymentMethods } = usePaymentMethods();
 
   const initApp = useCallback(async () => {
     await initUniqueId();
+    // Read the stores now rather than from this hook's render: Screens runs
+    // boot once, on its first render, before these stores have caught up.
+    await settingsHydrated();
+    const cfClearance =
+      useSettingsStore.getState().cloudflareChallenge?.cfClearance;
     if (cfClearance) {
       await setCookies(cfClearance);
     }
+    const storedPublicKey = useAccountStore.getState().account.publicKey;
     const publicKey = storedPublicKey || (await loadAccount());
     const run = async () => {
       const statusResponse = await getPeachInfo();
       if (!statusResponse?.error && publicKey) {
         setIsLoggedIn(true);
         userUpdate();
-        if (paymentMethods) {
-          await checkSupportedPaymentMethods(paymentMethods);
-        }
+        // Not awaited, so the payment methods request doesn't hold the
+        // bootsplash.
+        queryClient
+          .fetchQuery(paymentMethodsQuery)
+          .then((methods) => methods && checkSupportedPaymentMethods(methods))
+          .catch(() => undefined);
       }
       return statusResponse;
     };
@@ -58,7 +79,7 @@ export function useInitApp() {
     } catch (err) {
       return null;
     }
-  }, [cfClearance, paymentMethods, setIsLoggedIn, storedPublicKey, userUpdate]);
+  }, [setIsLoggedIn, userUpdate]);
 
   return initApp;
 }

@@ -13,6 +13,7 @@ import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { LoadingScreen } from "../loading/LoadingScreen";
 import tw from "../../styles/tailwind";
 import { contractIdToHex } from "../../utils/contract/contractIdToHex";
+import { verifyContractEscrowBeforeFunding } from "../../utils/contract/verifyContractEscrowBeforeFunding";
 import i18n from "../../utils/i18n";
 import { peachAPI } from "../../utils/peachAPI";
 import { peachWallet } from "../../utils/wallet/setWallet";
@@ -61,6 +62,13 @@ export const MobilePendingActionFundContractEscrow = () => {
     await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
     try {
       if (!peachWallet) throw new Error("Wallet not defined");
+
+      // never fund an escrow that isn't the one we agreed to, nor one for a
+      // trade the buyer never countersigned
+      await verifyContractEscrowBeforeFunding({
+        contractId: mobilePendingAction.contractId,
+        address,
+      });
 
       const transaction = await buildTransaction({
         address,

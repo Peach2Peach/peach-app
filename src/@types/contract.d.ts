@@ -52,6 +52,8 @@ type Contract = {
   buyerOnlyEscrowRelease?: { peachFeeAddress?: string; peachFeeSats: number };
   /** the Buy Offer the contract came from, whose key controls escrowVersion 3 */
   buyOffer69Id?: number;
+  /** escrowVersion 4: MuSig2(buyer, seller) + hashlocked dispute leaves */
+  escrowV4?: import("../../peach-api/src/@types/contract").EscrowV4ContractInfo;
   releaseAddress: string;
   /** seller only: signed by the release address key */
   releaseAddressMessageSignature?: string;
@@ -69,6 +71,8 @@ type Contract = {
   encryptedTradeDetailsBuyerSignature?: string;
   /** armored detached PGP signature by the seller over the same plaintext */
   encryptedTradeDetailsSellerSignature?: string;
+  /** Contracts from a Buy Offer: the buyer's signed instant trade declaration */
+  buyOfferInstantTradeSignature?: string | null;
   releaseTransaction?: string;
   releaseTxId?: string;
 

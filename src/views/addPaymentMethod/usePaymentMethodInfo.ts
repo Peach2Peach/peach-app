@@ -11,18 +11,20 @@ export const systemKeys = {
   referralRewards: () => [...systemKeys.all, "referralRewards"] as const,
 };
 
+export const paymentMethodsQuery = {
+  queryKey: systemKeys.paymentMethods(),
+  queryFn: async () => {
+    const { result, error } =
+      await peachAPI.public.system.getPaymentMethodsInfo();
+    if (error) {
+      throw error;
+    }
+    return result;
+  },
+};
+
 export function usePaymentMethods() {
-  return useQuery({
-    queryKey: systemKeys.paymentMethods(),
-    queryFn: async () => {
-      const { result, error } =
-        await peachAPI.public.system.getPaymentMethodsInfo();
-      if (error) {
-        throw error;
-      }
-      return result;
-    },
-  });
+  return useQuery(paymentMethodsQuery);
 }
 
 export function usePaymentMethodInfo(paymentMethod: PaymentMethod) {

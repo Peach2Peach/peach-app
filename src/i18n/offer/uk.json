@@ -38,6 +38,8 @@
   "offer.requiredAction.refundTxSignatureRequired": "сплатити депозит",
   "offer.requiredAction.refundTxSignatureRequired.dispute": "спір виграно: вирішити зараз",
   "offer.requiredAction.releaseEscrow": "звільнити депозит",
+  "offer.requiredAction.claimEscrowRequired": "отримати біткоїни",
+  "offer.requiredAction.claimEscrowRequired.dispute": "спір виграно: отримати біткоїни",
   "offer.requiredAction.releaseEscrow.dispute": "спір програно: звільнити депозит",
   "offer.requiredAction.searchingForPeer": "у пошуку співпадіння",
   "offer.requiredAction.unknown": "невідомо - оновіть свою програму!",

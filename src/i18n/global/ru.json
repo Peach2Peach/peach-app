@@ -113,7 +113,7 @@
   "currency.format.GBP": "£0",
   "currency.format.SEK": "SEK 0",
   "currency.format.USD": "$0",
-  "currency.format.sats": "0 сатоши",
+  "currency.format.sats": "$0 сатоши",
   "default": "по умолчанию",
   "delete": "Удалить",
   "deny": "Запретить",

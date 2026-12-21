@@ -4,16 +4,14 @@ import { PeachText } from "../../../components/text/PeachText";
 import { HorizontalLine } from "../../../components/ui/HorizontalLine";
 import { useOfferDetail } from "../../../hooks/query/useOfferDetail";
 import tw from "../../../styles/tailwind";
-import { contractIdToHex } from "../../../utils/contract/contractIdToHex";
-import { getSellOfferIdFromContract } from "../../../utils/contract/getSellOfferIdFromContract";
+import { getRefundSellOfferIdFromContract } from "../../../utils/contract/getRefundSellOfferIdFromContract";
 import { isPaymentTooLate } from "../../../utils/contract/status/isPaymentTooLate";
 import i18n from "../../../utils/i18n";
-import { isBuyerOnlyEscrow } from "../../../utils/offer/isBuyerOnlyEscrow";
 import { isSellOffer } from "../../../utils/offer/isSellOffer";
 import { isCashTrade } from "../../../utils/paymentMethod/isCashTrade";
 import { useContractContext } from "../context";
 import { getBuyerDisputeStatusText } from "../helpers/getBuyerDisputeStatusText";
-import { getSellerDisputeStatusText } from "../helpers/getSellerDisputeStatusText";
+import { getSellerStatusText } from "../helpers/getSellerStatusText";
 import { tradeInformationGetters } from "../helpers/tradeInformationGetters";
 import { SummaryItem } from "./SummaryItem";
 
@@ -89,7 +87,9 @@ function getBuyerStatusText(contract: Contract) {
 }
 
 function SellerStatusText({ contract }: { contract: Contract }) {
-  const { offer } = useOfferDetail(getSellOfferIdFromContract(contract));
+  // the Sell Offer whose escrow holds the sats: before the move of a trade on
+  // a non-VIP Sell Offer, that Sell Offer
+  const { offer } = useOfferDetail(getRefundSellOfferIdFromContract(contract));
   const sellOffer = offer && isSellOffer(offer) ? offer : null;
   const walletLabel = useWalletLabel({ address: sellOffer?.returnAddress });
   const text = !sellOffer
@@ -97,86 +97,4 @@ function SellerStatusText({ contract }: { contract: Contract }) {
     : getSellerStatusText({ contract, sellOffer, walletLabel });
 
   return <PeachText style={tw`md:body-l`}>{text}</PeachText>;
-}
-
-function getSellerStatusText({
-  contract,
-  sellOffer,
-  walletLabel,
-}: {
-  contract: Contract;
-  sellOffer: SellOffer;
-  walletLabel: string;
-}) {
-  if (contract.wasCanceledBySellerBeforeFundingTheEscrow) {
-    return i18n("contract.seller.cancelBeforeFunding");
-  }
-  if (contract.escrowFundingTimeLimitExpired) {
-    return i18n("contract.seller.sellerDidntFundEscrowInTime");
-  }
-  if (contract.tradeStatus === "wrongAmountFundedOnContract") {
-    return i18n("contract.seller.escrowFundedWithWrongAmount");
-  }
-  if (contract.tradeStatus === "wrongAmountFundedOnContractRefundWaiting") {
-    return i18n("contract.seller.escrowFundedWithWrongAmountRefundWaiting");
-  }
-  const [hasDisputeWinner, paymentWasTooLate] = [
-    !!contract.disputeWinner,
-    isPaymentTooLate(contract),
-  ];
-
-  if (paymentWasTooLate) {
-    if (!contract.canceled) {
-      return i18n(
-        "contract.seller.paymentTimerHasRunOut.text",
-        contractIdToHex(contract.id),
-      );
-    }
-    i18n("contract.seller.refundOrRepublish.offer", walletLabel);
-  }
-
-  // escrowVersion 3: the buyer signs the refund, so once the contract has left
-  // refundTxSignatureRequired the sats are on their way back to the seller
-  if (
-    isBuyerOnlyEscrow(contract) &&
-    contract.canceled &&
-    (sellOffer?.refunded || contract.tradeStatus === "tradeCanceled")
-  ) {
-    return i18n("contract.seller.refund.refundedByBuyer", walletLabel);
-  }
-
-  const isResolved = sellOffer?.refunded || sellOffer?.newOfferId;
-  if (isResolved) {
-    if (sellOffer.newOfferId) {
-      return i18n("contract.seller.republished");
-    }
-    return i18n("contract.seller.refunded", walletLabel);
-  }
-  if (hasDisputeWinner) {
-    return getSellerDisputeStatusText(contract);
-  }
-
-  if (
-    contract.tradeStatus === "refundTxSignatureRequired" &&
-    isBuyerOnlyEscrow(contract)
-  ) {
-    return i18n("contract.seller.refund.waitingForBuyer");
-  }
-
-  const isRepublishAvailable =
-    contract.tradeStatus === "refundOrReviveRequired";
-  if (isRepublishAvailable) {
-    if (contract.canceledBy === "buyer") {
-      if (!contract.cancelationRequested) {
-        return i18n("contract.seller.buyerCanceledWithoutRequest", walletLabel);
-      }
-      return i18n("contract.seller.buyerAgreedToCancel");
-    }
-    return i18n("contract.seller.refundOrRepublish.trade", walletLabel);
-  }
-  return i18n(
-    contract.canceledBy === "buyer" && !contract.cancelationRequested
-      ? "contract.seller.refund.buyerCanceled"
-      : "contract.seller.refund",
-  );
 }

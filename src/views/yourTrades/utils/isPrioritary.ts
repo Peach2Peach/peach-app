@@ -1,5 +1,6 @@
 const prioritaryStatus: TradeStatus[] = [
   "releaseEscrow",
+  "claimEscrowRequired",
   "confirmCancelation",
   "refundAddressRequired",
   "refundTxSignatureRequired",

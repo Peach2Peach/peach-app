@@ -9,6 +9,10 @@ import i18n from "../utils/i18n";
 import { sum } from "../utils/math/sum";
 import { thousands } from "../utils/string/thousands";
 import { WarningPopup } from "./WarningPopup";
+import {
+  getSellOfferAmountFromFunding,
+  getSellOfferFundingAmount,
+} from "../views/fundEscrow/helpers/getFundingAmount";
 
 export function FundingAmountDifferentPopup({
   sellOffer,
@@ -37,13 +41,13 @@ export function FundingAmountDifferentPopup({
           </PeachText>
           <BTCAmount
             textStyle={tw`text-black-100`}
-            amount={sellOffer.amount}
+            amount={getSellOfferFundingAmount(sellOffer)}
             size="medium"
           />
           <PeachText style={tw`text-black-100`}>
             {i18n(
               "warning.fundingAmountDifferent.description.3",
-              thousands(actualAmount),
+              thousands(getSellOfferAmountFromFunding(sellOffer)),
             )}
           </PeachText>
         </View>

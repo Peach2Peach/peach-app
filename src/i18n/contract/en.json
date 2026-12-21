@@ -1,6 +1,6 @@
 {
   "contract.seller.sellerDidntFundEscrowInTime": "You didn't fund the escrow in time. The contract was automatically canceled.",
-  "contract.seller.escrowFundedWithWrongAmount": "You funded the escrow with the wrong amount. Since this was an agreed specific amount, the trade was canceled.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "You funded the escrow with the wrong amount, so the trade was canceled and you have been refunded. Check your $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "You funded the escrow with the wrong amount. Since this was an agreed specific amount, the trade was canceled. You can get refunded now.",
   "contract.buyer.sellerDidntFundEscrowInTime": "The seller didn't fund the escrow in time. The contract was automatically canceled.",
   "contract.buyer.escrowFundedWithWrongAmount": "The seller funded the escrow with the wrong amount of Bitcoin. The trade was canceled.",
@@ -28,6 +28,7 @@
   "contract.buyer.sellerReputationImpacted": "The seller’s reputation has been impacted.\n",
   "contract.buyer.disputeLost.sellerRefunded": "The seller has been refunded.",
   "contract.buyer.disputeWon.awaitingPayout": "They will need to release the funds to you.\n\nIf they don’t, the funds will automatically be released to you in at most 30 days.",
+  "contract.buyer.disputeWon.claimEscrow": "Slide below to receive the bitcoin.",
   "contract.buyer.disputeWon.paidOut": "They have released the funds to you.",
  
   "contract.buyer.paymentWasTooLate": "You were too late to pay the seller, and they decided to cancel the trade. Your reputation has been impacted.",
@@ -76,6 +77,7 @@
   "contract.payment.confirm": "I received the payment",
   "contract.payment.disputeIsActive":"Dispute is Active",
   "contract.payment.made": "payment made",
+  "contract.claimEscrow": "receive the bitcoin",
   "contract.payment.notYetSent": "payment not yet sent",
   "contract.payment.received": "payment received",
   "contract.payment.sent": "payment sent",
@@ -96,6 +98,7 @@
   "contract.seller.buyerReputationImpacted": "The buyer's reputation has been impacted.\n",
   "contract.seller.disputeLost.escrowReleased": "You've released the escrow to the buyer.",
   "contract.seller.disputeLost.releaseEscrow": "You need to release the escrow to the buyer.",
+  "contract.seller.disputeLost.buyerClaims": "The buyer will now receive the bitcoin from the escrow. There is nothing you need to do.",
   "contract.seller.disputeWon.refund": "You can now get refunded.",
   "contract.seller.disputeWon.escrowReleasedNoRefund":"You cannot be refunded since the escrow was already released.",
   "contract.seller.disputeWon.refundOrRepublish": "You can now either re-publish the offer or get refunded.",
@@ -108,6 +111,7 @@
   "contract.seller.refund": "You've canceled the trade and can now get refunded.",
   "contract.seller.cancelBeforeFunding": "You've canceled the trade before funding the escrow.",
   "contract.buyer.cancelBeforeFunding": "The Seller has canceled the trade before funding the escrow.",
+  "contract.seller.refund.buyerCanceled.refunded": "The buyer canceled the trade and you have been refunded. Check your $0.",
   "contract.seller.refund.buyerCanceled": "The buyer canceled the trade and you can now get refunded.",
   "contract.seller.refundOrRepublish.offer": "You'll need to decide if you want to re-publish this offer, or refund the escrow to your $0.",
   "contract.seller.refundOrRepublish.trade": "You'll need to decide if you want to re-publish this trade, or refund the escrow to your $0.",
@@ -259,5 +263,7 @@
   "contract.seller.refund.waitingForBuyer": "The trade was canceled. Only the buyer can refund this escrow, so you're waiting for them to sign the refund.",
   "contract.seller.refund.refundedByBuyer": "The trade was canceled and the buyer has refunded the escrow to your $0.",
   "contract.buyer.refundEscrow.success.title": "refund sent",
-  "contract.buyer.refundEscrow.success.text": "The refund was signed and the sats are on their way back to the seller."
+  "contract.buyer.refundEscrow.success.text": "The refund was signed and the sats are on their way back to the seller.",
+  "contract.escrowV4.move.title": "moving your sats",
+  "contract.escrowV4.move.text": "Your phone is moving the sats of your offer into this trade's escrow. The buyer pays once it is confirmed."
 }

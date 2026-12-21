@@ -63,6 +63,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Rambursat!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Escrow rambursat!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "Tranzacția de rambursare a fost semnată. Fondurile tale vor fi returnate în portofelul tău.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "primește bitcoinii",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Primește bitcoinii",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "Ai câștigat disputa. Glisează pentru a semna tranzacția care trimite bitcoinii din escrow în portofelul tău.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Primește",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Primit!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoinii sunt pe drum!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "Tranzacția a fost semnată și transmisă. Bitcoinii vor ajunge în portofelul tău.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Ai efectuat plata?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "După ce efectuezi plata către Vânzător, glisează pentru a confirma.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "Trebuie să plătești: $0 $1",
@@ -94,5 +101,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Publică",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Publicată!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Oferta de cumpărare a fost publicată!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Oferta ta de cumpărare este acum vizibilă pentru vânzători."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Oferta ta de cumpărare este acum vizibilă pentru vânzători.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "configurează escrow-ul",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Configurează escrow-ul",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Tranzacția ta a început. Glisează pentru a crea cheia de escrow și a semna partea ta din escrow pe acest telefon. Cheile tale nu îl părăsesc niciodată.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Configurează",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Gata!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow pregătit!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Partea ta din escrow a fost trimisă. Acum poți finanța escrow-ul."
 }

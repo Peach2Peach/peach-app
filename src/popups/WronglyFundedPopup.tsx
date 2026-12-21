@@ -10,6 +10,7 @@ import { sum } from "../utils/math/sum";
 import { thousands } from "../utils/string/thousands";
 import { WarningPopup } from "./WarningPopup";
 import { useCancelAndStartRefundPopup } from "./useCancelAndStartRefundPopup";
+import { getSellOfferFundingAmount } from "../views/fundEscrow/helpers/getFundingAmount";
 
 export function WronglyFundedPopup({ sellOffer }: { sellOffer: SellOffer }) {
   const maxTradingAmount = useConfigStore((state) => state.maxTradingAmount);
@@ -37,7 +38,7 @@ export function WronglyFundedPopup({ sellOffer }: { sellOffer: SellOffer }) {
         </PeachText>
         <BTCAmount
           textStyle={tw`text-black-100`}
-          amount={sellOffer.amount}
+          amount={getSellOfferFundingAmount(sellOffer)}
           size="medium"
         />
         <PeachText style={tw`text-black-100`}>

@@ -1,5 +1,5 @@
 import { useAtom } from "jotai";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, Platform, View } from "react-native";
 import BootSplash from "react-native-bootsplash";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,7 +14,7 @@ import i18n, { useI18n } from "./utils/i18n";
 
 export function PinProtectionOverlayComponent() {
   useI18n();
-  const { appPinCode } = useSettingsStore();
+  const appPinCode = useSettingsStore((state) => state.appPinCode);
   const [hydrated, setHydrated] = useState(() =>
     useSettingsStore.persist.hasHydrated(),
   );
@@ -22,7 +22,14 @@ export function PinProtectionOverlayComponent() {
     appPinProtectionLockAtom,
   );
   const [input, setInput] = useState("");
+  // Source of truth for the digits typed so far. Taps that queue up while the
+  // JS thread is busy are delivered in one batch, before React re-renders, so
+  // reading `input` from the render closure would drop all but the last digit.
+  const inputRef = useRef("");
   const [showErrorMessage, setShowErrorMessage] = useState(false);
+  // Correct PIN entered: the overlay is hidden first and the lock atom is only
+  // released after that has been painted (see the effect below).
+  const [isUnlocking, setIsUnlocking] = useState(false);
 
   useEffect(() => {
     if (hydrated) return undefined;
@@ -33,17 +40,59 @@ export function PinProtectionOverlayComponent() {
     return useSettingsStore.persist.onFinishHydration(() => setHydrated(true));
   }, [hydrated]);
 
-  const unlock = (inputText?: string) => {
-    const consideredInput = inputText === undefined ? input : inputText;
-    if (consideredInput === appPinCode) {
-      setInput("");
-      setAppIsPinCodeLocked(false);
+  const updateInput = useCallback((next: string) => {
+    inputRef.current = next;
+    setInput(next);
+  }, []);
+
+  const onDigitPress = useCallback(
+    (digit: string) => {
+      if (!appPinCode) return;
+      const current = inputRef.current;
+      if (current.length >= appPinCode.length) return;
+
+      const next = current + digit;
       setShowErrorMessage(false);
-    } else {
-      setInput("");
-      setShowErrorMessage(true);
-    }
-  };
+
+      if (next.length < appPinCode.length) {
+        updateInput(next);
+      } else if (next === appPinCode) {
+        updateInput(next);
+        setIsUnlocking(true);
+      } else {
+        updateInput("");
+        setShowErrorMessage(true);
+      }
+    },
+    [appPinCode, updateInput],
+  );
+
+  const onDelete = useCallback(() => {
+    updateInput(inputRef.current.slice(0, -1));
+  }, [updateInput]);
+
+  // Releasing the lock atom wakes everything gated on it (popups, overlays and
+  // whatever work they start). If we released it straight from the tap, that
+  // work could run before React commits the unlock, leaving the keypad on
+  // screen with the last digit missing. So the overlay hides itself first, and
+  // the atom is released only once that frame has been handed to the UI thread.
+  useEffect(() => {
+    if (!isUnlocking) return undefined;
+    const frame = requestAnimationFrame(() => {
+      updateInput("");
+      setShowErrorMessage(false);
+      setIsUnlocking(false);
+      setAppIsPinCodeLocked(false);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isUnlocking, setAppIsPinCodeLocked, updateInput]);
+
+  // Start every lock with an empty keypad.
+  useEffect(() => {
+    if (appIsPinCodeLocked) return;
+    updateInput("");
+    setShowErrorMessage(false);
+  }, [appIsPinCodeLocked, updateInput]);
 
   const insets = useSafeAreaInsets();
 
@@ -68,7 +117,7 @@ export function PinProtectionOverlayComponent() {
   // either no PIN is set or the user has unlocked. While the settings store is
   // still hydrating (appPinCode unknown) we keep the peachy cover up without
   // the keypad, which reads as a brief launch splash.
-  if (!appIsPinCodeLocked) return null;
+  if (!appIsPinCodeLocked || isUnlocking) return null;
   if (hydrated && !appPinCode) return null;
 
   return (
@@ -106,21 +155,8 @@ export function PinProtectionOverlayComponent() {
                 <PinCodeInput
                   currentPin={input}
                   isOverlay
-                  onDigitPress={(s: string) => {
-                    setShowErrorMessage(false);
-
-                    if (appPinCode && input.length < appPinCode.length) {
-                      const next = input + s;
-                      setInput(next);
-
-                      if (next.length === appPinCode.length) {
-                        unlock(next);
-                      }
-                    }
-                  }}
-                  onDelete={() => {
-                    setInput(input.slice(0, -1));
-                  }}
+                  onDigitPress={onDigitPress}
+                  onDelete={onDelete}
                 />
               </>
             )}

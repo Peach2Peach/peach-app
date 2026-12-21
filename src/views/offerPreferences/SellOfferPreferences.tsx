@@ -55,7 +55,10 @@ import { priceFormat } from "../../utils/string/priceFormat";
 import { isDefined } from "../../utils/validation/isDefined";
 import { peachWallet } from "../../utils/wallet/setWallet";
 import { usePaymentMethods } from "../addPaymentMethod/usePaymentMethodInfo";
-import { getFundingAmount } from "../fundEscrow/helpers/getFundingAmount";
+import {
+  getFundingAmount,
+  getSellOfferFundingAmount,
+} from "../fundEscrow/helpers/getFundingAmount";
 import { useCreateEscrow } from "../fundEscrow/hooks/useCreateEscrow";
 import { useFundFromPeachWallet } from "../fundEscrow/hooks/useFundFromPeachWallet";
 import { CreateMultipleOffers } from "./components/CreateMultipleOffers";
@@ -1150,7 +1153,15 @@ function FundEscrowButton({ priceState }: { priceState: PriceState }) {
           createEscrow(offerIds, {
             onSuccess: async (res) => {
               if (fundWithPeachWallet) {
-                const amount = getFundingAmount(offerIds, offerDraft.amount);
+                // a non-VIP Sell Offer is funded with its move fee on top
+                const firstOffer = Array.isArray(result) ? result[0] : result;
+                const amount = getFundingAmount(
+                  offerIds,
+                  getSellOfferFundingAmount({
+                    amount: offerDraft.amount,
+                    moveFee: firstOffer?.moveFee,
+                  }),
+                );
                 const fundingAddress = res.find(
                   (e) => e?.offerId === navigationParams.offerId,
                 )?.escrow;

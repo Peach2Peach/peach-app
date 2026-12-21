@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "A reputação do vendedor foi afetada.\n",
     "contract.buyer.disputeLost.sellerRefunded": "O vendedor foi reembolsado.",
     "contract.buyer.disputeWon.awaitingPayout": "O vendedor precisa liberar os fundos para você.\n\nSe não o fizer, os fundos serão liberados automaticamente em até 30 dias.",
+  "contract.buyer.disputeWon.claimEscrow": "Deslize abaixo para receber os bitcoins.",
     "contract.buyer.disputeWon.paidOut": "O vendedor liberou os fundos para você.",
  
   
@@ -70,6 +71,7 @@
   "contract.payment.buyer.confirm": "Confirmei o pagamento",
   "contract.payment.confirm": "Recebi o pagamento",
   "contract.payment.made": "Pagamento realizado",
+  "contract.claimEscrow": "receber os bitcoins",
   "contract.payment.notYetSent": "Pagamento não enviado",
   "contract.payment.received": "Pagamento recebido",
   "contract.payment.sent": "Pagamento enviado",
@@ -90,6 +92,7 @@
     "contract.seller.buyerReputationImpacted": "A reputação do comprador foi afetada.\n",
     "contract.seller.disputeLost.escrowReleased": "Você liberou o depósito para o comprador.",
     "contract.seller.disputeLost.releaseEscrow": "Você precisa liberar o depósito para o comprador.",
+  "contract.seller.disputeLost.buyerClaims": "O comprador vai receber agora os bitcoins do depósito. Você não precisa fazer nada.",
     "contract.seller.disputeWon.refund": "Agora você pode ser reembolsado.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Não é possível receber reembolso, pois o escrow já foi liberado.",
     "contract.seller.disputeWon.refundOrRepublish": "Agora você pode republicar a oferta ou ser reembolsado.",
@@ -101,6 +104,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Cancelar negociação",
   "contract.seller.paymentTimerHasRunOut.text": "Comprador não pagou a tempo; você pode cancelar sem penalidade ou dar mais tempo.",
   "contract.seller.refund": "Negociação cancelada; agora você pode ser reembolsado.",
+  "contract.seller.refund.buyerCanceled.refunded": "O comprador cancelou a negociação e você já foi reembolsado. Confira sua $0.",
   "contract.seller.refund.buyerCanceled": "Comprador cancelou; você pode ser reembolsado.",
   "contract.seller.refundOrRepublish.offer": "Decida: republicar oferta ou reembolsar depósito $0.",
   "contract.seller.refundOrRepublish.trade": "Decida: republicar negociação ou reembolsar depósito $0.",
@@ -237,7 +241,7 @@
   "contract.summary.mobileMoneyIdentifier": "ID do dinheiro móvel",
   "contract.summary.residentialAddress": "Endereço residencial",
   "contract.seller.sellerDidntFundEscrowInTime": "Você não financiou o depósito a tempo. Negociação cancelada automaticamente.",
-  "contract.seller.escrowFundedWithWrongAmount": "Depósito financiado com valor incorreto. Negociação cancelada.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Você financiou o depósito com o valor errado. A negociação foi cancelada e você já foi reembolsado. Confira sua $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Depósito financiado com valor errado. Negociação cancelada. Solicite reembolso agora.",
   "contract.buyer.sellerDidntFundEscrowInTime": "O vendedor não financiou o depósito a tempo. Negociação cancelada automaticamente.",
   "contract.buyer.escrowFundedWithWrongAmount": "O vendedor financiou o depósito com valor incorreto. Negociação cancelada.",
@@ -263,5 +267,7 @@
   "contract.seller.refund.waitingForBuyer": "A negociação foi cancelada. Somente o comprador pode reembolsar este depósito, então você está aguardando a assinatura dele.",
   "contract.seller.refund.refundedByBuyer": "A negociação foi cancelada e o comprador reembolsou o escrow para sua $0.",
   "contract.buyer.refundEscrow.success.title": "reembolso enviado",
-  "contract.buyer.refundEscrow.success.text": "O reembolso foi assinado e os sats estão voltando para o vendedor."
+  "contract.buyer.refundEscrow.success.text": "O reembolso foi assinado e os sats estão voltando para o vendedor.",
+  "contract.escrowV4.move.title": "movendo seus sats",
+  "contract.escrowV4.move.text": "Seu celular está movendo os sats da sua oferta para o escrow desta negociação. O comprador paga assim que for confirmado."
 }

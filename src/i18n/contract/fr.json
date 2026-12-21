@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "La réputation du vendeur a été affectée.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Le vendeur a été remboursé.",
     "contract.buyer.disputeWon.awaitingPayout": "Le vendeur doit vous libérer les fonds.\n\nS’il ne le fait pas, les fonds seront automatiquement libérés dans un délai maximal de 30 jours.",
+  "contract.buyer.disputeWon.claimEscrow": "Faites glisser ci-dessous pour recevoir les bitcoins.",
     "contract.buyer.disputeWon.paidOut": "Le vendeur vous a libéré les fonds.",
  
   
@@ -70,6 +71,7 @@
   "contract.payment.buyer.confirm": "J'ai payé",
   "contract.payment.confirm": "Confirmer le paiement",
   "contract.payment.made": "Paiement effectué",
+  "contract.claimEscrow": "recevoir les bitcoins",
   "contract.payment.notYetSent": "Paiement non effectué",
   "contract.payment.received": "Paiement reçu",
   "contract.payment.sent": "Paiement envoyé",
@@ -90,6 +92,7 @@
     "contract.seller.buyerReputationImpacted": "La réputation de l'acheteur a été affectée.\n",
     "contract.seller.disputeLost.escrowReleased": "Vous avez libéré l'entiercement à l'acheteur.",
     "contract.seller.disputeLost.releaseEscrow": "Vous devez libérer l'entiercement à l'acheteur.",
+  "contract.seller.disputeLost.buyerClaims": "L'acheteur va maintenant recevoir les bitcoins du coffre. Vous n'avez rien à faire.",
     "contract.seller.disputeWon.refund": "Vous pouvez maintenant être remboursé.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Vous ne pouvez pas être remboursé car l’escrow a déjà été libéré.",
     "contract.seller.disputeWon.refundOrRepublish": "Vous pouvez republier l'offre ou être remboursé.",
@@ -102,6 +105,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Annuler l'échange",
   "contract.seller.paymentTimerHasRunOut.text": "Acheteur n'a pas payé à temps. Vous pouvez annuler sans pénalité ou accorder plus de temps.",
   "contract.seller.refund": "Échange annulé, vous pouvez demander un remboursement.",
+  "contract.seller.refund.buyerCanceled.refunded": "L'acheteur a annulé l'échange et vous avez été remboursé. Vérifiez votre $0.",
   "contract.seller.refund.buyerCanceled": "Acheteur a annulé, vous pouvez demander un remboursement.",
   "contract.seller.refundOrRepublish.offer": "Décidez de republier ou récupérer les sats du coffre sur $0",
   "contract.seller.refundOrRepublish.trade": "Décidez de republier ou récupérer les sats du coffre sur $0",
@@ -238,7 +242,7 @@
   "contract.summary.mobileMoneyIdentifier": "ID argent mobile",
   "contract.summary.residentialAddress": "Adresse résidentielle",
   "contract.seller.sellerDidntFundEscrowInTime": "Entiercement non financé à temps. Échange annulé.",
-  "contract.seller.escrowFundedWithWrongAmount": "Montant incorrect financé. Échange annulé.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Vous avez financé le coffre avec un montant incorrect. L'échange a été annulé et vous avez été remboursé. Vérifiez votre $0.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Montant incorrect financé. Échange annulé. Vous pouvez être remboursé.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Le vendeur n'a pas financé l'entiercement à temps. Échange annulé.",
   "contract.buyer.escrowFundedWithWrongAmount": "Montant incorrect financé par le vendeur. Échange annulé.",
@@ -263,5 +267,7 @@
   "contract.seller.refund.waitingForBuyer": "L'échange a été annulé. Seul l'acheteur peut rembourser ce coffre, vous attendez donc sa signature.",
   "contract.seller.refund.refundedByBuyer": "L'échange a été annulé et l'acheteur a remboursé l'escrow sur votre $0.",
   "contract.buyer.refundEscrow.success.title": "remboursement envoyé",
-  "contract.buyer.refundEscrow.success.text": "Le remboursement a été signé et les sats retournent au vendeur."
+  "contract.buyer.refundEscrow.success.text": "Le remboursement a été signé et les sats retournent au vendeur.",
+  "contract.escrowV4.move.title": "transfert de tes sats",
+  "contract.escrowV4.move.text": "Ton téléphone transfère les sats de ton offre vers l'escrow de cet échange. L'acheteur paie une fois qu'il est confirmé."
 }

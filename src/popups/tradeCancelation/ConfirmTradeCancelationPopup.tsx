@@ -11,6 +11,7 @@ import tw from "../../styles/tailwind";
 import { getSellOfferIdFromContract } from "../../utils/contract/getSellOfferIdFromContract";
 import i18n from "../../utils/i18n";
 import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
+import { isEscrowV4 } from "../../utils/escrowV4/escrowV4";
 import { isSellOffer } from "../../utils/offer/isSellOffer";
 import { isCashTrade } from "../../utils/paymentMethod/isCashTrade";
 import { GrayPopup } from "../GrayPopup";
@@ -106,7 +107,7 @@ function CancelPopup({ contract }: { contract: Contract }) {
   const { offer } = useOfferDetail(getSellOfferIdFromContract(contract));
   const sellOffer = offer && isSellOffer(offer) ? offer : null;
   const canRepublish =
-    sellOffer && !isBuyerOnlyEscrow(sellOffer)
+    sellOffer && !isBuyerOnlyEscrow(sellOffer) && !isEscrowV4(sellOffer)
       ? !isOfferExpired(sellOffer)
       : false;
   const walletName = useWalletLabel({ address: sellOffer?.returnAddress });

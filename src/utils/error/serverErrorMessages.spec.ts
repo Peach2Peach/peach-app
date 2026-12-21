@@ -24,6 +24,11 @@ describe("getServerErrorMessageKey", () => {
     expect(
       getServerErrorMessageKey("The seller already has an ongoing trade"),
     ).toBe("SELLER_HAS_ONGOING_TRADE");
+    expect(
+      getServerErrorMessageKey(
+        "The amount is too small for the current network fees",
+      ),
+    ).toBe("AMOUNT_TOO_SMALL_FOR_FEES");
   });
 
   it("leaves error codes alone", () => {

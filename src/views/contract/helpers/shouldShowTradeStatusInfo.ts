@@ -23,7 +23,12 @@ export const shouldShowTradeStatusInfo = (
     shouldShowPaymentTooLate ||
     contract.canceled ||
     (contract.disputeWinner === "buyer" &&
-      ["releaseEscrow", "confirmPaymentRequired"].includes(tradeStatus)) ||
+      [
+        "releaseEscrow",
+        "confirmPaymentRequired",
+        "claimEscrowRequired",
+        "payoutPending",
+      ].includes(tradeStatus)) ||
     (contract.cancelationRequested && view === "buyer") ||
     tradeStatus === "fundingExpired"
   );

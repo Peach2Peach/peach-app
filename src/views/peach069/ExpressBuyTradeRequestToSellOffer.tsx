@@ -14,6 +14,8 @@ import { getHashedPaymentData } from "../../store/offerPreferenes/helpers/getHas
 import { getRandom } from "../../utils/crypto/getRandom";
 import { StackNavigation } from "../../utils/navigation/handlePushNotification";
 import { getOfferPrice } from "../../utils/offer/getOfferPrice";
+import { getSellOfferTradeEscrowV4BuyerData } from "../../utils/offer/getSellOfferTradeEscrowV4BuyerData";
+import { isVipSellOffer } from "../../utils/offer/isVipSellOffer";
 import { offerIdToHex } from "../../utils/offer/offerIdToHex";
 import { cleanPaymentData } from "../../utils/paymentMethod/cleanPaymentData";
 import { encryptPaymentData } from "../../utils/paymentMethod/encryptPaymentData";
@@ -25,7 +27,7 @@ import { LoadingScreen } from "../loading/LoadingScreen";
 
 import { ExpressFlowTradeRequestToOffer } from "./ExpressFlowTradeRequestToOffer";
 import { createEncryptedTradeDetails } from "./helpers/createEncryptedTradeDetails";
-import { TradingConditionsBanner } from "./components/TradingConditionsBanner";
+import { VipSellerBanner } from "./components/VipSellerBanner";
 
 const goToChat = async (
   navigation: StackNavigation,
@@ -136,9 +138,13 @@ const performTradeRequestFunction = async ({
       offerOwnerUser.pgpPublicKeys,
     );
 
+  // a non-VIP Sell Offer: our half of the contract's escrow v4
+  const escrowV4BuyerData = await getSellOfferTradeEscrowV4BuyerData(sellOffer);
+
   const { error } =
     await peachAPI.private.peach069.performSellOfferTradeRequest({
       sellOfferId,
+      ...escrowV4BuyerData,
       paymentMethod: selectedPaymentData.type,
       currency: selectedCurrency,
       paymentDataHashed: hashedPaymentData,
@@ -166,6 +172,7 @@ const performInstantTrade = async ({
   maxMiningFeeRate,
   selectedCurrency,
   sellOfferId,
+  sellOfferEscrowVersion,
   selfUser,
   offerOwnerUser,
   navigation,
@@ -175,6 +182,7 @@ const performInstantTrade = async ({
   selectedPaymentData?: PaymentData;
   selectedCurrency?: Currency;
   sellOfferId: string;
+  sellOfferEscrowVersion?: number;
   selfUser?: User;
   offerOwnerUser?: PublicUser;
   navigation: StackNavigation;
@@ -211,9 +219,16 @@ const performInstantTrade = async ({
   if (!encryptedPaymentData) throw Error("PAYMENTDATA_ENCRYPTION_FAILED");
   const hashedPaymentData = getHashedPaymentData([selectedPaymentData]);
 
+  // a non-VIP Sell Offer: our half of the contract's escrow v4
+  const escrowV4BuyerData = await getSellOfferTradeEscrowV4BuyerData({
+    id: sellOfferId,
+    escrowVersion: sellOfferEscrowVersion,
+  });
+
   const instantTradeResp =
     await peachAPI.private.peach069.performInstantTradeWithSellOfferById({
       sellOfferId,
+      ...escrowV4BuyerData,
       paymentMethod: selectedPaymentData.type,
       currency: selectedCurrency,
       paymentDataHashed: hashedPaymentData,
@@ -338,6 +353,7 @@ export function ExpressBuyTradeRequestToSellOffer() {
       maxMiningFeeRate: maxMiningFeeRate,
       selectedCurrency,
       sellOfferId: offerId,
+      sellOfferEscrowVersion: sellOffer?.escrowVersion,
       selfUser,
       offerOwnerUser,
       navigation,
@@ -381,7 +397,7 @@ export function ExpressBuyTradeRequestToSellOffer() {
     return <LoadingScreen />;
   return (
     <Screen showTradingLimit header={offerIdToHex(sellOffer.id)}>
-      <TradingConditionsBanner audience="buyer" style={tw`mb-2`} />
+      {isVipSellOffer(sellOffer) && <VipSellerBanner style={tw`mb-2`} />}
       <ExpressFlowTradeRequestToOffer
         offer={sellOffer}
         onTradeRequestDisappearingFunction={onTradeRequestDisappearing}

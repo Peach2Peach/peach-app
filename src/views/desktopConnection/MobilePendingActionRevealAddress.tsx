@@ -15,7 +15,7 @@ import tw from "../../styles/tailwind";
 import { getMessageToSignForAddress } from "../../utils/account/getMessageToSignForAddress";
 import { signWithPeachUserKey } from "../../utils/account/signWithPeachUserKey";
 import { contractIdToHex } from "../../utils/contract/contractIdToHex";
-import { getBuyerOnlyEscrowReleaseTx } from "../../utils/contract/getBuyerOnlyEscrowReleaseTx";
+import { getBuyerReleaseFields } from "../../utils/contract/getBuyerReleaseFields";
 import i18n from "../../utils/i18n";
 import { peachAPI } from "../../utils/peachAPI";
 import { getNewReleaseAddress } from "../../utils/wallet/getNewReleaseAddress";
@@ -102,10 +102,10 @@ export const MobilePendingActionRevealAddress = () => {
           releaseAddress,
           releaseAddressMessageSignature,
           peachUserSignature,
-          buyerOnlyEscrowReleaseTx: await getBuyerOnlyEscrowReleaseTx({
+          ...(await getBuyerReleaseFields({
             contractId: mobilePendingAction.contractId,
             releaseAddress,
-          }),
+          })),
         });
       if (err) throw new Error(err.error);
 

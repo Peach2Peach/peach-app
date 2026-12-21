@@ -31,5 +31,7 @@
   "yourTrades.search.sell.subtitle": "Πώληση",
   "help.mpesaConversionSeller.title": "Ο αγοραστής έστειλε την πληρωμή στο M-Pesa μέσω $0",
   "help.mpesaConversionSeller.description": "Το ποσό που θα λάβετε στο τοπικό σας νόμισμα $0 ενδέχεται να είναι μικρότερο από το αναμενόμενο λόγω των προμηθειών του $1.",
-  "sell.escrow.createEscrow": "δημιουργία escrow"
+  "sell.escrow.createEscrow": "δημιουργία escrow",
+  "sell.escrow.moveFee.info": "Απαιτούνται επιπλέον $0 sats ($1) για το τέλος δικτύου όταν ξεκινήσει η συναλλαγή.",
+  "sell.escrow.moveFee.info.noFiat": "Απαιτούνται επιπλέον $0 sats για το τέλος δικτύου όταν ξεκινήσει η συναλλαγή."
 }

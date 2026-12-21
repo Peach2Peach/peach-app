@@ -54,6 +54,16 @@ export const handlePushNotification = async (
       navigationRef.navigate("mobilePendingActionRefundContractEscrow", { id });
       return true;
     }
+    if (data.type === "user.mobileAction.claimEscrow.created") {
+      navigationRef.navigate("mobilePendingActionClaimEscrow", { id });
+      return true;
+    }
+    if (data.type === "user.mobileAction.sellerSubmitEscrowV4Info.created") {
+      navigationRef.navigate("mobilePendingActionSellerSubmitEscrowV4Info", {
+        id,
+      });
+      return true;
+    }
     if (data.type === "user.mobileAction.submitBuyOfferProof.created") {
       // one push per creation request, which can cover several actions
       navigationRef.navigate("mobilePendingActions");

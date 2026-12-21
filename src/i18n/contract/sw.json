@@ -23,6 +23,7 @@
     "contract.buyer.sellerReputationImpacted": "Sifa ya muuzaji imeathiriwa.\n",
     "contract.buyer.disputeLost.sellerRefunded": "Muuzaji amerejeshewa fedha.",
     "contract.buyer.disputeWon.awaitingPayout": "Muuzaji anapaswa kukuachilia fedha.\n\nAsipofanya hivyo, fedha zitaachiliwa kiotomatiki ndani ya siku 30.",
+  "contract.buyer.disputeWon.claimEscrow": "Telezesha hapa chini ili kupokea bitcoin.",
     "contract.buyer.disputeWon.paidOut": "Muuzaji amekuachilia fedha.",
 
   
@@ -70,6 +71,7 @@
   "contract.payment.buyer.confirm": "Nimelipa",
   "contract.payment.confirm": "Nilipokea malipo",
   "contract.payment.made": "Malipo yamefanywa",
+  "contract.claimEscrow": "pokea bitcoin",
   "contract.payment.notYetSent": "Malipo bado hayajatumwa",
   "contract.payment.received": "Malipo yamepokelewa",
   "contract.payment.sent": "Malipo yametumwa",
@@ -90,6 +92,7 @@
     "contract.seller.buyerReputationImpacted": "Sifa ya mnunuzi imeathiriwa.\n",
     "contract.seller.disputeLost.escrowReleased": "Umetoa amana kwa mnunuzi.",
     "contract.seller.disputeLost.releaseEscrow": "Unapaswa kutoa amana kwa mnunuzi.",
+  "contract.seller.disputeLost.buyerClaims": "Mnunuzi sasa atapokea bitcoin kutoka kwenye escrow. Huhitaji kufanya chochote.",
     "contract.seller.disputeWon.refund": "Sasa unaweza kurejeshewa fedha.",
     "contract.seller.disputeWon.escrowReleasedNoRefund": "Huwezi kurejeshewa pesa kwa sababu escrow tayari imeachiliwa.",
 
@@ -102,6 +105,7 @@
   "contract.seller.paymentTimerHasRunOut.cancelTrade": "Batilisha biashara",
   "contract.seller.paymentTimerHasRunOut.text": "Mnunuzi hakulipia $0 kwa wakati. Unaweza kughairi bila adhabu, au kutoa muda zaidi.",
   "contract.seller.refund": "Umebatilisha biashara; sasa unaweza kupata kurudishiwa.",
+  "contract.seller.refund.buyerCanceled.refunded": "Mnunuzi ameghairi biashara na umerudishiwa pesa zako. Angalia $0 yako.",
   "contract.seller.refund.buyerCanceled": "Mnunuzi amebatilisha; sasa unaweza kupata kurudishiwa.",
   "contract.seller.refundOrRepublish.offer": "Fikiria ikiwa unataka kuchapisha ofa tena au kurudishiwa escrow ya $0.",
   "contract.seller.refundOrRepublish.trade": "Fikiria ikiwa unataka kuchapisha biashara tena au kurudishiwa escrow ya $0.",
@@ -238,7 +242,7 @@
   "contract.summary.mobileMoneyIdentifier": "Kitambulisho cha pesa za simu",
   "contract.summary.residentialAddress": "Anwani ya makazi",
   "contract.seller.sellerDidntFundEscrowInTime": "Hukuweka fedha kwenye escrow kwa wakati. Biashara imefutwa moja kwa moja.",
-  "contract.seller.escrowFundedWithWrongAmount": "Uweke kiasi kibaya kwenye escrow. Biashara imefutwa.",
+  "contract.seller.escrowFundedWithWrongAmount.refunded": "Uliweka kiasi kisicho sahihi kwenye escrow. Biashara imeghairiwa na umerudishiwa pesa zako. Angalia $0 yako.",
   "contract.seller.escrowFundedWithWrongAmountRefundWaiting": "Uweke kiasi kibaya kwenye escrow. Biashara imefutwa. Unaweza kurejeshewa sasa.",
   "contract.buyer.sellerDidntFundEscrowInTime": "Muuzaji hakuweka fedha kwenye escrow kwa wakati. Biashara imefutwa moja kwa moja.",
   "contract.buyer.escrowFundedWithWrongAmount": "Muuzaji aliweka kiasi kibaya cha Bitcoin kwenye escrow. Biashara imefutwa.",
@@ -264,5 +268,7 @@
   "contract.seller.refund.waitingForBuyer": "Biashara imeghairiwa. Mnunuzi pekee ndiye anayeweza kurejesha escrow hii, kwa hivyo unasubiri saini yake.",
   "contract.seller.refund.refundedByBuyer": "Biashara imeghairiwa na mnunuzi amerudisha escrow kwenye $0 yako.",
   "contract.buyer.refundEscrow.success.title": "marejesho yametumwa",
-  "contract.buyer.refundEscrow.success.text": "Marejesho yamesainiwa na sats zinarudi kwa muuzaji."
+  "contract.buyer.refundEscrow.success.text": "Marejesho yamesainiwa na sats zinarudi kwa muuzaji.",
+  "contract.escrowV4.move.title": "inahamisha sats zako",
+  "contract.escrowV4.move.text": "Simu yako inahamisha sats za ofa yako kwenye escrow ya biashara hii. Mnunuzi analipa baada ya kuthibitishwa."
 }

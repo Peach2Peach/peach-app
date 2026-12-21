@@ -31,5 +31,7 @@
   "warning.incorrectFundingContract.title": "Nieprawidłowe finansowanie",
    "help.mpesaConversionSeller.title": "Kupujący wysłał płatność do M-Pesa przez $0",
   "help.mpesaConversionSeller.description": "Kwota, którą otrzymasz w swojej lokalnej walucie $0, może być niższa niż oczekiwano z powodu prowizji $1.",
-  "sell.escrow.createEscrow": "utwórz escrow"
+  "sell.escrow.createEscrow": "utwórz escrow",
+  "sell.escrow.moveFee.info": "Dodatkowe $0 sats ($1) są potrzebne na opłatę sieciową, gdy transakcja się rozpocznie.",
+  "sell.escrow.moveFee.info.noFiat": "Dodatkowe $0 sats są potrzebne na opłatę sieciową, gdy transakcja się rozpocznie."
 }

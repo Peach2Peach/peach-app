@@ -1,5 +1,5 @@
 PODS:
-  - BdkRn (1.1.0):
+  - BdkRn (1.2.0-dev):
     - boost
     - DoubleConversion
     - fast_float
@@ -3787,7 +3787,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  BdkRn: d8f165cfb75458ef454c0802ee74c010c63c47f5
+  BdkRn: 48562682c6989f94cbf91cd95b512c9db0026197
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6

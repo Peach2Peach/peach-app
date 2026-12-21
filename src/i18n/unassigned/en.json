@@ -67,6 +67,13 @@
   "connectToDesktop.mobilePendingActions.refundEscrow.actionDone": "Refunded!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successTitle": "Escrow Refunded!",
   "connectToDesktop.mobilePendingActions.refundEscrow.successDescription": "The refund transaction has been signed. Your funds will be returned to your wallet.",
+  "connectToDesktop.mobilePendingActions.claimEscrow": "receive the bitcoin",
+  "connectToDesktop.mobilePendingActions.claimEscrow.title": "Receive the bitcoin",
+  "connectToDesktop.mobilePendingActions.claimEscrow.description": "You won the dispute. Slide to sign the transaction that sends the bitcoin of the escrow to your wallet.",
+  "connectToDesktop.mobilePendingActions.claimEscrow.action": "Receive",
+  "connectToDesktop.mobilePendingActions.claimEscrow.actionDone": "Received!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successTitle": "Bitcoin on its way!",
+  "connectToDesktop.mobilePendingActions.claimEscrow.successDescription": "The transaction has been signed and broadcast. The bitcoin will arrive in your wallet.",
   "connectToDesktop.mobilePendingActions.paymentMade.title": "Have you made the payment?",
   "connectToDesktop.mobilePendingActions.paymentMade.description": "After you make the payment to the Seller, slide to confirm.",
   "connectToDesktop.mobilePendingActions.paymentMade.youMustPay": "You must pay: $0 $1",
@@ -372,5 +379,12 @@
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.action": "Publish",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.actionDone": "Published!",
   "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successTitle": "Buy Offer Published!",
-  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Your buy offer is now visible to sellers."
+  "connectToDesktop.mobilePendingActions.submitBuyOfferProof.successDescription": "Your buy offer is now visible to sellers.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info": "set up the escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.title": "Set up the escrow",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.description": "Your trade has started. Slide to create your escrow key and sign your part of the escrow on this phone. Your keys never leave it.",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.action": "Set up",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.actionDone": "Done!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successTitle": "Escrow ready!",
+  "connectToDesktop.mobilePendingActions.sellerSubmitEscrowV4Info.successDescription": "Your part of the escrow was sent. You can now fund the escrow."
 }
