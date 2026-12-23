@@ -23,6 +23,6 @@ export const getSellOfferTradeEscrowV4BuyerData = async (sellOffer: {
       getWallet(),
       sellOffer.id,
     ).publicKey.toString("hex"),
-    ...(await createEscrowSecret()),
+    ...(await createEscrowSecret({ sellOfferId: sellOffer.id })),
   };
 };
