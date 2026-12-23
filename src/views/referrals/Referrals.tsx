@@ -92,7 +92,6 @@ function ReferralRewards() {
       REWARDINFO.FREETRADES,
       balance < REWARDINFO.FREETRADES,
     ),
-    createReward("sats", REWARDINFO.SATS, true),
   ];
 
   return (

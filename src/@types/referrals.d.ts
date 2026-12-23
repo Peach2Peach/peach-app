@@ -1,4 +1,4 @@
-type RewardType = "customReferralCode" | "noPeachFees" | "sats";
+type RewardType = "customReferralCode" | "noPeachFees";
 type Reward = {
   id: RewardType;
   requiredPoints: number;

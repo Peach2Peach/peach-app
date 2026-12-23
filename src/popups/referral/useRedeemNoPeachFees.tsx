@@ -8,9 +8,9 @@ import { useShowErrorBanner } from "../../hooks/useShowErrorBanner";
 import tw from "../../styles/tailwind";
 import i18n from "../../utils/i18n";
 import { peachAPI } from "../../utils/peachAPI";
+import { systemKeys } from "../../views/addPaymentMethod/usePaymentMethodInfo";
 
-const POINTS_PER_FREE_TRADE = 200;
-const NUMBER_OF_FREE_TRADES = 2;
+const NUMBER_OF_FREE_TRADES = 1;
 
 export function useRedeemNoPeachFees() {
   const queryClient = useQueryClient();
@@ -20,15 +20,16 @@ export function useRedeemNoPeachFees() {
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: userKeys.self() });
       const previousData = queryClient.getQueryData(userKeys.self());
+      const rewardCosts = queryClient.getQueryData<{ FREETRADES: number }>(
+        systemKeys.referralRewards(),
+      );
       queryClient.setQueryData<User>(userKeys.self(), (old) => {
         if (!old) return old;
         return {
           ...old,
           freeTrades: (old?.freeTrades || 0) + NUMBER_OF_FREE_TRADES,
           maxFreeTrades: (old?.maxFreeTrades || 0) + NUMBER_OF_FREE_TRADES,
-          bonusPoints:
-            (old?.bonusPoints || 0) -
-            POINTS_PER_FREE_TRADE * NUMBER_OF_FREE_TRADES,
+          bonusPoints: (old?.bonusPoints || 0) - (rewardCosts?.FREETRADES ?? 0),
         };
       });
       return { previousData };
