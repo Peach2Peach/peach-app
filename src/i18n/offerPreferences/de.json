@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "sofortiger Handel",
   "matchDetails.action.missingSelection": "Zahlungsmethode auswählen",
   "matchDetails.action.requestTrade": "handel anfordern",
+  "matchDetails.announcementEscrow": "Anzeigen-Escrow ansehen",
   "matchDetails.action.tradingLimitReached": "Handelslimit erreicht",
   "matchDetails.action.unrequestTrade": "Handelsanfrage entfernen",
   "matchDetails.title": "match details",

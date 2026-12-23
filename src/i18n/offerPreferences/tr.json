@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "anlık ticaret",
   "matchDetails.action.missingSelection": "ödeme yöntemini seçin",
   "matchDetails.action.requestTrade": "ticaret isteği",
+  "matchDetails.announcementEscrow": "ilanın emanetini görüntüle",
   "matchDetails.action.tradingLimitReached": "ticaret limitine ulaşıldı",
   "matchDetails.title": "maç detayları",
   "offerPreferences.allPaymentMethods": "tüm ödeme yöntemleri",

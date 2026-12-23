@@ -78,16 +78,28 @@ export const handlePushNotification = async (
     data.offerId
   ) {
     const { offerId } = data;
-    navigationRef.navigate("expressBuyTradeRequest", {
-      offerId: offerId,
+    // fixed stack so "back" always goes offer → list → home
+    navigationRef.reset({
+      index: 2,
+      routes: [
+        { name: "homeScreen", params: { screen: "home" } },
+        { name: "expressBuyBrowseSellOffers" },
+        { name: "expressBuyTradeRequest", params: { offerId } },
+      ],
     });
   } else if (
     data.type === "offer.newBuyOfferMatchesPreferences" &&
     data.offerId
   ) {
     const { offerId } = data;
-    navigationRef.navigate("expressSellTradeRequest", {
-      offerId: offerId,
+    // fixed stack so "back" always goes offer → list → home
+    navigationRef.reset({
+      index: 2,
+      routes: [
+        { name: "homeScreen", params: { screen: "home" } },
+        { name: "expressSellBrowseBuyOffers" },
+        { name: "expressSellTradeRequest", params: { offerId } },
+      ],
     });
   } else if (data.type === "offer.expressFlowTradeRequestChatMessageReceived") {
     const { offerId, offerType, requestingUserId } = data;

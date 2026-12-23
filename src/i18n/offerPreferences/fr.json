@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "échange instantané",
   "matchDetails.action.missingSelection": "choisir un moyen de paiement",
   "matchDetails.action.requestTrade": "demander un échange",
+  "matchDetails.announcementEscrow": "voir le coffre de l'annonce",
   "matchDetails.action.tradingLimitReached": "limite atteinte",
   "matchDetails.title": "détails du match",
   "offerPreferences.allPaymentMethods": "tous les moyens de paiement",

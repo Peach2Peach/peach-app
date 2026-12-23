@@ -14,6 +14,7 @@
   "matchDetails.action.instantTrade": "instant trade",
   "matchDetails.action.missingSelection": "select payment method",
   "matchDetails.action.requestTrade": "request trade",
+  "matchDetails.announcementEscrow": "see the announcement escrow",
   "matchDetails.action.unrequestTrade": "remove trade request",
   "matchDetails.action.tradingLimitReached": "trading limit reached",
   "matchDetails.title": "match details",

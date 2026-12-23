@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "Natychmiastowa transakcja",
   "matchDetails.action.missingSelection": "Wybierz metodę płatności",
   "matchDetails.action.requestTrade": "Żądanie transakcji",
+  "matchDetails.announcementEscrow": "zobacz depozyt ogłoszenia",
   "matchDetails.action.tradingLimitReached": "Osiągnięto limit handlowy",
   "matchDetails.action.unrequestTrade": "Usuń żądanie transakcji",
   "matchDetails.title": "Szczegóły dopasowania",

@@ -1,3 +1,4 @@
+import { NETWORK } from "@env";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, View } from "react-native";
 import { shallow } from "zustand/shallow";
@@ -38,6 +39,7 @@ import { WarningPopup } from "../../popups/WarningPopup";
 import { useThemeStore } from "../../store/theme";
 import { usePaymentDataStore } from "../../store/usePaymentDataStore";
 import tw from "../../styles/tailwind";
+import { showAddress } from "../../utils/bitcoin/showAddress";
 import i18n from "../../utils/i18n";
 import { round } from "../../utils/math/round";
 import { keys } from "../../utils/object/keys";
@@ -209,6 +211,8 @@ export function ExpressFlowTradeRequestToOffer({
       )
     : [];
 
+  const escrowAddress = "escrow" in offer ? offer.escrow : undefined;
+
   return (
     <>
       <View style={tw`justify-center flex-1`}>
@@ -264,6 +268,18 @@ export function ExpressFlowTradeRequestToOffer({
                   ) : undefined
                 }
               />
+              {!!escrowAddress && (
+                <Button
+                  ghost
+                  fullSpace={false}
+                  iconId="externalLink"
+                  textColor={tw.color("primary-main")}
+                  style={tw`self-center px-3 py-1 border`}
+                  onPress={() => showAddress(escrowAddress, NETWORK)}
+                >
+                  {i18n("matchDetails.announcementEscrow")}
+                </Button>
+              )}
             </View>
             {isMatched && (
               <>

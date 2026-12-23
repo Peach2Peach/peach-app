@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "negociação instantânea",
   "matchDetails.action.missingSelection": "selecione método de pagamento",
   "matchDetails.action.requestTrade": "solicitar negociação",
+  "matchDetails.announcementEscrow": "ver o depósito do anúncio",
   "matchDetails.action.tradingLimitReached": "limite de negociação atingido",
   "matchDetails.title": "detalhes da correspondência",
   "offerPreferences.allPaymentMethods": "todos os métodos de pagamento",

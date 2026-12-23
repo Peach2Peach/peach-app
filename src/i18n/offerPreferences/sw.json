@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "biashara ya papo hapo",
   "matchDetails.action.missingSelection": "chagua njia ya malipo",
   "matchDetails.action.requestTrade": "omba biashara",
+  "matchDetails.announcementEscrow": "angalia escrow ya tangazo",
   "matchDetails.action.tradingLimitReached": "kikomo cha biashara kimefikiwa",
   "matchDetails.action.unrequestTrade": "ondoa ombi la biashara",
   "matchDetails.title": "maelezo ya mechi",

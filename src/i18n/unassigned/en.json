@@ -188,6 +188,8 @@
   "peachBadges.repeatTrader": "repeat trader",
   "peachBadges.superTrader": "supertrader",
   "peachBadges.superTrader.description": "A supertrader is a very active Peach user. They have done at least 20 trades.",
+  "peachBadges.vipSeller": "VIP seller",
+  "peachBadges.vipSeller.description": "A VIP seller has a strong selling track record on Peach. Their sell offers are traded directly from their own escrow, without moving the sats to a new one when a trade starts.",
   "privacyPolicy": "privacy policy",
   "rate.rateAndFinish": "rate & finish",
   "rate.subtitle": "How would you rate your counterparty for this trade?",

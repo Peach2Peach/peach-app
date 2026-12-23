@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "άμεση συναλλαγή",
   "matchDetails.action.missingSelection": "επιλογή μεθόδου πληρωμής",
   "matchDetails.action.requestTrade": "αίτηση εμπορίου",
+  "matchDetails.announcementEscrow": "δείτε την εγγύηση της αγγελίας",
   "matchDetails.action.tradingLimitReached": "έχει επιτευχθεί το όριο συναλλαγής",
   "matchDetails.action.unrequestTrade": "αφαίρεση αιτήματος συναλλαγής",
   "matchDetails.title": "λεπτομέρειες αγώνα",

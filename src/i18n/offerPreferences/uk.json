@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "миттєва торгівля",
   "matchDetails.action.missingSelection": "виберіть спосіб оплати",
   "matchDetails.action.requestTrade": "запит на обмін",
+  "matchDetails.announcementEscrow": "переглянути депозит оголошення",
   "matchDetails.action.tradingLimitReached": "досягнуто торговий ліміт",
   "matchDetails.title": "деталі матчу",
   "offerPreferences.allPaymentMethods": "всі способи оплати",

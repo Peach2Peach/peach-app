@@ -38,10 +38,10 @@ export const FIVE_SECONDS = FIVE * MSINASECOND;
 
 export const NEW_USER_TRADE_THRESHOLD = 3;
 /**
- * at least 3 completed trades: from here the home screen shows "create Buy
- * Offer" and "create Sell Offer" together. This only controls visibility, the
- * server checks its own rules on creation (BUY_OFFER_CREATION_MIN_TRADES for
- * Buy Offers, stricter ones for Sell Offers).
+ * at least 3 completed trades: from here the home screen's "create Buy Offer"
+ * button is enabled (below it, pressing it shows an "experienced users only"
+ * popup). The server checks its own rules on creation
+ * (BUY_OFFER_CREATION_MIN_TRADES for Buy Offers, stricter ones for Sell Offers).
  */
 export const CREATE_OFFER_TRADE_THRESHOLD = 3;
 
@@ -97,6 +97,7 @@ export const badgeIconMap: Record<Medal, IconType> = {
   superTrader: "star",
   fastTrader: "zap",
   ambassador: "award",
+  vipSeller: "shield",
 };
 
 export const fullScreenTabNavigationScreenOptions = {

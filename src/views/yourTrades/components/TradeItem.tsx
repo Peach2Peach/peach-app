@@ -16,6 +16,8 @@ import { FixedHeightText } from "../../../components/text/FixedHeightText";
 import { PeachText } from "../../../components/text/PeachText";
 import { useGoToOfferOrContract } from "../../../hooks/useGoToOfferOrContract";
 import { useTradeNavigation } from "../../../hooks/useTradeNavigation";
+import { useMarketPrices } from "../../../hooks/query/useMarketPrices";
+import { useSettingsStore } from "../../../store/settingsStore/useSettingsStore";
 import tw from "../../../styles/tailwind";
 import { contractIdFromHex } from "../../../utils/contract/contractIdFromHex";
 import { contractIdToHex } from "../../../utils/contract/contractIdToHex";
@@ -23,6 +25,7 @@ import { isDisplayContractId } from "../../../utils/contract/isDisplayContractId
 import { getShortDateFormat } from "../../../utils/date/getShortDateFormat";
 import i18n from "../../../utils/i18n";
 import { getOffer } from "../../../utils/offer/getOffer";
+import { getOfferPrice } from "../../../utils/offer/getOfferPrice";
 import { offerIdFromHex } from "../../../utils/offer/offerIdFromHex";
 import { offerIdToHex } from "../../../utils/offer/offerIdToHex";
 import { groupChars } from "../../../utils/string/groupChars";
@@ -114,6 +117,7 @@ const TradeStatusInfo = memo(({ item, iconId, color }: Props & TradeTheme) => {
   );
 });
 const AmountInfo = memo(({ item }: Props) => {
+  const offerPrice = useOfferPrice(item);
   const { type, amount, currency, premium, price } = getInfoPropsWithType({
     amount: item.amount ? item.amount : item.amountSats, // TODO: fix this
     currency: "currency" in item ? item.currency : undefined,
@@ -131,11 +135,52 @@ const AmountInfo = memo(({ item }: Props) => {
       ) : type === "fiatAmount" ? (
         <FiatAmountInfo amount={amount} currency={currency} price={price} />
       ) : type === "amount" ? (
-        <BitcoinAmountInfo amount={amount} premium={premium} />
+        <BitcoinAmountInfo
+          amount={amount}
+          premium={premium}
+          price={offerPrice}
+        />
       ) : undefined}
     </>
   );
 });
+
+function useOfferPrice(item: OfferSummary | ContractSummary) {
+  const displayCurrency = useSettingsStore((state) => state.displayCurrency);
+  const { data: priceBook } = useMarketPrices();
+
+  if (isContractSummary(item) || item.type !== "ask" || !priceBook) {
+    return undefined;
+  }
+  // a code is recognized when the price feed knows it; anything else (e.g. a
+  // currency the app does not support yet) hides the price instead of
+  // rendering garbage
+  const isKnownCurrency = (code: unknown): code is Currency =>
+    typeof code === "string" && !!priceBook[code as Currency];
+
+  if (item.fixedPrice !== undefined || item.fixedPriceCurrency !== undefined) {
+    const { fixedPrice, fixedPriceCurrency } = item;
+    if (
+      typeof fixedPrice !== "number" ||
+      !Number.isFinite(fixedPrice) ||
+      !isKnownCurrency(fixedPriceCurrency)
+    ) {
+      return undefined;
+    }
+    return { value: fixedPrice, currency: fixedPriceCurrency, isFixed: true };
+  }
+
+  if (!isKnownCurrency(displayCurrency)) return undefined;
+  return {
+    value: getOfferPrice({
+      amount: item.amount,
+      premium: item.premium,
+      prices: priceBook,
+      currency: displayCurrency,
+    }),
+    currency: displayCurrency,
+  };
+}
 
 export function TradeItem({ item }: Props) {
   const onPress = useTradeNavigation(item);

@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "directe handel",
   "matchDetails.action.missingSelection": "selecteer betaalmethode",
   "matchDetails.action.requestTrade": "handel aanvragen",
+  "matchDetails.announcementEscrow": "bekijk de borg van de advertentie",
   "matchDetails.action.tradingLimitReached": "handelslimiet bereikt",
   "matchDetails.title": "wedstrijddetails",
   "offerPreferences.allPaymentMethods": "alle betaalmethoden",

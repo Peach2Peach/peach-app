@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "azonnali kereskedés",
   "matchDetails.action.missingSelection": "válassz fizetési módot",
   "matchDetails.action.requestTrade": "kereskedés kérése",
+  "matchDetails.announcementEscrow": "a hirdetés letétjének megtekintése",
   "matchDetails.action.tradingLimitReached": "kereskedési limit elérve",
   "matchDetails.title": "ajánlat részletei",
   "offerPreferences.allPaymentMethods": "összes fizetési mód",

@@ -14,8 +14,8 @@ const getOfferDetailsMock = jest.spyOn(
 
 const timestamp = 1231006505000;
 describe("handlePushNotification", () => {
-  // @ts-expect-error mock only needs one method here
-  const navigationRef: Navigation = { navigate: jest.fn() };
+  // @ts-expect-error mock only needs these methods here
+  const navigationRef: Navigation = { navigate: jest.fn(), reset: jest.fn() };
 
   it("navigates to contract when shouldGoToContract is true", async () => {
     const remoteMessage = {
@@ -63,6 +63,40 @@ describe("handlePushNotification", () => {
 
     expect(navigationRef.navigate).toHaveBeenCalledWith("contract", {
       contractId: "1",
+    });
+  });
+
+  it("resets to home → sell offer list → matching sell offer", async () => {
+    const remoteMessage = {
+      data: { type: "offer.newSellOfferMatchesPreferences", offerId: "38" },
+    } as MessageWithData;
+
+    await handlePushNotification(navigationRef, remoteMessage);
+
+    expect(navigationRef.reset).toHaveBeenCalledWith({
+      index: 2,
+      routes: [
+        { name: "homeScreen", params: { screen: "home" } },
+        { name: "expressBuyBrowseSellOffers" },
+        { name: "expressBuyTradeRequest", params: { offerId: "38" } },
+      ],
+    });
+  });
+
+  it("resets to home → buy offer list → matching buy offer", async () => {
+    const remoteMessage = {
+      data: { type: "offer.newBuyOfferMatchesPreferences", offerId: "38" },
+    } as MessageWithData;
+
+    await handlePushNotification(navigationRef, remoteMessage);
+
+    expect(navigationRef.reset).toHaveBeenCalledWith({
+      index: 2,
+      routes: [
+        { name: "homeScreen", params: { screen: "home" } },
+        { name: "expressSellBrowseBuyOffers" },
+        { name: "expressSellTradeRequest", params: { offerId: "38" } },
+      ],
     });
   });
 

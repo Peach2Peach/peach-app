@@ -12,6 +12,7 @@
   "matchDetails.action.instantTrade": "мгновенная сделка",
   "matchDetails.action.missingSelection": "выберите метод оплаты",
   "matchDetails.action.requestTrade": "запрос на сделку",
+  "matchDetails.announcementEscrow": "посмотреть эскроу объявления",
   "matchDetails.action.tradingLimitReached": "достигнут лимит торговли",
   "matchDetails.action.unrequestTrade": "удалить запрос на сделку",
   "matchDetails.title": "детали сделки",

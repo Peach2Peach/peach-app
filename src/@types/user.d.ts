@@ -4,4 +4,4 @@ type Rating = {
   ratedBy: string;
   signature: string;
 };
-type Medal = "fastTrader" | "superTrader" | "ambassador";
+type Medal = "fastTrader" | "superTrader" | "ambassador" | "vipSeller";

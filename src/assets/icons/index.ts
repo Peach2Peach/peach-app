@@ -101,6 +101,7 @@ import settings from "./settings.svg";
 import share from "./share.svg";
 import share2 from "./share2.svg";
 import shield from "./shield.svg";
+import shieldCircleInverted from "./shieldCircleInverted.svg";
 import shiftCrypto from "./shiftCrypto.svg";
 import shuffle from "./shuffle.svg";
 import skipForward from "./skipForward.svg";
@@ -237,6 +238,7 @@ export const Icons = {
   share,
   share2,
   shield,
+  shieldCircleInverted,
   shiftCrypto,
   shuffle,
   skipForward,
