@@ -2,6 +2,10 @@ import { crypto } from "bitcoinjs-lib";
 import { getRandom } from "../crypto/getRandom";
 import { signAndEncrypt } from "../pgp/signAndEncrypt";
 import { getPeachPGPPublicKey } from "../../store/configStore/configStore";
+import {
+  EscrowV4KeyOffer,
+  saveEscrowV4RecoveryData,
+} from "./escrowV4Recovery";
 
 const ESCROW_SECRET_BYTES = 20;
 
@@ -25,12 +29,17 @@ export const createEscrowSecretWithHash = async () => {
 };
 
 /**
- * @description a fresh escrow v4 dispute secret: 20 random bytes as hex,
- * encrypted to Peach and signed (detached) with our PGP key. We never need it
- * again: Peach uses it to unlock the counterparty's dispute leaf.
+ * @description the buyer's fresh escrow v4 dispute secret: 20 random bytes as
+ * hex, encrypted to Peach and signed (detached) with our PGP key. We never need
+ * it again: Peach uses it to unlock the counterparty's dispute leaf. Its hash
+ * is saved for recovery, by the offer our key comes from, before it is sent.
  */
-export const createEscrowSecret = async () => {
-  const { escrowSecretEncrypted, escrowSecretSignature } =
+export const createEscrowSecret = async (offer: EscrowV4KeyOffer) => {
+  const { escrowSecretEncrypted, escrowSecretSignature, secretHash } =
     await createEscrowSecretWithHash();
+  saveEscrowV4RecoveryData(offer, {
+    role: "buyer",
+    buyerSecretHash: secretHash,
+  });
   return { escrowSecretEncrypted, escrowSecretSignature };
 };

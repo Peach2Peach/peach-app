@@ -12,6 +12,7 @@ import {
   getEscrowV4SellerDataMessage,
 } from "./escrowV4Messages";
 import { createEscrowSecretWithHash } from "./escrowSecret";
+import { saveEscrowV4RecoveryData } from "./escrowV4Recovery";
 import {
   getOriginSellOfferId,
   getOwnEscrowV4LeafWallet,
@@ -163,6 +164,22 @@ export const createEscrowV4SellerData = async (
     });
     move = await createEscrowV4Move(contract, output);
   }
+
+  // the whole escrow, before it is sent: see escrowV4Recovery
+  saveEscrowV4RecoveryData(
+    originSellOfferId !== undefined
+      ? { sellOfferId: originSellOfferId }
+      : { buyOfferId: String(contract.buyOffer69Id) },
+    {
+      role: "seller",
+      contractId: contract.id,
+      buyerPublicKey: contract.escrowV4.buyerPublicKey,
+      sellerPublicKey,
+      sellerLeafPublicKey,
+      buyerSecretHash: contract.escrowV4.buyerSecretHash,
+      sellerSecretHash: secretHash,
+    },
+  );
 
   const sellerDataSignature = signWithPeachUserKey(
     move && originSellOfferId !== undefined

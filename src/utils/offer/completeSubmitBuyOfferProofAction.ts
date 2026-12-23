@@ -35,7 +35,7 @@ export const completeSubmitBuyOfferProofAction = async ({
     await peachAPI.private.peach069.postMobilePendingActionSubmitBuyOfferProof({
       id,
       ...getBuyOfferPublicKey(getWallet(), buyOfferId),
-      ...(await createEscrowSecret()),
+      ...(await createEscrowSecret({ buyOfferId })),
     });
   if (!err) {
     await declareInstantTrade(buyOfferId);

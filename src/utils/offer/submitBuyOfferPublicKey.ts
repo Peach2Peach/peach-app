@@ -15,7 +15,7 @@ export const submitBuyOfferPublicKey = async (buyOfferId: string) => {
     await peachAPI.private.peach069.submitBuyOfferPublicKey({
       buyOfferId,
       ...getBuyOfferPublicKey(getWallet(), buyOfferId),
-      ...(await createEscrowSecret()),
+      ...(await createEscrowSecret({ buyOfferId })),
     });
   if (!err) return;
 
