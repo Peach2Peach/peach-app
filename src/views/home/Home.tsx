@@ -26,6 +26,7 @@ import { useRetryPendingOldOfferIdDeclarations } from "../../hooks/useOldOfferId
 import { useRegisterPGP } from "../../hooks/useRegisterPGP";
 import { useStackNavigation } from "../../hooks/useStackNavigation";
 import { AppPopup } from "../../popups/AppPopup";
+import { InfoPopup } from "../../popups/InfoPopup";
 import { useThemeStore } from "../../store/theme";
 import { useNymProxyState } from "../../utils/wallet/nymProxyStore";
 import tw from "../../styles/tailwind";
@@ -324,7 +325,6 @@ function useOfferStats() {
 function MarketStats() {
   const { data } = useOfferStats();
   const { isDarkMode } = useThemeStore();
-  const canCreateOffers = useCanCreateOffers();
   return (
     <RadialGradientBorder
       style={tw`self-stretch rounded-2xl`}
@@ -361,15 +361,11 @@ function MarketStats() {
               type="sell"
             />
           </View>
-          {canCreateOffers && (
-            <>
-              <HorizontalLine />
-              <View style={tw`flex-row pt-2 gap-10px`}>
-                <BuyButton />
-                <SellButton />
-              </View>
-            </>
-          )}
+          <HorizontalLine />
+          <View style={tw`flex-row pt-2 gap-10px`}>
+            <BuyButton />
+            <SellButton />
+          </View>
         </View>
       </View>
     </RadialGradientBorder>
@@ -448,7 +444,22 @@ function ExpressBuyButton() {
 function BuyButton() {
   const navigation = useStackNavigation();
   const { isDarkMode } = useThemeStore();
-  const goToCreateBuyOffer = () => navigation.navigate("createBuyOffer");
+  const setPopup = useSetPopup();
+  const canCreateBuyOffer = useCanCreateOffers();
+
+  const onPress = () => {
+    if (!canCreateBuyOffer) {
+      setPopup(
+        <InfoPopup
+          title={i18n("offer.create.buy.expertOnly.title")}
+          content={i18n("offer.create.buy.expertOnly.text")}
+          dontShowHelpButton
+        />,
+      );
+      return;
+    }
+    navigation.navigate("createBuyOffer");
+  };
 
   return (
     <Button
@@ -456,9 +467,10 @@ function BuyButton() {
         buttonStyle,
         tw`border`,
         isDarkMode && tw`bg-backgroundMain-dark`,
+        !canCreateBuyOffer && tw`opacity-50`,
       ]}
       textColor={tw.color("success-main")}
-      onPress={goToCreateBuyOffer}
+      onPress={onPress}
       ghost
     >
       {i18n("offer.create.buy")}
