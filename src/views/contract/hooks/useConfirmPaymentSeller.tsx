@@ -6,6 +6,7 @@ import { isEscrowV4 } from "../../../utils/escrowV4/escrowV4";
 import { verifyBuyerReleaseAddress } from "../../../utils/contract/verifyBuyerReleaseAddress";
 import { verifyContractTradeDetails } from "../../../utils/contract/verifyContractTradeDetails";
 import { verifyReleasePSBT } from "../../../utils/contract/verifyReleasePSBT";
+import { verifySingleSigReleasePSBT } from "../../../utils/contract/verifySingleSigReleasePSBT";
 import { isBuyerOnlyEscrow } from "../../../utils/offer/isBuyerOnlyEscrow";
 import { isSingleSigEscrow } from "../../../utils/offer/isSingleSigEscrow";
 import { peachAPI } from "../../../utils/peachAPI";
@@ -127,7 +128,7 @@ async function getSingleSigReleaseSignature({
   if (!result?.releasePsbt) throw new Error(err?.error || "MISSING_DATA");
 
   const psbt = Psbt.fromBase64(result.releasePsbt, { network: getNetwork() });
-  verifyReleasePSBT(psbt, txIds, releaseAddress);
+  verifySingleSigReleasePSBT(psbt, txIds, releaseAddress);
 
   return signSingleSigEscrowInput(psbt, 0, wallet).toString("hex");
 }

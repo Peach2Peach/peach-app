@@ -1,15 +1,7 @@
 import { Psbt, address as addressUtils } from "bitcoinjs-lib";
 import { reverseBuffer } from "../crypto/reverseBuffer";
 import { getNetwork } from "../wallet/getNetwork";
-
-// virtual size of a taproot key path spend, which is what an escrowVersion 3
-// refund is: the signature is always 64 bytes (SIGHASH_DEFAULT)
-/** version + locktime + input and output counts, plus the segwit marker and flag */
-const TX_OVERHEAD_VBYTES = 10 + 2 / 4;
-/** outpoint + empty scriptSig + sequence, plus a 1 item witness with the signature */
-const INPUT_VBYTES = 41 + 66 / 4;
-/** value + script length, before the script itself */
-const OUTPUT_BASE_VBYTES = 9;
+import { getTaprootKeySpendVsize } from "../wallet/getTaprootKeySpendVsize";
 
 /** a refund is never urgent, but must still confirm when fees spike */
 export const REFUND_FEE_RATE_TOLERANCE = 2;
@@ -80,12 +72,7 @@ export const checkBuyerOnlyEscrowRefundPsbt = ({
   const fee = inputTotal - Number(output.value);
   if (fee <= 0) throw new Error("INVALID_OUTPUT");
 
-  const vsize = Math.ceil(
-    TX_OVERHEAD_VBYTES +
-      txIds.length * INPUT_VBYTES +
-      OUTPUT_BASE_VBYTES +
-      output.script.length,
-  );
+  const vsize = getTaprootKeySpendVsize(txIds.length, [output]);
   const maxFeeRate = Math.max(
     MIN_REFUND_FEE_RATE_CEILING,
     fastestFeeRate * REFUND_FEE_RATE_TOLERANCE,

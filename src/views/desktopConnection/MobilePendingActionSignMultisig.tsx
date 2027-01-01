@@ -16,6 +16,7 @@ import { getSellOfferFromContract } from "../../utils/contract/getSellOfferFromC
 import { verifyBuyerReleaseAddress } from "../../utils/contract/verifyBuyerReleaseAddress";
 import { verifyContractTradeDetailsById } from "../../utils/contract/verifyContractTradeDetails";
 import { verifyReleasePSBT } from "../../utils/contract/verifyReleasePSBT";
+import { verifySingleSigReleasePSBT } from "../../utils/contract/verifySingleSigReleasePSBT";
 import i18n from "../../utils/i18n";
 import { isBuyerOnlyEscrow } from "../../utils/offer/isBuyerOnlyEscrow";
 import { getEscrowV4SellerSignature } from "../../utils/contract/getEscrowV4SellerSignature";
@@ -116,7 +117,7 @@ export const MobilePendingActionSignMultisig = () => {
 
       // a contract from a (non instant trade) sell offer must carry trade
       // details naming this buyer, signed by both parties
-      await verifyContractTradeDetailsById({
+      const contract = await verifyContractTradeDetailsById({
         contractId: mobilePendingAction.contractId,
         sellOffer,
       });
@@ -135,7 +136,17 @@ export const MobilePendingActionSignMultisig = () => {
           ? payload.releaseAddress
           : undefined;
       const { txIds } = sellOffer.funding;
-      verifyReleasePSBT(psbt, txIds, releaseAddress);
+      if (isSingleSigEscrow(payload)) {
+        // our signature alone moves the escrow: always check what the buyer
+        // gets, with the contract's address when the payload has no proven one
+        verifySingleSigReleasePSBT(
+          psbt,
+          txIds,
+          releaseAddress ?? contract.releaseAddress,
+        );
+      } else {
+        verifyReleasePSBT(psbt, txIds, releaseAddress);
+      }
 
       // batching needs Peach to co-sign, which is impossible without a Peach
       // key, so it is off for escrowVersion 2 and nothing is sent back

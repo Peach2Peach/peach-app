@@ -126,7 +126,7 @@ export const verifyContractTradeDetails = async ({
 /**
  * same check for flows that only know the contract id (the desktop "sign
  * release" pending action): the contract is fetched to read the server's
- * validateEncryptedTradeDetails flag and the trade details
+ * validateEncryptedTradeDetails flag and the trade details, and returned
  */
 export const verifyContractTradeDetailsById = async ({
   contractId,
@@ -142,4 +142,5 @@ export const verifyContractTradeDetailsById = async ({
     await peachAPI.private.contract.getContract({ contractId });
   if (!contract) throw new Error(err?.error || "CONTRACT_NOT_FOUND");
   await verifyContractTradeDetails({ contract, sellOffer });
+  return contract;
 };
